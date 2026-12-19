@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Flight 92 · 중앙섬 해군기지 · 7.0.0</title>
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Flight 92 · 중앙섬 해군기지 · 7.0.1</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;background:#071521;color:#f2fbff;font:14px system-ui,sans-serif;user-select:none}main{margin:auto;max-width:1520px;padding:16px}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}header{margin-bottom:12px}strong{font:bold 21px monospace;letter-spacing:2px}small,.small{font:12px monospace;color:#9ab7c8}button{font:600 14px system-ui;background:#163247;color:#eefaff;min-height:43px;border:1px solid #355467;border-radius:8px;padding:6px 11px;cursor:pointer;touch-action:none}button:active,.on{background:#175256;border-color:#69efce;color:#acffeb}button:disabled{opacity:.42;cursor:default}button:focus-visible{outline:2px solid #ffce75}#shell{display:grid;grid-template-columns:minmax(0,1fr) 302px;gap:14px}.view{position:relative;overflow:hidden;background:#1b607b;border-radius:14px;align-self:start}#screen{width:100%;display:block;image-rendering:pixelated;touch-action:none}aside{display:grid;gap:10px;align-content:start}article{padding:14px;border-radius:12px;background:#0e2434;border:1px solid #223d4f}#map{width:100%;display:block;margin:8px 0;border-radius:7px}.tele{display:grid;grid-template-columns:1fr 1fr;gap:14px 6px}.tele span{font:12px system-ui;color:#98b3c5}.tele b{font:bold 23px monospace;display:block;color:white}#lift{background:#71e6c3;color:#082d31;border:0}#space{color:#ffda8a}.ops{display:grid;grid-template-columns:1fr 1fr;gap:7px}#hint{line-height:1.6;color:#c6dfeb;font-size:13px;margin-top:10px}.hud{position:absolute;left:12px;right:12px;display:flex;gap:6px;pointer-events:none;align-items:center;justify-content:space-between}.hud div,#notice{background:#071a29da;border-radius:6px;padding:7px 10px;font:600 14px monospace;box-shadow:0 1px 3px #07162535}#notice{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);white-space:nowrap;font:600 13px system-ui;pointer-events:none}#stats{color:#94ffdf}#status{color:#ffdd94}#shade{position:absolute;inset:0;background:#071827a8;display:grid;place-content:center;text-align:center;font-weight:bold;font-size:20px;gap:12px}#shade[hidden]{display:none}#controls{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:9px 0}#controls button{font-size:13px;padding:5px}kbd{font:12px monospace;color:#86dbd0}footer{margin-top:12px}input{width:92px;accent-color:#74e8c8}.topright{display:flex;align-items:center;gap:7px}#audio,#pause,#reset{min-height:35px;font-size:12px}#help{line-height:1.8;color:#abc6d9;font-size:13px;margin:8px 0}#level{min-width:30px}#follow{color:#8be8d2}
 @media(min-width:961px){.view{position:sticky;top:8px}#shell{max-width:calc(100vh * 1.27 + 316px);margin:auto}#screen{max-height:88vh}}
@@ -13,20 +13,84 @@
 #fps{position:absolute;bottom:10px;left:10px;color:#a0edda;background:#071c2bd9;padding:4px 8px;border-radius:5px;font:600 12px monospace;pointer-events:none;z-index:2}
 #controls #s{font-size:12px}.altHint{display:grid;place-content:center;color:#9ac2d0;font-size:11px;text-align:center}
 @media(max-width:620px){#fps{left:5px;bottom:6px;font-size:10px;padding:4px}#notice{max-width:calc(100% - 122px);white-space:normal;text-align:center;line-height:1.25}}
+button,#phone,.view,#settings{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+#settings{color:#e2f1ff;background:#0b1c29;border:1px solid #355264;border-radius:16px;width:min(420px,94vw);max-height:86vh;max-height:86dvh;overscroll-behavior:contain;padding:16px}
+#settings::backdrop{background:#010b14c9}
+#settings #fleet{display:flex;flex-wrap:wrap;margin:12px 0}
+#settings #fleet button{flex:1;min-height:44px;white-space:nowrap;font-size:12px;padding:4px}
+#settings #fleetHint{width:100%;text-align:center}
+#settings #volume{width:65%;height:36px}
+#settings #level{display:block}
+#settings .nav,#settings .tele{display:block;margin:8px 0}
+#settings .tele{display:grid;grid-template-columns:1fr 1fr}
+#settings #map{max-height:none}
+#explain{font-size:13px;line-height:1.65;color:#bdd1e2}
+html.phone,html.phone body{overscroll-behavior:none;overflow:hidden;margin:0;height:100%;-webkit-text-size-adjust:100%}
+.phone main{--top:env(safe-area-inset-top,0px);--edge:max(8px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));--foot:max(8px,env(safe-area-inset-bottom,0px));--bar:48px;--vh:100vh;--usable:calc(var(--vh) - var(--bar) - var(--top) - var(--foot));--stick:min(39vw,184px,calc(var(--usable) * .44));position:fixed;inset:0;max-width:none;padding:0;height:var(--vh);background:radial-gradient(ellipse at 50% 40%,#123a52,#071521 75%)}
+@supports(height:100dvh){.phone main{--vh:100dvh}}
+.phone main>header,.phone #shell>aside{display:none}
+.phone #shell{display:block;max-width:none;position:absolute;inset:calc(var(--top) + var(--bar)) 0 var(--foot);touch-action:none}
+.phone .view{position:relative;top:0;margin:auto;width:min(100vw,calc((var(--usable) - var(--stick) - 38px)*1.43478));border-radius:8px;touch-action:none}
+.phone #screen{height:auto;width:100%;max-height:none;aspect-ratio:1320/920}
+.phone #bar{position:absolute;top:var(--top);left:var(--edge);right:var(--edge);height:var(--bar);display:flex;gap:4px;align-items:center;justify-content:center;touch-action:none}
+.phone #bar button{height:42px;min-height:0;min-width:0;flex:1 1 auto;max-width:120px;padding:0 3px;font:600 clamp(11px,2.9vw,14px) system-ui;white-space:nowrap}
+.phone #bar #lift{min-width:49px}
+.phone #pads{position:absolute;left:var(--edge);right:var(--edge);bottom:calc(var(--foot) + 31px + max(0px,(var(--usable) - var(--stick) - 69.7vw - 36px)*.45));display:flex;justify-content:space-around;align-items:center;pointer-events:none}
+.stick{width:var(--stick);height:var(--stick);position:relative;border-radius:50%;background:radial-gradient(circle,#102f44e8 32%,#17485bbe 33%,#0a2435ce 65%,#071d30e6 66%);border:2px solid #8dbdc9a8;box-shadow:inset 0 0 0 5px #091e2a77,0 3px 10px #04142270;pointer-events:auto;touch-action:none;contain:layout}
+.stick>*{pointer-events:none;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:700 clamp(11px,calc(var(--stick)*.086),15px) system-ui;color:#d6f7ff;white-space:nowrap}
+.stick b:nth-child(1){top:14%}.stick b:nth-child(2){left:86%}.stick b:nth-child(3){top:86%}.stick b:nth-child(4){left:14%}
+.stick i{width:32%;height:32%;border-radius:50%;background:#91e5d8;border:3px solid #caf8ec;box-shadow:0 2px 9px #021216cc;will-change:transform}
+.stick::after{content:"";position:absolute;inset:-6%;border-radius:50%}
+.stick.active{border-color:#9affda}.stick.boost{border-color:#ffbc58}.stick.boost i{background:#ffc46b;border-color:#fff1cc}
+#pads.inactive{opacity:.5}
+#thumbHint{position:absolute;bottom:calc(var(--foot) + 4px);text-align:center;width:100%;font-size:12px;color:#a8c4d7;pointer-events:none}
+.phone #shade{z-index:5}
+.phone .hud div,.phone #notice,.phone #fps,.phone #escort{font-size:clamp(10px,2.7vw,12px)!important}
+.phone .hud{left:5px;right:5px;gap:2px}
+.phone .hud div{padding:5px 4px}
+.phone #escort{top:37px!important;left:5px!important;line-height:18px!important}
+.phone #notice{white-space:normal;text-align:center;max-width:calc(100% - 105px);width:max-content;padding:4px;bottom:5px}
+@media(orientation:landscape){
+ .phone main{--stick:min(21vw,174px,calc(var(--usable)*.60));--bar:46px}
+ .phone .view{width:min(calc(100vw - 2 * var(--edge)),calc(var(--usable)*1.43478))}
+ .phone #pads{bottom:calc(var(--foot) + 5px);justify-content:space-between}
+ .phone #thumbHint{display:none}
+ .phone #notice{max-width:min(55%,calc(100vw - 2 * (var(--edge) + var(--stick))))}
+ .phone #fps{bottom:32px;left:50%;transform:translateX(-50%);font-size:10px!important;padding:2px 4px}
+}
+.stick::before{position:absolute;left:50%;top:-24px;transform:translateX(-50%);background:#071b2cc9;color:#c3e9ec;font-size:11px;border-radius:12px;padding:2px 9px;white-space:nowrap;pointer-events:none}
+#portStick::before{content:'속도 · 선회'}#starStick::before{content:'고도 · 옆 이동'}
+@media(orientation:portrait) and (max-height:610px){.stick::before{display:none}}
+@media(orientation:landscape) and (max-height:305px){.stick::before{display:none}}
 </style>
-<main><header><div><strong>FLIGHT <span style="color:#74e8c8">92</span></strong>　<small id="subtitle">07　/　중앙섬 해군기지 · 7.0.0</small></div><div class="topright"><button id="audio">음소거</button><input id="volume" aria-label="음량" type="range" value="32" min="0" max="100"><small id="level">32%</small><button id="pause">일시정지</button></div></header>
+<main><header><div><strong>FLIGHT <span style="color:#74e8c8">92</span></strong>　<small id="subtitle">07　/　중앙섬 해군기지 · 7.0.1</small></div><div class="topright"><button id="audio">음소거</button><input id="volume" aria-label="음량" type="range" value="32" min="0" max="100"><small id="level">32%</small><button id="pause">일시정지</button></div></header>
 <nav id="fleet" aria-label="기체 선택"><button id="pick92" aria-pressed="true">92　다목적기</button><button id="pickC" aria-pressed="false">C-03B　대형 수송기</button><span id="fleetHint"></span></nav>
 <div id="shell"><div class="view"><canvas id="screen" width="1320" height="920"></canvas>
 <div id="escort" style="position:absolute;left:10px;top:46px;background:#071c2bd9;color:#acf0e4;font:600 12px monospace;border-radius:5px;line-height:23px;pointer-events:none"></div><div id="fps">FPS —</div><div class="hud" style="top:9px"><div id="status"></div><div id="heading"></div><div id="stats"></div></div>
 <div id="notice"></div><div id="shade" hidden>비행 일시정지<button id="resume">계속 비행</button></div></div>
-<aside><article class="nav"><div class="row">항법 지도 <small id="sector">8 × 8 km · 북쪽 ↑</small></div><canvas id="map" width="544" height="292"></canvas><div class="row"><b id="follow"></b><small id="distance"></small></div><div id="hint">민트색 원을 순서대로 통과하세요. 코스를 벗어나도 자유롭게 비행할 수 있습니다.</div></article>
-<article class="tele"><span>목표 속도 · km/h<b id="throttle"></b></span><span>상승률 · m/s<b id="vertical"></b></span><span>로터 각도<b id="angle"></b></span><span>회전수 · RPM<b id="rpm"></b></span></article>
+<aside><article id="navCard" class="nav"><div class="row">항법 지도 <small id="sector">8 × 8 km · 북쪽 ↑</small></div><canvas id="map" width="544" height="292"></canvas><div class="row"><b id="follow"></b><small id="distance"></small></div><div id="hint">민트색 원을 순서대로 통과하세요. 코스를 벗어나도 자유롭게 비행할 수 있습니다.</div></article>
+<article id="teleCard" class="tele"><span>목표 속도 · km/h<b id="throttle"></b></span><span>상승률 · m/s<b id="vertical"></b></span><span>로터 각도<b id="angle"></b></span><span>회전수 · RPM<b id="rpm"></b></span></article>
 <article id="opsCard"><div class="ops"><button id="ignition">시동 켜기 · I</button><button id="lift">수직 이륙 · T</button><button id="space" style="grid-column:1/-1">급가감속 <kbd>Space</kbd></button></div>
 <div id="controls">
 <button id="q">좌 이동 <kbd>Q</kbd></button><button id="w">가속 <kbd>W</kbd></button><button id="e">우 이동 <kbd>E</kbd></button>
 <button id="a">좌선회 <kbd>A</kbd></button><button id="s">감속 <kbd>S</kbd></button><button id="d">우선회 <kbd>D</kbd></button>
 <button id="f">하강 <kbd>↓</kbd></button><span class="altHint">정지 후 S<br>후진</span><button id="r">상승 <kbd>↑</kbd></button>
-</div><div class="row"><button id="shift">급기동 <kbd>Shift</kbd></button><button id="lock" aria-pressed="false">호버 고정 H</button></div><div class="row"><small id="authority"></small></div><div id="help">지상에서 I로 시동을 켜거나 끄고 점검 후 T로 이륙합니다. ↑·↓ 또는 R·F로 고도 조절, S로 감속 후 계속 누르면 후진합니다. 일반 비행은 최고 250 m. Space + W·S로 급가속·급감속하고 Shift + A·D 또는 ↑·↓로 급기동합니다.<br>H는 150 km/h·100 m 이하에서 켤 수 있습니다. 고정 시 최대 79.2 km/h, W·S는 전후진, A·D는 기수 회전, Q·E는 옆 이동입니다. 손을 떼면 정지합니다.<br>92호는 01~03, C-03B는 03·04를 사용합니다. 흙 착륙장 03은 한 번에 한 대만 주기할 수 있습니다. T 자동 착륙은 거리 80 m·고도 80 m·속도 79.2 km/h 이하여야 합니다.</div><footer><small id="gear"></small><button id="reset">처음으로</button></footer></article></aside></div></main><script>
+</div><div class="row"><button id="shift">급기동 <kbd>Shift</kbd></button><button id="lock" aria-pressed="false">호버 고정 H</button></div><div class="row"><small id="authority"></small></div><div id="help">지상에서 I로 시동을 켜거나 끄고 점검 후 T로 이륙합니다. ↑·↓ 또는 R·F로 고도 조절, S로 감속 후 계속 누르면 후진합니다. 일반 비행은 최고 250 m. Space + W·S로 급가속·급감속하고 Shift + A·D 또는 ↑·↓로 급기동합니다.<br>H는 150 km/h·100 m 이하에서 켤 수 있습니다. 고정 시 최대 79.2 km/h, W·S는 전후진, A·D는 기수 회전, Q·E는 옆 이동입니다. 손을 떼면 정지합니다.<br>92호는 01~03, C-03B는 03·04를 사용합니다. 흙 착륙장 03은 한 번에 한 대만 주기할 수 있습니다. T 자동 착륙은 거리 80 m·고도 80 m·속도 79.2 km/h 이하여야 합니다.</div><footer><small id="gear"></small><button id="reset">처음으로</button></footer></article></aside></div><section id="phone" hidden aria-label="모바일 비행">
+ <div id="bar"><button id="options">메뉴</button></div>
+ <div id="pads">
+  <div class="stick" id="portStick" role="group" aria-label="가속 감속 좌우 선회"><b>가속</b><b>우</b><b>감속</b><b>좌</b><i></i></div>
+  <div class="stick" id="starStick" role="group" aria-label="상승 하강 좌우 이동"><b>상승</b><b>우</b><b>하강</b><b>좌</b><i></i></div>
+ </div>
+ <div id="thumbHint">왼쪽 선회 · 오른쪽 옆 이동 · 끝까지 밀면 급기동</div>
+</section>
+<dialog id="settings"><div class="row"><strong>FLIGHT 92</strong><button id="closeMenu">닫기</button></div>
+ <div id="phoneFleet"></div>
+ <div class="row" id="soundRow"><label for="volume">음량</label></div>
+ <p id="explain">왼손은 가속·감속과 선회, 오른손은 상승·하강과 옆 이동을 조작해요. 정지 후 감속을 유지하면 후진합니다. 스틱 끝까지 밀면 주황색으로 바뀌며 급기동합니다. 옆 이동은 저속에서만 가능해요.</p>
+ <div id="infoCards"></div>
+ <div id="phoneFoot" class="row">7.0.1</div>
+</dialog>
+</main><script>
 const $=id=>document.getElementById(id),g=$('screen').getContext('2d'),img=new Image(),pi=Math.PI;
 let a=90,target=90,r=0,p=0,on=false,ref=false,auto=-1;
 const tile=document.createElement('canvas'),ctx=tile.getContext('2d');let pixels,buf,zbuf,material,N,step;
@@ -920,13 +984,33 @@ function synthesizer(){
  }
  }}
 const mixer=synthesizer();
-function enableAudio(){
- if(muted||typeof window==='undefined')return;
+let audioTimer=null,primed=false,audioFailed=false;
+function audioLabel(){
+ const live=audioCtx&&audioCtx.state==='running';
+ $('audio').textContent=muted||!audioCtx?'소리 켜기':audioFailed||!live?'재시도':'음소거';
+ $('audio').title=live&&!muted?'게임 소리 끄기':'게임 소리 시작 또는 복구';
+}
+function enableAudio(test=false){
+ if(muted||typeof window==='undefined'||document.hidden)return;
  try{
- if(!audioCtx){audioCtx=new (window.AudioContext||window.webkitAudioContext)();bus=audioCtx.createGain();bus.gain.value=volume;bus.connect(audioCtx.destination);setInterval(feed,32)}
- if(audioCtx.state==='suspended')audioCtx.resume().catch(()=>{$('audio').textContent='소리 재시도'});
- feed()
- }catch(e){$('audio').textContent='오디오 미지원'}
+ if(!audioCtx||audioCtx.state==='closed'){
+ try{if(typeof navigator!=='undefined'&&navigator.audioSession)navigator.audioSession.type='playback'}catch{}
+ audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+ nextSound=0;primed=false;bus=audioCtx.createGain();bus.gain.value=ref?0:volume;bus.connect(audioCtx.destination);
+ audioCtx.onstatechange=()=>{if(audioCtx.state==='running'){audioFailed=false;feed()}else primed=false;audioLabel()};
+ if(audioTimer===null)audioTimer=setInterval(feed,32)
+ }
+ if(audioCtx.state!=='running'){
+ const resume=audioCtx.resume();
+ if(resume&&resume.then)resume.then(()=>{audioFailed=false;mixVolume();feed()}).catch(()=>{audioFailed=true;audioLabel()})
+ }
+ if(!primed||test===true){
+ const rate=audioCtx.sampleRate,buf=audioCtx.createBuffer(1,test===true?Math.floor(rate*.14):1,rate);
+ if(test===true){const out=buf.getChannelData(0);for(let i=0;i<out.length;i++)out[i]=.22*Math.sin(Math.PI*i/out.length)*Math.sin(2*pi*660*i/rate)}
+ const src=audioCtx.createBufferSource();src.buffer=buf;src.connect(bus);src.start(0);primed=true
+ }
+ audioLabel();feed()
+ }catch(e){audioFailed=true;$('audio').textContent='재시도'}
 }
 function feed(){
  if(!audioCtx||audioCtx.state!=='running')return;
@@ -938,14 +1022,23 @@ function feed(){
  }}
 function mixVolume(){
  if(bus)bus.gain.setTargetAtTime(muted||ref||document.hidden?0:volume,audioCtx.currentTime,.018);
- $('audio').textContent=muted?'소리 켜기':'음소거';$('level').textContent=Math.round(volume*100)+'%'
+ audioLabel();$('level').textContent=Math.round(volume*100)+'%'
 }
-$('audio').onclick=()=>{muted=!muted;enableAudio();mixVolume()};
+$('audio').onclick=()=>{
+ if(muted||!audioCtx||audioCtx.state!=='running'||audioFailed){
+ muted=false;if(volume===0){volume=.32;$('volume').value=32}enableAudio(true)
+ }else muted=true;
+ mixVolume()
+};
 $('volume').oninput=e=>{volume=e.target.value/100;muted=!volume;enableAudio();mixVolume()};
 if(typeof window!=='undefined'){
- document.addEventListener('pointerdown',enableAudio,{passive:true});
- document.addEventListener('keydown',enableAudio);
- document.addEventListener('visibilitychange',mixVolume);
+ const unlock=e=>{
+ if(e.target===$('audio')||e.target===$('volume')||muted)return;
+ if(!audioCtx||audioCtx.state!=='running'||!primed)enableAudio()
+ };
+ for(const name of ['click','touchend','pointerup','keydown'])document.addEventListener(name,unlock,{capture:true,passive:true});
+ document.addEventListener('visibilitychange',()=>{mixVolume();if(!document.hidden&&audioCtx&&!paused)enableAudio()});
+ window.addEventListener('pageshow',()=>{if(audioCtx&&!paused)enableAudio()})
 }
 
 function model(){resolution();leftEdge=topEdge=N;rightEdge=lowerEdge=0;buf.fill(0);zbuf.fill(-999);cy=Math.cos(yaw*D);sy=Math.sin(yaw*D);let P=pitch+hover*Math.sin(clock*1.9)*.72,B=roll+hover*Math.sin(clock*1.41)*.94;
@@ -994,9 +1087,127 @@ function edgeNotice(){
 const pads=[[-15,30,'01'],[-165,205,'02'],[208,37,'03']],largePad=[-100,30,'04'],allPads=[...pads,largePad];
 const rings=[[-48,66],[-98,134],[-165,205],[-201,112],[-160,9],[-76,-80],[33,-107],[135,-68],[208,37],[156,117],[68,90],[0,0]];
 const dist=q=>Math.hypot(q[0]-px,q[1]-py),clamp=(x,l,u)=>Math.max(l,Math.min(u,x)),move=(x,y,d)=>x+clamp(y-x,-d,d);
+const thumbAxes=[{x:0,y:0},{x:0,y:0}];
+let phoneActive=false,stopSticks=()=>{},updateBar=()=>{};
+function stickHeld(k){
+ const [l,r]=thumbAxes;
+ switch(k){
+ case 'a':return l.x<0;case 'd':return l.x>0;
+ case 'w':return l.y<0;case 's':return l.y>0;
+ case 'q':return r.x<0;case 'e':return r.x>0;
+ case 'r':return r.y<0;case 'f':return r.y>0;
+ case 'space':return Math.abs(l.y)>=.85;
+ case 'shift':return Math.abs(l.x)>=.85||Math.abs(r.y)>=.85
+ }
+ return false
+}
+function setupMobile(){
+ if(typeof window==='undefined'||!window.matchMedia)return;
+ const mq=window.matchMedia('(any-pointer: coarse) and (max-width: 1180px), (max-width: 600px)');
+ const panel=$('settings'),sticks=[$('portStick'),$('starStick')],slots=new Map();
+ let menuPaused=false;
+ function release(i){
+ const node=sticks[i],axis=thumbAxes[i];
+ axis.id=null;axis.x=axis.y=0;
+ node.querySelector('i').style.transform='';node.classList.remove('active','boost')
+ }
+ stopSticks=()=>{release(0);release(1)};
+ function movePad(i,x,y){
+ const a=thumbAxes[i],node=sticks[i],R=a.r;
+ let u=(x-a.cx)/R,v=(y-a.cy)/R;
+ const length=Math.hypot(u,v),scale=Math.max(1,length);
+ u/=scale;v/=scale;
+ a.x=Math.abs(u)>.275?u:0;a.y=Math.abs(v)>.275?v:0;
+ const strong=(!i&&Math.abs(a.x)>=.85)||Math.abs(a.y)>=.85;
+ node.classList.toggle('boost',strong);
+ node.querySelector('i').style.transform='translate(-50%,-50%) translate('+u*R*.79+'px,'+v*R*.79+'px)'
+ }
+ function begin(i,id,x,y){
+ if(!phoneActive||paused||mode!=='air'||panel.open||thumbAxes[i].id!=null)return false;
+ const node=sticks[i],a=thumbAxes[i],b=node.getBoundingClientRect();
+ a.cx=b.left+b.width/2;a.cy=b.top+b.height/2;a.r=b.width*.43;a.id=id;
+ node.classList.add('active');movePad(i,x,y);return true
+ }
+ const block=e=>{if(e.cancelable)e.preventDefault()};
+ for(const el of [$('phone'),$('shell')]){
+ for(const event of ['contextmenu','selectstart','dragstart','gesturestart','gesturechange','gestureend'])el.addEventListener(event,e=>{if(phoneActive)block(e)},{passive:false});
+ }
+ for(const el of [$('pads'),$('screen')]){
+ for(const event of ['touchstart','touchmove'])el.addEventListener(event,e=>{if(phoneActive)block(e)},{passive:false})
+ }
+ sticks.forEach((node,i)=>{
+ const a=thumbAxes[i];
+ // Native touch identifiers stay with each thumb even outside its stick.
+ for(const name of ['touchstart','touchmove','touchend','touchcancel'])node.addEventListener(name,e=>{
+ block(e);
+ for(const t of Array.from(e.changedTouches)){
+ const id='t'+t.identifier;
+ if(name==='touchstart')begin(i,id,t.clientX,t.clientY);
+ else if(a.id===id){if(name==='touchmove')movePad(i,t.clientX,t.clientY);else release(i)}
+ }
+ },{passive:false});
+ node.addEventListener('pointerdown',e=>{
+ if(e.pointerType==='touch')return;block(e);
+ if(begin(i,e.pointerId,e.clientX,e.clientY))node.setPointerCapture(e.pointerId)
+ });
+ node.addEventListener('pointermove',e=>{if(a.id===e.pointerId)movePad(i,e.clientX,e.clientY)});
+ for(const name of ['lostpointercapture','pointerup','pointercancel'])node.addEventListener(name,e=>{if(a.id===e.pointerId)release(i)})
+ });
+ function relocate(id,target){
+ const el=$(id);
+ if(!slots.has(id)){const mark=document.createComment(id);el.before(mark);slots.set(id,mark)}
+ $(target).append(el)
+ }
+ function closeMenu(){
+ if(panel.open)panel.close();
+ if(menuPaused){menuPaused=false;if(!document.hidden)setPause(false)}
+ }
+ $('reset').onclick=()=>{closeMenu();reset();display()};
+ $('options').onclick=()=>{
+ clearInputs();menuPaused=on&&!paused;if(menuPaused)setPause(true);panel.showModal()
+ };
+ $('closeMenu').onclick=closeMenu;
+ panel.addEventListener('cancel',e=>{e.preventDefault();closeMenu()});
+ panel.addEventListener('click',e=>{if(e.target===panel&&e.clientX<panel.getBoundingClientRect().left)closeMenu()});
+ function refresh(){
+ if(!phoneActive)return;
+ const air=mode==='air';
+ if(!air||paused)stopSticks();
+ $('pads').classList.toggle('inactive',paused||!air);
+ $('ignition').textContent=on?'시동 끄기':'시동';
+ $('lift').textContent=mode==='ground'?'이륙':mode==='launch'?'이륙 중':mode==='landing'?'취소':occupied(closestPad())&&dist(closestPad())<=padRange?'점유': '착륙';
+ $('lock').textContent=hoverLock?'고정 해제':'호버 고정';
+ $('pause').textContent=paused?'재개':'일시정지';
+ $('thumbHint').textContent=mode==='ground'?'시동 → 점검 완료 후 이륙 · 메뉴에서 기체 선택':'왼쪽 선회 · 오른쪽 옆 이동 · 끝까지 밀면 급기동';
+ audioLabel()
+ }
+ updateBar=refresh;
+ function apply(){
+ closeMenu();clearInputs();phoneActive=mq.matches;
+ document.documentElement.classList.toggle('phone',phoneActive);
+ $('phone').hidden=!phoneActive;
+ if(phoneActive){
+ for(const id of ['ignition','lift','lock','audio','pause'])relocate(id,'bar');
+ relocate('fleet','phoneFleet');
+ for(const id of ['volume','level'])relocate(id,'soundRow');
+ for(const id of ['navCard','teleCard'])relocate(id,'infoCards');
+ relocate('reset','phoneFoot');
+ }else{
+ for(const [id,mark] of slots)mark.after($(id));
+ $('pause').textContent=paused?'계속':'일시정지';audioLabel()
+ }
+ display();refresh()
+ }
+ if(mq.addEventListener)mq.addEventListener('change',apply);else mq.addListener(apply);
+ window.addEventListener('orientationchange',()=>{clearInputs();refresh()});
+ window.addEventListener('pagehide',()=>{clearInputs();if(on)setPause(true)});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)clearInputs()});
+ apply()
+}
+
 const keys=new Set(),touch=new Map();
-const held=k=>(k==='shift'&&(keys.has('shiftleft')||keys.has('shiftright')))||keys.has(k)||Array.from(touch.values()).includes(k);
-function clearInputs(){keys.clear();touch.clear()}
+const held=k=>(phoneActive&&stickHeld(k))||(k==='shift'&&(keys.has('shiftleft')||keys.has('shiftright')))||keys.has(k)||Array.from(touch.values()).includes(k);
+function clearInputs(){keys.clear();touch.clear();stopSticks()}
 function reset(){
  homeFleet();
  flora.clear();parkedFrame=false;lastGround="";lastMapPad=null;
@@ -2534,9 +2745,18 @@ function display(){
  $('distance').textContent=dest?Math.round(dist(dest))+' m':'✓';
  $('notice').textContent=(air&&edgeNotice())||(air&&occupied(pad)&&range<=padRange?'03 주기 중 · '+(heavy?'04':'01·02')+' 이용':'')||((air||back)&&terrainWarning>0?'건물 접근 · 자동 고도 보정':'')|| (pan?'착륙장 이동 중':lockWarn>0?'H · 150 km/h 및 100 m 이하':locked&&hintTime>0?'착륙 · '+missing.join(' / ')+' 이하':held('r')&&h>=ceiling()-.1?'최고 고도 · '+ceiling()+' m':hoverLock&&held('shift')&&held('r')!==held('f')?(held('r')?'급상승':'급하강'):blocked?'정지 · S 유지 시 후진':strafe?(pct?(held('q')?'좌':'우')+' 이동 · '+pct+'%':'로터 15° 초과 시 옆 이동 가능'):fine&&speed>.45?'이동 중  ·  '+(speed*3.6).toFixed(1)+' km/h':ground?(!on?'I  ·  시동 켜기':checkTime?'시동 점검 중  ·  I로 종료':'T  ·  수직 이륙　 I  ·  시동 끄기'):back?'자동 복귀 중  ·  T로 취소':mode==='launch'?'24 m까지 자동 상승':route===rings.length?(locked?'코스 완료 · 착륙장으로 이동':'코스 완료 · T로 착륙'):air&&!hoverLock&&held('space')?'목표 '+Math.round(command*3.6)+' km/h · Space + W / S':brake&&!fine?'호버링 전환 중':'◆ '+(route+1)+' / '+rings.length+'　'+Math.round(dist(dest))+' m');
  for(let id of binds){$(id).classList.toggle('on',held(id));$(id).disabled=!air}
+ if(phoneActive){
+ const tip=$('notice');
+ if(mode==='ground'&&!pan)tip.textContent=!on?'시동을 눌러 시작':checkTime?'시동 점검 '+Math.ceil(checkTime):'이륙 준비 완료';
+ else if(mode==='landing')tip.textContent='자동 착륙 중 · 취소 가능';
+ else if(air&&!terrainWarning&&!edgeNotice()&&!lockWarn&&!hintTime&&!(occupied(pad)&&range<=padRange)){
+ tip.textContent=held('space')||held('shift')?'급기동':strafe?(pct?'옆 이동 '+pct+'%':'저속에서 옆 이동 가능'):reverse?'후진':hoverLock?'호버 고정 · 최대 79.2 km/h':('목표 '+Math.round(command*3.6)+' km/h')
+ }
+ updateBar()
+ }
 }
 const binds=['q','w','e','a','s','d','r','f','shift','space'];
-function setPause(v){paused=v;ref=v;clearInputs();$('shade').hidden=!v;$('pause').textContent=v?'계속':'일시정지';mixVolume()}
+function setPause(v){paused=v;ref=v;clearInputs();$('shade').hidden=!v;$('pause').textContent=v?'계속':'일시정지';mixVolume();updateBar()}
 function controls(){
  $('pick92').onclick=()=>chooseCraft(false);$('pickC').onclick=()=>chooseCraft(true);
  for(let id of binds){let b=$(id);b.onpointerdown=e=>{e.preventDefault();if(paused||mode!=='air')return;b.setPointerCapture(e.pointerId);touch.set(e.pointerId,id)};
@@ -2566,5 +2786,5 @@ function frame(t){
  if(!idle){acc+=dt;while(acc>=1/90){update(1/90);acc-=1/90}display()}
  requestAnimationFrame(frame)
 }
-controls();reset();display();requestAnimationFrame(frame)
+controls();reset();setupMobile();display();requestAnimationFrame(frame)
 </script></html>

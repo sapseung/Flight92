@@ -1,41 +1,101 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Flight 92 · 중앙섬 해군기지 · 7.0.1</title>
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Flight 92 · 중앙섬 해군기지 · 7.2.0</title>
 <style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;background:#071521;color:#f2fbff;font:14px system-ui,sans-serif;user-select:none}main{margin:auto;max-width:1520px;padding:16px}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}header{margin-bottom:12px}strong{font:bold 21px monospace;letter-spacing:2px}small,.small{font:12px monospace;color:#9ab7c8}button{font:600 14px system-ui;background:#163247;color:#eefaff;min-height:43px;border:1px solid #355467;border-radius:8px;padding:6px 11px;cursor:pointer;touch-action:none}button:active,.on{background:#175256;border-color:#69efce;color:#acffeb}button:disabled{opacity:.42;cursor:default}button:focus-visible{outline:2px solid #ffce75}#shell{display:grid;grid-template-columns:minmax(0,1fr) 302px;gap:14px}.view{position:relative;overflow:hidden;background:#1b607b;border-radius:14px;align-self:start}#screen{width:100%;display:block;image-rendering:pixelated;touch-action:none}aside{display:grid;gap:10px;align-content:start}article{padding:14px;border-radius:12px;background:#0e2434;border:1px solid #223d4f}#map{width:100%;display:block;margin:8px 0;border-radius:7px}.tele{display:grid;grid-template-columns:1fr 1fr;gap:14px 6px}.tele span{font:12px system-ui;color:#98b3c5}.tele b{font:bold 23px monospace;display:block;color:white}#lift{background:#71e6c3;color:#082d31;border:0}#space{color:#ffda8a}.ops{display:grid;grid-template-columns:1fr 1fr;gap:7px}#hint{line-height:1.6;color:#c6dfeb;font-size:13px;margin-top:10px}.hud{position:absolute;left:12px;right:12px;display:flex;gap:6px;pointer-events:none;align-items:center;justify-content:space-between}.hud div,#notice{background:#071a29da;border-radius:6px;padding:7px 10px;font:600 14px monospace;box-shadow:0 1px 3px #07162535}#notice{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);white-space:nowrap;font:600 13px system-ui;pointer-events:none}#stats{color:#94ffdf}#status{color:#ffdd94}#shade{position:absolute;inset:0;background:#071827a8;display:grid;place-content:center;text-align:center;font-weight:bold;font-size:20px;gap:12px}#shade[hidden]{display:none}#controls{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:9px 0}#controls button{font-size:13px;padding:5px}kbd{font:12px monospace;color:#86dbd0}footer{margin-top:12px}input{width:92px;accent-color:#74e8c8}.topright{display:flex;align-items:center;gap:7px}#audio,#pause,#reset{min-height:35px;font-size:12px}#help{line-height:1.8;color:#abc6d9;font-size:13px;margin:8px 0}#level{min-width:30px}#follow{color:#8be8d2}
-@media(min-width:961px){.view{position:sticky;top:8px}#shell{max-width:calc(100vh * 1.27 + 316px);margin:auto}#screen{max-height:88vh}}
-@media(max-width:960px){main{padding:8px}#shell{display:flex;flex-direction:column;gap:8px}aside{display:contents}#opsCard{order:1}.nav{order:2}.tele{order:3;grid-template-columns:repeat(4,1fr)}.view{order:0}article{padding:10px}#controls{grid-template-columns:repeat(3,1fr)}#help{font-size:12px}.nav canvas{max-height:180px;object-fit:contain}#hint{margin:5px 0}#subtitle,#level{display:none}header{margin:0 0 8px}strong{font-size:17px}.hud{left:6px;right:6px}.hud div,#notice{font-size:11px;padding:5px 6px}.tele b{font-size:17px}input{width:60px}.topright{gap:4px}#notice{bottom:6px}#opsCard{display:flex;flex-direction:column}.ops{grid-template-columns:1fr 1fr}#controls{margin:6px 0}}
-@media(max-height:520px) and (orientation:landscape){header{margin-bottom:4px}main{padding:4px}#help{display:none}#opsCard{padding:5px}#shell{display:grid;grid-template-columns:1fr 265px}.view{position:sticky;top:4px}.nav,.tele{grid-column:2}#screen{max-height:calc(100vh - 50px);object-fit:contain}#controls button{min-height:36px}.nav{display:none}}
-@media(min-width:961px) and (max-height:920px){main{padding:8px}article{padding:8px}aside{gap:6px}.tele{gap:5px}.tele b{font-size:18px}#map{max-height:16vh;object-fit:contain;margin:4px 0}#hint,#help{font-size:12px;line-height:1.4;margin:5px 0}button{min-height:36px}footer{margin-top:4px}#controls{margin:5px 0}header{margin-bottom:6px}}
-#fleet{display:flex;align-items:center;gap:8px;margin:0 auto 8px;max-width:1180px}
-#fleet button{min-height:34px;font-size:13px;padding:5px 12px}
-#fleet button[aria-pressed=true]{background:#83e7cf;color:#0c2835;border-color:#83e7cf;opacity:1}
-#fleetHint{font-size:12px;color:#abbdcb}
-@media(max-width:690px){#fleet{gap:4px;flex-wrap:wrap}#fleet button{flex:1;font-size:12px;padding:4px}#fleetHint{width:100%;text-align:center;font-size:11px}}
-#fps{position:absolute;bottom:10px;left:10px;color:#a0edda;background:#071c2bd9;padding:4px 8px;border-radius:5px;font:600 12px monospace;pointer-events:none;z-index:2}
-#controls #s{font-size:12px}.altHint{display:grid;place-content:center;color:#9ac2d0;font-size:11px;text-align:center}
-@media(max-width:620px){#fps{left:5px;bottom:6px;font-size:10px;padding:4px}#notice{max-width:calc(100% - 122px);white-space:normal;text-align:center;line-height:1.25}}
-button,#phone,.view,#settings{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
-#settings{color:#e2f1ff;background:#0b1c29;border:1px solid #355264;border-radius:16px;width:min(420px,94vw);max-height:86vh;max-height:86dvh;overscroll-behavior:contain;padding:16px}
-#settings::backdrop{background:#010b14c9}
-#settings #fleet{display:flex;flex-wrap:wrap;margin:12px 0}
-#settings #fleet button{flex:1;min-height:44px;white-space:nowrap;font-size:12px;padding:4px}
-#settings #fleetHint{width:100%;text-align:center}
-#settings #volume{width:65%;height:36px}
-#settings #level{display:block}
-#settings .nav,#settings .tele{display:block;margin:8px 0}
-#settings .tele{display:grid;grid-template-columns:1fr 1fr}
-#settings #map{max-height:none}
-#explain{font-size:13px;line-height:1.65;color:#bdd1e2}
-html.phone,html.phone body{overscroll-behavior:none;overflow:hidden;margin:0;height:100%;-webkit-text-size-adjust:100%}
-.phone main{--top:env(safe-area-inset-top,0px);--edge:max(8px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));--foot:max(8px,env(safe-area-inset-bottom,0px));--bar:48px;--vh:100vh;--usable:calc(var(--vh) - var(--bar) - var(--top) - var(--foot));--stick:min(39vw,184px,calc(var(--usable) * .44));position:fixed;inset:0;max-width:none;padding:0;height:var(--vh);background:radial-gradient(ellipse at 50% 40%,#123a52,#071521 75%)}
-@supports(height:100dvh){.phone main{--vh:100dvh}}
-.phone main>header,.phone #shell>aside{display:none}
-.phone #shell{display:block;max-width:none;position:absolute;inset:calc(var(--top) + var(--bar)) 0 var(--foot);touch-action:none}
-.phone .view{position:relative;top:0;margin:auto;width:min(100vw,calc((var(--usable) - var(--stick) - 38px)*1.43478));border-radius:8px;touch-action:none}
-.phone #screen{height:auto;width:100%;max-height:none;aspect-ratio:1320/920}
-.phone #bar{position:absolute;top:var(--top);left:var(--edge);right:var(--edge);height:var(--bar);display:flex;gap:4px;align-items:center;justify-content:center;touch-action:none}
-.phone #bar button{height:42px;min-height:0;min-width:0;flex:1 1 auto;max-width:120px;padding:0 3px;font:600 clamp(11px,2.9vw,14px) system-ui;white-space:nowrap}
-.phone #bar #lift{min-width:49px}
-.phone #pads{position:absolute;left:var(--edge);right:var(--edge);bottom:calc(var(--foot) + 31px + max(0px,(var(--usable) - var(--stick) - 69.7vw - 36px)*.45));display:flex;justify-content:space-around;align-items:center;pointer-events:none}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{color-scheme:dark;--ice:#94f9df;--dim:#abbdcf;--hud:1;--alpha:.72;--keys:.58;--stickFade:.84;--padZoom:1;--navZoom:1;--padX:max(12px,env(safe-area-inset-left),env(safe-area-inset-right));--padY:max(10px,env(safe-area-inset-top));--foot:max(10px,env(safe-area-inset-bottom))}
+body{margin:0;background:#06121e;color:#eff8ff;user-select:none;-webkit-user-select:none;font:14px system-ui,sans-serif}
+button,select{color:inherit;background:#153146;border:1px solid #395468;border-radius:8px;font:600 14px system-ui;min-height:36px;padding:6px 12px;touch-action:manipulation;cursor:pointer}
+button,.view,#phone,#settings{-webkit-touch-callout:none}
+button:hover{border-color:#7cb7bc}button:active,.on{background:#1b4e50;color:var(--ice)}button:disabled{opacity:.43;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #ffca6b}
+[hidden]{display:none!important}
+strong{font:bold 21px monospace;letter-spacing:2px}
+small,kbd{font:12px ui-monospace,monospace;color:var(--dim)}
+input{width:96px;accent-color:var(--ice)}input[type=checkbox]{width:19px;height:19px}
+main{width:100%;height:100vh;height:100dvh;display:flex;flex-direction:column;align-items:center;padding:8px 12px 10px;gap:8px;--stage:min(calc(100vw - 24px),calc((100dvh - 104px)*16/9))}
+#rails{width:100%;max-width:max(780px,var(--stage));z-index:15}
+header,footer,.row,.topright,#fleet,#audioKit,#soundRow{display:flex;align-items:center;gap:8px}
+header,footer,.row{justify-content:space-between}
+header{margin:0 0 6px}#audio,#pause,#reset,#full,#options{font-size:13px}
+#fleet button{font-size:13px;min-height:34px}#fleet button[aria-pressed=true],#lift{background:var(--ice);color:#082532;border-color:transparent;opacity:1}
+#lift:disabled{opacity:.5}
+#fleetHint{color:var(--dim);font-size:12px}
+#shell{min-height:0;flex:1;width:100%;display:grid;place-items:center;container-type:size}
+.view{position:relative;isolation:isolate;border-radius:12px;overflow:hidden;background:#0d3448;width:var(--stage);width:min(100cqw,177.777778cqh);aspect-ratio:16/9;touch-action:none;container-type:size}
+#screen{width:100%;height:100%;display:block;image-rendering:pixelated;touch-action:none}
+.view{--x:14px;--y:14px;--unit:clamp(11px,1.06cqw,17px)}
+.panel,#status,#heading,#stats,#teleCard,#notice,#fps,#escort,#mapInfo{background:rgb(5 23 39 / var(--alpha));border-radius:7px;box-shadow:0 1px 4px #06223320;font:600 calc(var(--unit)*var(--hud))/1.32 ui-monospace,monospace;font-variant-numeric:tabular-nums}
+#status,#heading,#fps,#escort,#notice{position:absolute;z-index:2;padding:.43em .7em;pointer-events:none}
+#status{top:var(--y);left:var(--x);color:#ffdb92}
+#heading{top:var(--y);left:50%;transform:translateX(-50%)}
+#escort{top:calc(var(--y) + 2.45em);left:var(--x);color:#adebe4}
+#escort:empty{display:none}
+#fps{bottom:var(--y);left:var(--x);font-size:calc(var(--unit)*var(--hud)*.86);color:var(--ice)}
+#notice{bottom:var(--y);left:50%;transform:translateX(-50%);max-width:53%;white-space:normal;text-align:center;width:max-content;font-family:system-ui,sans-serif}
+#instruments{position:absolute;top:var(--y);right:var(--x);width:calc(clamp(162px,17cqw,284px)*var(--hud));display:grid;gap:4px;z-index:3;pointer-events:none}
+#stats,#teleCard{color:var(--ice);text-align:center;padding:.44em .35em}
+#stats{white-space:nowrap;letter-spacing:-.04em}
+#teleCard{display:grid;grid-template-columns:1fr 1fr;gap:.3em;padding:.42em;font-size:calc(var(--unit)*var(--hud)*.92)}
+#teleCard span{display:grid;gap:1px}#teleCard b{font:inherit;white-space:nowrap}
+#teleCard small{font:500 .82em system-ui;color:#d1f2ed}
+#radar{position:relative;display:block;pointer-events:auto;width:100%;transform-origin:top right;cursor:zoom-in;border:1px solid #aeefe365;min-height:0;padding:0;overflow:hidden;background:transparent}
+#map{display:block;width:100%;height:auto}#mapInfo{display:flex;justify-content:space-between;color:#e4f8f9;font-size:calc(var(--unit)*.8*var(--hud));padding:4px 7px}
+#sector,#hint{display:none}
+#radar.expanded{position:fixed;z-index:22;top:50%;left:50%;transform:translate(-50%,-50%);width:min(82vw,126dvh,760px);cursor:zoom-out;box-shadow:0 0 0 200vmax #03121bd4;background:#0c2231}
+#radar.expanded #mapInfo{font-size:15px;padding:8px}#radar.expanded #sector,#radar.expanded #hint{display:block;padding:8px;font-size:13px}
+#keyViz{--key:clamp(28px,min(3.15cqw,5.35cqh),52px);position:absolute;bottom:var(--y);right:var(--x);display:grid;grid-template-columns:repeat(6,1fr);gap:4px;width:calc(var(--key)*3.45*var(--hud));pointer-events:none}
+#keyViz span{border:1px solid #d8edf747;border-radius:6px;display:grid;place-items:center;grid-column:span 2;height:calc(var(--key)*var(--hud)*.88);font:600 calc(var(--key)*.38*var(--hud)) ui-monospace,monospace;background:rgb(6 25 40 / var(--keys));color:#e3f2ff}
+#keyViz .long{grid-column:span 3}
+#keyViz span.pressed{background:var(--ice);color:#062d32;border-color:white}
+#keyViz span.hot{background:#ffc064;color:#321900}
+#keyViz span.blank{visibility:hidden}
+#shade{position:absolute;inset:0;background:#071827a8;display:grid;place-content:center;text-align:center;font-weight:bold;font-size:20px;gap:12px;z-index:9}
+#settings{padding:16px;border:1px solid #406076;color:#edfbff;background:#0a2031;border-radius:14px;width:min(460px,94vw);max-height:88vh;max-height:88dvh;overscroll-behavior:contain;overflow:auto;touch-action:pan-y}
+#settings::backdrop{background:#04101bc2}
+#settings .row:first-child{position:sticky;top:-16px;background:#0a2031;z-index:4;padding:6px 0}
+#settings section,#opsCard,#phoneFoot{margin-top:10px}
+#settings details{margin-top:10px;padding:12px;border:1px solid #294959;border-radius:10px;background:#102b3c}
+summary{font-weight:700;color:var(--ice);cursor:pointer}
+#settings label{display:flex;justify-content:space-between;align-items:center;min-height:36px;gap:5px}
+#settings input[type=range]{width:41%;height:30px}
+#settings output{font:12px monospace;color:var(--ice);width:36px;text-align:right}
+#settings .prefs label>span{margin-right:auto}
+#help,#explain,#keysHelp{font:13px/1.68 system-ui;color:#c2d6e4;margin-top:10px}
+.ops,#controls{display:grid;gap:6px;grid-template-columns:1fr 1fr;margin:8px 0}
+#controls{grid-template-columns:repeat(3,1fr)}
+#controls button,#space,#shift{touch-action:none}#controls button{padding:4px;font-size:13px}
+.altHint{font-size:11px;text-align:center;color:#9fc6dc;align-self:center}
+#authority{padding:6px 0;color:var(--ice)}
+#phoneFleet,#soundRow,#explain,#mobileAudio,.touchPref{display:none!important}
+#phoneFoot{font:12px monospace;color:var(--dim)}
+#topEdge{display:none}
+main.cinema{padding:0;gap:0;background:#010911}
+.cinema #rails{position:absolute;left:0;top:0;width:100%;max-width:none;background:#061522f5;padding:10px 18px;transform:translateY(-105%);transition:transform .18s}
+.cinema #topEdge{display:block;position:absolute;inset:0 0 auto;height:12px;z-index:16}
+.cinema #topEdge:hover+#rails,.cinema #rails:hover,.cinema #rails:focus-within,.cinema.reveal #rails{transform:translateY(0)}
+.cinema .view{border-radius:0}
+.noHud .view>:not(#screen):not(#shade),.noKeys #keyViz,.phone #keyViz,.phone #rails,.phone #opsCard,.phone #keysHelp,.phone .pcPref{display:none!important}
+#hudBack{display:none}
+.noHud #hudBack{display:block;position:absolute;top:var(--padY);right:var(--padX);z-index:10}
+@media(max-width:1000px){#subtitle,#level{display:none}}
+@media(max-width:780px){.topright{gap:3px}header button{padding:4px 7px}#fleetHint,header input{display:none}strong{font-size:16px}}
+@container(max-height:470px){#teleCard small{display:none}#keyViz{gap:2px}#instruments{max-width:24cqw}#mapInfo{display:none}}
+html.phone,html.phone body{overscroll-behavior:none;overflow:hidden;height:100%;-webkit-text-size-adjust:100%}
+.phone main{padding:0;gap:0;position:fixed;inset:0;--stick:min(calc(17vw * var(--padZoom)),calc(42dvh * var(--padZoom)),176px);--padBottom:calc(var(--foot) + 6px)}
+.phone .view{width:100%;height:100%;aspect-ratio:auto;border-radius:0;--x:var(--padX);--y:var(--padY);--unit:clamp(10px,2.8dvh,14px)}
+.phone #instruments{width:calc(clamp(118px,18vw,210px)*var(--hud));max-width:26vw;gap:3px}
+.phone #stats,.phone #teleCard{padding:3px;font-size:calc(var(--unit)*var(--hud));line-height:1.23}
+.phone #teleCard{gap:2px;font-size:calc(var(--unit)*var(--hud)*.92)}
+.phone #teleCard small{display:inline;font-size:.85em}
+.phone #teleCard span{display:grid;gap:0}
+.phone #status,.phone #heading,.phone #escort,.phone #fps,.phone #notice{padding:4px 6px}
+.phone #fps{top:calc(var(--y) + 5.9em);bottom:auto}
+.phone #escort:empty+#fps{top:calc(var(--y) + 3em)}
+.phone #mapInfo{display:none}.phone .expanded #mapInfo{display:flex}
+.phone #notice{bottom:var(--foot);max-width:49%;font-size:calc(11px * var(--hud))}
+.phone #bar{display:flex;position:absolute;left:50%;transform:translateX(-50%);bottom:calc(var(--foot) + 35px);gap:5px;max-width:calc(100% - 2 * (var(--stick) + var(--padX)) - 16px);z-index:5;touch-action:none}
+.phone #bar button{background:#0a1c2edb;font-size:13px;padding:5px 10px;white-space:nowrap;min-width:44px;min-height:44px;flex:1 1 auto}
+.phone #bar #lift{background:#90f8deeb;color:#07232e}
+.phone #pads{position:absolute;inset:auto var(--padX) var(--padBottom);display:flex;justify-content:space-between;pointer-events:none;z-index:4;opacity:var(--stickFade)}
 .stick{width:var(--stick);height:var(--stick);position:relative;border-radius:50%;background:radial-gradient(circle,#102f44e8 32%,#17485bbe 33%,#0a2435ce 65%,#071d30e6 66%);border:2px solid #8dbdc9a8;box-shadow:inset 0 0 0 5px #091e2a77,0 3px 10px #04142270;pointer-events:auto;touch-action:none;contain:layout}
 .stick>*{pointer-events:none;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:700 clamp(11px,calc(var(--stick)*.086),15px) system-ui;color:#d6f7ff;white-space:nowrap}
 .stick b:nth-child(1){top:14%}.stick b:nth-child(2){left:86%}.stick b:nth-child(3){top:86%}.stick b:nth-child(4){left:14%}
@@ -43,54 +103,347 @@ html.phone,html.phone body{overscroll-behavior:none;overflow:hidden;margin:0;hei
 .stick::after{content:"";position:absolute;inset:-6%;border-radius:50%}
 .stick.active{border-color:#9affda}.stick.boost{border-color:#ffbc58}.stick.boost i{background:#ffc46b;border-color:#fff1cc}
 #pads.inactive{opacity:.5}
-#thumbHint{position:absolute;bottom:calc(var(--foot) + 4px);text-align:center;width:100%;font-size:12px;color:#a8c4d7;pointer-events:none}
-.phone #shade{z-index:5}
-.phone .hud div,.phone #notice,.phone #fps,.phone #escort{font-size:clamp(10px,2.7vw,12px)!important}
-.phone .hud{left:5px;right:5px;gap:2px}
-.phone .hud div{padding:5px 4px}
-.phone #escort{top:37px!important;left:5px!important;line-height:18px!important}
-.phone #notice{white-space:normal;text-align:center;max-width:calc(100% - 105px);width:max-content;padding:4px;bottom:5px}
-@media(orientation:landscape){
- .phone main{--stick:min(21vw,174px,calc(var(--usable)*.60));--bar:46px}
- .phone .view{width:min(calc(100vw - 2 * var(--edge)),calc(var(--usable)*1.43478))}
- .phone #pads{bottom:calc(var(--foot) + 5px);justify-content:space-between}
- .phone #thumbHint{display:none}
- .phone #notice{max-width:min(55%,calc(100vw - 2 * (var(--edge) + var(--stick))))}
- .phone #fps{bottom:32px;left:50%;transform:translateX(-50%);font-size:10px!important;padding:2px 4px}
+#pads.inactive .stick{opacity:.55}
+#thumbHint{display:none}
+.phone #phoneFleet,.phone #explain{display:block!important}
+.phone #soundRow,.phone #mobileAudio,.phone .touchPref{display:flex!important}
+#mobileAudio{align-items:center;gap:6px;margin-top:12px}#mobileAudio>*{flex:1}
+#soundRow{justify-content:space-between}#soundRow #volume{width:64%}
+.phone #level{display:block}.phone #fleet{flex-wrap:wrap;margin:8px 0}.phone #fleet button{flex:1;min-height:44px;padding:4px;font-size:12px}
+.phone #fleetHint{display:block;width:100%;text-align:center}
+.phone #settings button{min-height:42px}
+.phone #gear{display:none}
+@media(orientation:landscape) and (max-height:385px){
+ .phone main{--stick:min(calc(16vw * var(--padZoom)),calc(38dvh * var(--padZoom)),145px)}
+ .phone #instruments{max-width:min(24vw,42dvh);width:calc(37dvh * var(--hud))}
+ .phone #teleCard small{display:none}
+ .phone #stats{font-size:clamp(9px,2.8dvh,11px)}
+ .phone #bar button{font-size:12px;padding:4px 6px}
 }
-.stick::before{position:absolute;left:50%;top:-24px;transform:translateX(-50%);background:#071b2cc9;color:#c3e9ec;font-size:11px;border-radius:12px;padding:2px 9px;white-space:nowrap;pointer-events:none}
-#portStick::before{content:'속도 · 선회'}#starStick::before{content:'고도 · 옆 이동'}
-@media(orientation:portrait) and (max-height:610px){.stick::before{display:none}}
-@media(orientation:landscape) and (max-height:305px){.stick::before{display:none}}
+@media(orientation:portrait){
+ .phone main{--stick:min(40vw,calc(34vw * var(--padZoom)));--padBottom:calc(var(--foot) + 24px)}
+ .phone .view{--unit:clamp(10px,2.8vw,14px)}
+ .phone #instruments{width:calc(35vw * var(--hud));max-width:41vw}
+ .phone #heading{left:37%;transform:none}
+ .phone #escort{max-width:47vw;top:calc(var(--y) + 2.6em)}
+ .phone #fps{top:calc(var(--y) + 8.5em)}
+ .phone #bar{bottom:calc(var(--padBottom) + var(--stick) + 14px);max-width:95%;width:min(90vw,370px)}
+ .phone #notice{max-width:90%;font-size:11px}
+ .phone #bar button{padding:4px 6px}
+}
+.phone .view:has(#radar.expanded){z-index:10}
+.phone main:has(#radar.expanded) #phone,.phone main:has(#shade:not([hidden])) #phone{visibility:hidden}
+#radar.expanded{position:fixed;inset:auto;top:50%;left:50%;max-width:none;max-height:90dvh;overflow:auto}
+#stats{pointer-events:auto;cursor:pointer;min-height:0}
+#instruments:has(.expanded){z-index:8}
+#instruments:has(.expanded) #teleCard,#instruments:has(.expanded) #stats{visibility:hidden}
+.phone #pads.inactive{opacity:var(--stickFade)}
+.phone .stick::before{position:absolute;left:50%;top:-19px;transform:translateX(-50%);background:#071b2ca8;color:#d7f5f9;font-size:10px;border-radius:8px;padding:1px 7px;white-space:nowrap}
+@media(orientation:landscape) and (min-height:390px){.phone #portStick::before{content:'속도 · 선회'}.phone #starStick::before{content:'선회 · 고도'}}
+.phone #bar button:disabled{opacity:.64}
+.phone #bar #lift:disabled{background:#193543de;color:#b6cfce}
+.phone #instruments{max-height:calc(100dvh - var(--padBottom) - var(--stick) - var(--padY) - 22px)}
+.phone #instruments:not(:has(.expanded)){grid-template-rows:minmax(0,auto) auto auto}
+.phone #radar:not(.expanded){max-height:100%}
+.phone #radar:not(.expanded) #map{height:100%;object-fit:contain}
+.phone .view:has(#radar.expanded) #instruments{max-height:none}
+.phone .view:has(#radar.expanded) #radar{width:min(84vw,117dvh,740px)}
+@media(orientation:portrait){
+ .phone #instruments{max-height:none}
+ .phone #heading{left:32%}
+ .phone #escort{max-width:55vw}
+}
+@media(orientation:landscape) and (max-height:325px){
+ .phone #bar{bottom:calc(var(--foot) + 23px);gap:3px}
+ .phone #bar button{min-height:36px;padding:2px 5px;font-size:11px}
+ .phone #notice{font-size:10px;padding:2px 5px}
+ .phone #instruments{width:clamp(103px,35dvh,126px)}
+}
+@media(max-width:360px){.phone #heading{left:29%;font-size:10px}.phone #status{max-width:26%;font-size:10px}.phone #stats{font-size:9px}}
+.phone.noHud #phone{visibility:hidden}
+.phone #radar:not(.expanded){aspect-ratio:544/292}
+.phone #bar button{letter-spacing:-.02em}
+.phone #radar.expanded #map{height:auto}
+.phone #instruments:has(#radar.expanded){z-index:12}
+@media(orientation:landscape) and (max-height:360px){
+ .phone #teleCard b{font-size:10px}
+ .phone #stats{font-size:9px}
+}
+#brief{position:fixed;inset:0;margin:auto;padding:0;width:min(810px,calc(100vw - 2 * var(--padX)));max-width:none;max-height:91vh;max-height:calc(100dvh - var(--padY) - var(--foot) - 6px);overflow:hidden;background:#0a2031;color:#f4f9ff;border:1px solid #415d72;border-radius:18px;box-shadow:0 24px 100px #0007;--gap:20px}
+#brief[open]{display:flex;flex-direction:column}
+#brief::backdrop{background:#02101fd9}
+.briefHead,.briefFoot,.cardHead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.briefHead,.briefFoot{flex:none;padding:16px var(--gap);background:#0d2639}
+.briefHead{border-bottom:1px solid #234158}
+.briefHead small,.briefTag{color:#90cbcf;font:600 12px system-ui;letter-spacing:.06em}
+.briefHead h1{font-size:22px;margin:4px 0 0;line-height:1.35}
+.briefTag{border:1px solid #396272;padding:4px 9px;border-radius:16px}
+.briefBody{min-height:0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;padding:var(--gap);display:grid;gap:var(--gap);grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);align-items:center}
+#airChoices{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-self:start}
+.airChoice{display:flex;flex-direction:column;text-align:left;align-items:stretch;min-width:0;gap:5px;background:#102d43;border:2px solid #304f66;color:#d5e5f1;padding:12px 10px;border-radius:12px}
+.airChoice[aria-pressed=true]{background:#123e46;color:#b2ffeb;border-color:var(--ice)}
+.airChoice:focus-visible{outline-offset:2px}
+.cardHead b{font:700 20px ui-monospace,monospace}.cardHead small{font-weight:700;color:#ffd58a}
+.airChoice canvas{width:100%;height:auto;image-rendering:pixelated;pointer-events:none;filter:drop-shadow(0 6px 3px #0004);margin:10px 0;background-image:linear-gradient(#b9e1ff0a 1px,transparent 1px),linear-gradient(90deg,#b9e1ff0a 1px,transparent 1px);background-size:16px 16px}
+.airType{font-size:15px;font-weight:700}.airMeta{font:500 12px/1.5 system-ui;color:#c1d6e5}
+.airChoice::after{content:"선택";text-align:center;padding:6px 0;background:#203f57;color:#c4daef;border-radius:6px;font:600 13px system-ui;margin-top:auto}
+.airChoice[aria-pressed=true]::after{content:"✓ 선택됨";background:#235958;color:var(--ice)}
+.quickGuide h2{margin:0 0 9px;font-size:15px}
+.quickGuide dl{display:grid;grid-template-columns:max-content 1fr;gap:7px 14px;line-height:1.4;font-size:13px;margin:0}
+.quickGuide dt{font-weight:bold;color:var(--ice)}
+.quickGuide dd{margin:0;color:#e1edf6}
+.landingTip{margin:14px 0 0;padding:10px 12px;border-radius:8px;background:#112d41;color:#c4d8e6;font:13px/1.6 system-ui}
+.landingTip b{color:#ffc977}.landingTip strong{font:700 13px system-ui;letter-spacing:0;color:#fff}
+.briefFoot{border-top:1px solid #294358;padding-block:12px}
+#chosenBase{color:#c3dce9;font-size:14px}
+#confirmBrief{color:#052b32;background:var(--ice);min-width:118px;height:44px;font-size:16px;border:none}
+#confirmBrief:active{background:#44ceb6}
+html:not(.phone) .touchGuide,.phone .keyboardGuide{display:none}
+@media(max-width:720px) and (orientation:portrait),(max-width:560px){
+ #brief{--gap:13px;width:min(460px,calc(100vw - 20px))}
+ .briefBody{grid-template-columns:1fr}
+ .airChoice{padding:9px;gap:3px}.airChoice canvas{margin:2px 0;max-height:105px;object-fit:contain}
+ .airMeta{font-size:clamp(10px,3vw,12px)}.cardHead b{font-size:17px}
+ .quickGuide dl{font-size:13px;gap:6px 11px}.briefHead h1{font-size:19px}
+ #confirmBrief{min-width:86px}.briefFoot{padding-block:9px}#chosenBase{font-size:12px}
+ .landingTip{margin-top:8px}
+}
+@media(max-height:560px) and (orientation:landscape){
+ #brief{--gap:12px;width:min(805px,calc(100vw - 2 * var(--padX)))}
+ .briefHead{padding-block:7px}.briefHead h1{font-size:16px;margin:0}.briefHead small,.quickGuide h2{display:none}
+ .briefBody{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:start}
+ .briefFoot{padding-block:6px}#confirmBrief{height:38px;font-size:14px}
+ .airChoice{padding:7px;gap:2px}.airChoice canvas{margin:0;max-height:82px;object-fit:contain}
+ .airMeta,.airChoice::after{font-size:11px}.cardHead b{font-size:16px}.airType{font-size:13px}
+ .quickGuide dl{font-size:12px;gap:5px 9px}.landingTip{padding:6px 8px;font-size:12px;margin-top:7px}
+}
+@media(max-width:560px) and (orientation:landscape){.briefBody{grid-template-columns:1fr}}
+.phone #pads{align-items:flex-end;--rack:min(30vw,calc(var(--stick) * 1.52));--travel:min(calc(var(--stick) * 1.55),calc(100dvh - var(--padBottom) - 94px))}
+.phone #rack{width:var(--rack);height:var(--travel);display:grid;grid-template-columns:34% 1fr 1fr;grid-template-rows:1fr repeat(2,min(31%,68px));gap:5px;font-size:clamp(11px,1.55vw,14px)}
+#rack button,#portStick{touch-action:none;pointer-events:auto;border-radius:12px;border:1px solid #c3efff99;background:#05192ceb;color:#f1faff;min-width:0;padding:0;box-shadow:0 2px 6px #00112250}
+#rack button{font:bold 1em system-ui;white-space:nowrap}
+#rack button.active{background:#007d99;border-color:#acfaff}
+#rack button:disabled{opacity:.54}
+#revPad{grid-column:2/4;grid-row:2}
+#leftPad,#rightPad{grid-row:3}
+#rack button b{display:block;color:#8df1ff;font-size:1.35em;line-height:1.1}
+#portStick{grid-column:1;grid-row:1/4;position:relative;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;--pct:0%}
+#portStick>*{pointer-events:none}
+#portStick .end{height:22%;display:grid;place-items:center;background:#3e2a1be8;color:#ffc680;font-weight:800;white-space:nowrap}
+#portStick.up .end:first-child,#portStick.down .end:last-child{background:#e2892c;color:#101827}
+#rail{position:absolute;inset:22% 0;background:linear-gradient(#68dae7,#68dae7) center bottom/5px var(--pct) no-repeat,repeating-linear-gradient(#a1c2d5 0 1px,transparent 1px 10%) 15% center/14% 100% no-repeat,linear-gradient(#50667b,#50667b) center/5px 100% no-repeat}
+#lever{position:absolute;left:4%;right:4%;bottom:var(--pct);transform:translateY(50%);background:#87edff;color:#062431;border-radius:6px;line-height:1.8;text-align:center;box-shadow:0 2px 6px #00112288}
+#portStick.up #lever,#portStick.down #lever{background:#ffc67e}
+#pads.inactive #rack{opacity:.55}
+#starStick b{font-size:clamp(10px,calc(var(--stick) * .078),14px)}
+#starStick b.hot{color:#ffc170}
+@media(orientation:landscape){
+ .phone #bar{left:calc(50% + 4vw);max-width:calc(54vw - 2 * var(--padX) - 10px)}
+ .phone #notice{left:54%;max-width:40%}
+ .phone #starStick::before{content:'선회 · 고도'}
+}
+@media(orientation:portrait){
+ .phone #pads{--rack:47vw;--travel:min(31dvh,59vw)}
+ .phone #bar{bottom:calc(var(--padBottom) + min(31dvh,59vw) + 10px)}
+}
 </style>
-<main><header><div><strong>FLIGHT <span style="color:#74e8c8">92</span></strong>　<small id="subtitle">07　/　중앙섬 해군기지 · 7.0.1</small></div><div class="topright"><button id="audio">음소거</button><input id="volume" aria-label="음량" type="range" value="32" min="0" max="100"><small id="level">32%</small><button id="pause">일시정지</button></div></header>
+<main id="game"><div id="topEdge"></div><div id="rails"><header><div><strong>FLIGHT <span style="color:#74e8c8">92</span></strong>　<small id="subtitle">07　/　중앙섬 해군기지 · 7.2.0</small></div><div class="topright"><button id="audio">음소거</button><input id="volume" aria-label="음량" type="range" value="32" min="0" max="100"><small id="level">32%</small><button id="pause">일시정지</button><button id="options" title="메뉴 (M)">메뉴</button><button id="full" title="전체 화면 (G)">전체 화면</button></div></header>
 <nav id="fleet" aria-label="기체 선택"><button id="pick92" aria-pressed="true">92　다목적기</button><button id="pickC" aria-pressed="false">C-03B　대형 수송기</button><span id="fleetHint"></span></nav>
-<div id="shell"><div class="view"><canvas id="screen" width="1320" height="920"></canvas>
-<div id="escort" style="position:absolute;left:10px;top:46px;background:#071c2bd9;color:#acf0e4;font:600 12px monospace;border-radius:5px;line-height:23px;pointer-events:none"></div><div id="fps">FPS —</div><div class="hud" style="top:9px"><div id="status"></div><div id="heading"></div><div id="stats"></div></div>
-<div id="notice"></div><div id="shade" hidden>비행 일시정지<button id="resume">계속 비행</button></div></div>
-<aside><article id="navCard" class="nav"><div class="row">항법 지도 <small id="sector">8 × 8 km · 북쪽 ↑</small></div><canvas id="map" width="544" height="292"></canvas><div class="row"><b id="follow"></b><small id="distance"></small></div><div id="hint">민트색 원을 순서대로 통과하세요. 코스를 벗어나도 자유롭게 비행할 수 있습니다.</div></article>
-<article id="teleCard" class="tele"><span>목표 속도 · km/h<b id="throttle"></b></span><span>상승률 · m/s<b id="vertical"></b></span><span>로터 각도<b id="angle"></b></span><span>회전수 · RPM<b id="rpm"></b></span></article>
-<article id="opsCard"><div class="ops"><button id="ignition">시동 켜기 · I</button><button id="lift">수직 이륙 · T</button><button id="space" style="grid-column:1/-1">급가감속 <kbd>Space</kbd></button></div>
+</div>
+<div id="shell"><div class="view" id="view"><canvas id="screen" width="1600" height="900"></canvas>
+<div id="status"></div><div id="heading"></div><div id="escort"></div><div id="fps">FPS —</div>
+<div id="instruments">
+<button id="radar" aria-expanded="false" aria-label="항법 지도 확대 또는 축소" title="지도 확대"><span id="sector"></span><canvas id="map" width="544" height="292"></canvas><span id="mapInfo"><span id="follow"></span><span id="distance"></span></span><span id="hint">북쪽 ↑　·　지도를 다시 누르면 축소됩니다</span></button>
+<button id="stats" aria-expanded="true" title="상세 계기판 접기"></button>
+<div id="teleCard"><span><small>목표 속도</small><b id="throttle"></b></span><span><small>상승률</small><b id="vertical"></b></span><span><small>로터 각도</small><b id="angle"></b></span><span><small>회전수</small><b id="rpm"></b></span></div>
+</div><div id="keyViz" aria-hidden="true"><span class="key" id="key-q">Q</span><span class="key" id="key-w">W</span><span class="key" id="key-e">E</span><span class="key" id="key-a">A</span><span class="key" id="key-s">S</span><span class="key" id="key-d">D</span><span class="key" id="key-f">↓</span><span class="blank" id="key-"></span><span class="key" id="key-r">↑</span><span class="long" id="key-shift">Shift</span><span class="long" id="key-space">Space</span></div>
+<div id="notice"></div><div id="shade" hidden>비행 일시정지<button id="resume">계속 비행</button></div></div></div>
+<section id="phone" hidden aria-label="모바일 비행">
+ <div id="bar"></div>
+ <div id="pads">
+  <div id="rack">
+   <div id="portStick" role="group" aria-label="목표 속도"><span class="end">급가속</span><div id="rail"><b id="lever">0%</b></div><span class="end">급제동</span></div>
+   <button id="revPad">후진</button><button id="leftPad"><b>←</b>좌이동</button><button id="rightPad"><b>→</b>우이동</button>
+  </div>
+  <div class="stick" id="starStick" role="group" aria-label="상승 하강 좌우 선회"><b>상승</b><b>우선회</b><b>하강</b><b>좌선회</b><i></i></div>
+ </div>
+ <div id="thumbHint">왼쪽 속도 · 오른쪽 선회와 고도</div>
+</section>
+
+<dialog id="brief" aria-labelledby="briefTitle">
+ <div class="briefHead"><div><small>FLIGHT 92　 /　 중앙섬 해군기지</small><h1 id="briefTitle">기체 선택과 비행 조작</h1></div><span class="briefTag">7.2.0</span></div>
+ <div id="briefScroll" class="briefBody">
+  <div id="airChoices" role="group" aria-label="출발 기체 선택">
+   <button id="start92" class="airChoice" aria-pressed="true">
+    <span class="cardHead"><b>92호</b><small>01</small></span>
+    <canvas id="art92" width="420" height="246" aria-hidden="true"></canvas>
+    <span class="airType">다목적기</span><span class="airMeta">단독 비행 · 342 km/h</span>
+   </button>
+   <button id="startC" class="airChoice" aria-pressed="false">
+    <span class="cardHead"><b>C-03B</b><small>04</small></span>
+    <canvas id="artC" width="420" height="246" aria-hidden="true"></canvas>
+    <span class="airType">대형 수송기</span><span class="airMeta">호위기 2대 · 288 km/h</span>
+   </button>
+  </div>
+  <section class="quickGuide">
+   <div class="keyboardGuide">
+    <h2>키보드 조작</h2>
+    <dl>
+     <dt>I → T</dt><dd>시동 점검 후 이륙</dd>
+     <dt>W / S</dt><dd>가속 / 감속 · 정지 후 S로 후진</dd>
+     <dt>A / D</dt><dd>좌우 선회</dd>
+     <dt>Q / E</dt><dd>저속에서 좌우 이동</dd>
+     <dt>↑ / ↓</dt><dd>상승 / 하강</dd>
+     <dt>Shift</dt><dd>선회·상승·하강과 함께 눌러 급기동</dd>
+     <dt>Space</dt><dd>W 또는 S와 함께 눌러 급가감속</dd>
+     <dt>H</dt><dd>호버 고정 해제 또는 재설정</dd>
+    </dl>
+   </div>
+   <div class="touchGuide">
+    <h2>터치 조작</h2>
+    <dl>
+     <dt>시동 → 이륙</dt><dd>시동 점검이 끝나면 이륙</dd>
+     <dt>스로틀</dt><dd>왼쪽을 밀어 목표 속도 설정 · 손을 떼도 유지</dd>
+     <dt>급기동</dt><dd>맨 위 급가속 · 맨 아래 급제동을 눌러 유지</dd>
+     <dt>왼쪽 버튼</dt><dd>저속 좌우 이동 · 정지 후 후진을 길게 누르기</dd>
+     <dt>오른스틱</dt><dd>좌우 선회 · 상하 고도 · 끝까지 밀면 급기동</dd>
+     </dl>
+   </div>
+   <p class="landingTip"><b>자동 착륙</b>　착륙장까지 80m 이내, 고도 80m 이하, 속도 79.2km/h 이하에서 <strong class="keyboardGuide">T</strong><strong class="touchGuide">착륙</strong> 버튼을 누르세요.</p>
+  </section>
+ </div>
+ <div class="briefFoot"><div id="chosenBase" aria-live="polite"></div><button id="confirmBrief">확인</button></div>
+</dialog>
+<dialog id="settings" aria-label="비행 메뉴"><div class="row"><strong>FLIGHT 92</strong><button id="closeMenu">닫기</button></div>
+<div id="phoneFleet"></div><div id="mobileAudio"></div><div id="soundRow"><label for="volume">음량</label></div>
+<p id="explain">왼쪽 스로틀로 목표 속도를 설정해요. 호버 고정에서는 100%가 79.2km/h예요. 맨 위와 아래를 누르는 동안 급가속과 급제동이 작동하고 손을 떼면 각각 100%, 0%가 유지돼요. 정지 후 로터가 수직이 되면 후진을 누르세요. 옆 이동은 저속에서 가능해요. 오른쪽 스틱은 좌우 선회와 상하 고도를 조절하고 끝까지 밀면 해당 방향으로 급기동해요.</p>
+ 
+<details class="pcPref" open><summary>조작 패널 · 비행 가이드</summary><article id="opsCard"><div class="ops"><button id="ignition">시동 켜기 · I</button><button id="lift">수직 이륙 · T</button><button id="space" style="grid-column:1/-1">급가감속 <kbd>Space</kbd></button></div>
 <div id="controls">
 <button id="q">좌 이동 <kbd>Q</kbd></button><button id="w">가속 <kbd>W</kbd></button><button id="e">우 이동 <kbd>E</kbd></button>
 <button id="a">좌선회 <kbd>A</kbd></button><button id="s">감속 <kbd>S</kbd></button><button id="d">우선회 <kbd>D</kbd></button>
 <button id="f">하강 <kbd>↓</kbd></button><span class="altHint">정지 후 S<br>후진</span><button id="r">상승 <kbd>↑</kbd></button>
-</div><div class="row"><button id="shift">급기동 <kbd>Shift</kbd></button><button id="lock" aria-pressed="false">호버 고정 H</button></div><div class="row"><small id="authority"></small></div><div id="help">지상에서 I로 시동을 켜거나 끄고 점검 후 T로 이륙합니다. ↑·↓ 또는 R·F로 고도 조절, S로 감속 후 계속 누르면 후진합니다. 일반 비행은 최고 250 m. Space + W·S로 급가속·급감속하고 Shift + A·D 또는 ↑·↓로 급기동합니다.<br>H는 150 km/h·100 m 이하에서 켤 수 있습니다. 고정 시 최대 79.2 km/h, W·S는 전후진, A·D는 기수 회전, Q·E는 옆 이동입니다. 손을 떼면 정지합니다.<br>92호는 01~03, C-03B는 03·04를 사용합니다. 흙 착륙장 03은 한 번에 한 대만 주기할 수 있습니다. T 자동 착륙은 거리 80 m·고도 80 m·속도 79.2 km/h 이하여야 합니다.</div><footer><small id="gear"></small><button id="reset">처음으로</button></footer></article></aside></div><section id="phone" hidden aria-label="모바일 비행">
- <div id="bar"><button id="options">메뉴</button></div>
- <div id="pads">
-  <div class="stick" id="portStick" role="group" aria-label="가속 감속 좌우 선회"><b>가속</b><b>우</b><b>감속</b><b>좌</b><i></i></div>
-  <div class="stick" id="starStick" role="group" aria-label="상승 하강 좌우 이동"><b>상승</b><b>우</b><b>하강</b><b>좌</b><i></i></div>
- </div>
- <div id="thumbHint">왼쪽 선회 · 오른쪽 옆 이동 · 끝까지 밀면 급기동</div>
-</section>
-<dialog id="settings"><div class="row"><strong>FLIGHT 92</strong><button id="closeMenu">닫기</button></div>
- <div id="phoneFleet"></div>
- <div class="row" id="soundRow"><label for="volume">음량</label></div>
- <p id="explain">왼손은 가속·감속과 선회, 오른손은 상승·하강과 옆 이동을 조작해요. 정지 후 감속을 유지하면 후진합니다. 스틱 끝까지 밀면 주황색으로 바뀌며 급기동합니다. 옆 이동은 저속에서만 가능해요.</p>
- <div id="infoCards"></div>
- <div id="phoneFoot" class="row">7.0.1</div>
-</dialog>
+</div><div class="row"><button id="shift">급기동 <kbd>Shift</kbd></button><button id="lock" aria-pressed="false">호버 고정 H</button></div><div class="row"><small id="authority"></small></div><div id="help">지상에서 I로 시동을 켜거나 끄고 점검 후 T로 이륙합니다. ↑·↓ 또는 R·F로 고도 조절, S로 감속 후 계속 누르면 후진합니다. 일반 비행은 최고 250 m. Space + W·S로 급가속·급감속하고 Shift + A·D 또는 ↑·↓로 급기동합니다.<br>H는 150 km/h·100 m 이하에서 켤 수 있습니다. 고정 시 최대 79.2 km/h, W·S는 전후진, A·D는 기수 회전, Q·E는 옆 이동입니다. 손을 떼면 정지합니다.<br>92호는 01~03, C-03B는 03·04를 사용합니다. 흙 착륙장 03은 한 번에 한 대만 주기할 수 있습니다. T 자동 착륙은 거리 80 m·고도 80 m·속도 79.2 km/h 이하여야 합니다.</div><footer><small id="gear"></small><button id="reset">처음으로</button></footer></article>
+<p id="keysHelp">M 메뉴　 G 전체 화면　 U HUD 숨기기<br>지도 클릭으로 확대하고 속도·고도 버튼으로 계기판을 접습니다.</p></details>
+<details class="prefs" open><summary>화면 설정</summary>
+<label class="pcPref">렌더링 해상도<select id="set-quality"><option value="900">1600 × 900</option><option value="1080">1920 × 1080</option></select></label>
+<label class="pcPref">기동 입력 표시<input id="set-keyState" type="checkbox" checked></label>
+<label class=""><span>계기 크기</span><input type="range" id="set-hud" min="85" max="115" step="5"><output id="val-hud"></output></label><label class=""><span>지도 배경 불투명도</span><input type="range" id="set-navAlpha" min="20" max="100" step="5"><output id="val-navAlpha"></output></label><label class=""><span>계기 배경 불투명도</span><input type="range" id="set-alpha" min="20" max="100" step="5"><output id="val-alpha"></output></label><label class="pcPref"><span>입력 표시 배경 불투명도</span><input type="range" id="set-keys" min="15" max="95" step="5"><output id="val-keys"></output></label><label class="touchPref"><span>조작부 크기</span><input type="range" id="set-padZoom" min="80" max="115" step="5"><output id="val-padZoom"></output></label><label class="touchPref"><span>조작부 불투명도</span><input type="range" id="set-stickFade" min="20" max="100" step="5"><output id="val-stickFade"></output></label>
+<div class="row"><button id="factory">기본 설정</button><button id="clean">HUD 숨기기</button></div>
+<small>지도를 눌러 확대 · 속도와 고도를 눌러 상세 계기 접기<br>HUD를 숨기면 모바일 조작부도 사라져요. 비행 화면을 누르면 다시 표시됩니다.</small>
+</details><div id="phoneFoot" class="row">7.2.0 <small id="audioPath">오디오 · 대기</small></div></dialog>
 </main><script>
+// Display settings are independent of the aircraft physics and map coordinates.
+const defaults={hud:100,navAlpha:65,alpha:72,keys:58,padZoom:100,stickFade:84,keyState:true,quality:'900'};
+const settings71={...defaults};
+let hudOff=false,collapsed=false;
+let VW=1600,VH=900,BW=800,BH=450,cam=VH/920;
+function canvasSize(w,h0){
+ const portrait=phoneActive&&h0>w;
+ let w1,h1;
+ if(phoneActive){
+ const ratio=w/Math.max(1,h0),unit=Math.min(660,Math.sqrt(1050000/Math.max(ratio,1/ratio)));
+ w1=2*Math.round(unit*Math.max(1,ratio)/2);h1=2*Math.round(unit*Math.max(1,1/ratio)/2)
+ }else{h1=Number(settings71.quality);w1=h1*16/9}
+ VW=w1;VH=h1;BW=VW/2;BH=VH/2;
+ cam=Math.min(VH/920,VW/(portrait?1260:1360));
+ const surface=$('screen');
+ if(surface.width!==VW||surface.height!==VH||backdrop.width!==BW||backdrop.height!==BH){
+ surface.width=VW;surface.height=VH;backdrop.width=BW;backdrop.height=BH;
+ seaRow=new Uint32Array(BW);seaBase=new Uint32Array(BW*BH);
+ oceanFrame=bctx.createImageData(BW,BH);waterPixels=new Uint32Array(oceanFrame.data.buffer);
+ baseK=null;coastKey='';lastGround='';parkedFrame=false;lastMapPad=null;
+ }
+}
+function initLayout(){
+ const root=document.documentElement,main=$('game'),view=$('view'),panel=$('settings');
+ try{const saved=JSON.parse(localStorage.getItem('flight92.layout71'));if(saved)for(const key in defaults){
+ const x=saved[key];if(key==='quality'?['900','1080'].includes(x):typeof x===typeof defaults[key])settings71[key]=x
+ }}catch{}
+ const storeUI=()=>{try{localStorage.setItem('flight92.layout71',JSON.stringify(settings71))}catch{}};
+ function updateSize(){
+ const r=view.getBoundingClientRect();
+ if(r.width<1||r.height<1)return;
+ canvasSize(r.width,r.height);
+ parkedFrame=false;lastGround='';display()
+ }
+ let queued=0;
+ function schedule(){
+ if(!queued)queued=requestAnimationFrame(()=>{queued=0;updateSize()})
+ }
+ function paint(){
+ for(const key of Object.keys(defaults)){
+ const field=$('set-'+key);
+ if(key==='keyState'){field.checked=settings71[key];root.classList.toggle('noKeys',!field.checked);continue}
+ field.value=settings71[key];
+ if(key==='quality')continue;
+ settings71[key]=Number(field.value);
+ $('val-'+key).textContent=field.value+'%';
+ root.style.setProperty('--'+key,field.value/100)
+ }
+ mapDraw();schedule()
+ }
+ for(const key of Object.keys(defaults)){
+ const field=$('set-'+key);
+ field.oninput=()=>{settings71[key]=key==='keyState'?field.checked:key==='quality'?field.value:Number(field.value);paint();storeUI()}
+ }
+ $('factory').onclick=()=>{Object.assign(settings71,defaults);paint();storeUI()};
+ function setMap(value){
+ $('radar').classList.toggle('expanded',value);$('radar').setAttribute('aria-expanded',String(value));
+ $('radar').title=value?'지도 축소':'지도 확대';clearInputs()
+ }
+ $('radar').onclick=()=>setMap(!$('radar').classList.contains('expanded'));
+ function toggleTele(){
+ collapsed=!collapsed;$('teleCard').hidden=collapsed;
+ $('stats').setAttribute('aria-expanded',String(!collapsed));$('stats').title=collapsed?'상세 계기판 펼치기':'상세 계기판 접기'
+ }
+ $('stats').onclick=toggleTele;
+ function toggleHUD(){
+ setMap(false);clearInputs();hudOff=!hudOff;root.classList.toggle('noHud',hudOff);
+ $('clean').textContent=hudOff?'HUD 다시 표시':'HUD 숨기기';
+ if(panel.open)$('closeMenu').click();
+ parkedFrame=false;lastGround='';coastKey='';display()
+ }
+ $('clean').onclick=toggleHUD;
+ $('screen').addEventListener('click',()=>{if(hudOff)toggleHUD()});
+ $('screen').addEventListener('touchend',()=>{if(hudOff)toggleHUD()},{passive:true});
+ function fullState(){
+ const full=!!(document.fullscreenElement||document.webkitFullscreenElement);
+ if(full&&document.activeElement?.blur)document.activeElement.blur();
+ main.classList.toggle('cinema',full);$('full').textContent=full?'전체 화면 종료':'전체 화면';
+ if(full)reveal();schedule()
+ }
+ let timer;
+ function reveal(){
+ main.classList.add('reveal');clearTimeout(timer);
+ timer=setTimeout(()=>main.classList.remove('reveal'),1750)
+ }
+ function toggleFull(){
+ if(phoneActive)return;
+ $('full').blur();
+ const fail=()=>{$('full').textContent='전체 화면 불가';setTimeout(fullState,2000)};
+ try{
+ const api=document.fullscreenElement||document.webkitFullscreenElement?
+ (document.exitFullscreen||document.webkitExitFullscreen).call(document):
+ (main.requestFullscreen||main.webkitRequestFullscreen).call(main);
+ if(api&&api.catch)api.catch(fail)
+ }catch{fail()}
+ }
+ $('full').onclick=toggleFull;
+ for(const name of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(name,fullState);
+ $('topEdge').addEventListener('pointerenter',reveal);
+ document.addEventListener('keydown',e=>{
+ if($('brief').open||e.ctrlKey||e.altKey||e.metaKey||e.repeat)return; if(panel.open){if(e.code==='KeyM')$('closeMenu').click();return}
+ if(e.code==='Escape'&&$('radar').classList.contains('expanded')){setMap(false);return}
+ if(e.code==='KeyU')toggleHUD();
+ if(e.code==='KeyM')$('options').click();
+ if(e.code==='KeyG'&&!phoneActive)toggleFull()
+ });
+ window.addEventListener('resize',schedule);
+ if(typeof ResizeObserver!=='undefined')new ResizeObserver(schedule).observe(view);
+ paint();updateSize()
+}
+
 const $=id=>document.getElementById(id),g=$('screen').getContext('2d'),img=new Image(),pi=Math.PI;
 let a=90,target=90,r=0,p=0,on=false,ref=false,auto=-1;
 const tile=document.createElement('canvas'),ctx=tile.getContext('2d');let pixels,buf,zbuf,material,N,step;
@@ -112,7 +465,7 @@ function paintParked(){
  const other=hangar[+!heavy],big=!heavy;
  const u=airX+(other.x-px)*seaScale,v=bottom+(other.y-py)*seaScale*sinView;
  const k=seaScale*(big?.06:.04),size=other.side*k;
- if(!other.image||u< -size/2||u>1320+size/2||v< -size/2||v>920+size/2)return;
+ if(!other.image||u< -size/2||u>VW+size/2||v< -size/2||v>VH+size/2)return;
  const scale=k*(big?1.3:1);
  g.save();g.globalAlpha=.54;g.imageSmoothingEnabled=false;
  g.drawImage(other.shadow,u-720*scale,v-640*scale,1440*scale,1280*scale);
@@ -124,11 +477,11 @@ function primeFleet(){
  layout();model();parkImage(other);heavy=active;px=oldPX;py=oldPY;yaw=oldYaw;p=oldP;hullKey=''
 }
 
-function chooseCraft(next){
+function chooseCraft(next,instant=false){
  if(paused||mode!=='ground'||on||r>0||next===heavy||pan||bounce)return;
  layout();model();parkImage(hangar[+heavy]);
  const old=hangar[+heavy],dest=hangar[+next];
- pan={from:old,to:dest,age:0,zoom:heavy?.61:1};
+ pan=instant?null:{from:old,to:dest,age:0,zoom:heavy?.61:1};
  disband();heavy=next;px=dest.x;py=dest.y;yaw=dest.yaw;p=dest.p;
  reverse=false;stopTime=0;hullKey='';lastGround='';lastMapPad=null;parkedFrame=false;clearInputs();flora.clear();homeCamera();display()
 }
@@ -962,22 +1315,24 @@ function trails(){
 // Short, scheduled PCM buffers, synthesized locally. State changes are smoothed per sample.
 let volume=.32,muted=false,audioCtx=null,bus,nextSound=0,tilting=false,gearing=false;
 function synthesizer(){
- let low=0,mid=0,dust=0,rot=0,whine=0,servo=0,pump=0,rpm=0,wind=0,act=0,hyd=0,hit=0,start=0,stop=0,impactPhase=0;
+ let low=0,mid=0,dust=0,rot=0,whine=0,servo=0,pump=0,rpm=0,wind=0,act=0,hyd=0,hit=0,start=0,stop=0,impactPhase=0,impact=0,starter=0,shutdown=0;
  return {
  event(id){if(id==='hit')hit=1;if(id==='start')start=1;if(id==='stop')stop=1},
  fill(data,rate,state){
+ const heavy=!!state.heavy;
  const tau=pi*2/rate,q=1-Math.exp(-1/(rate*(heavy?.078:.021))),{speed,air,motor,gear}=state;
  for(let j=0;j<data.length;j++){
  rpm+=(speed-rpm)*q;wind+=(air-wind)*q;act+=(motor-act)*q;hyd+=(gear-hyd)*q;
  let noise=Math.random()*2-1;low+=.022*(noise-low);mid+=.16*(noise-mid);dust+=.004*(noise-dust);
- rot+=tau*rpm*(heavy?12:17);whine+=tau*(heavy?72+rpm*330+air*32:105+rpm*500+air*165);servo+=tau*(310+80*act);pump+=tau*(108+60*hyd);
+ rot+=tau*rpm*(heavy?12:17);whine+=tau*(heavy?72+rpm*330+wind*32:105+rpm*500+wind*165);servo+=tau*(310+80*act);pump+=tau*(108+60*hyd);
  let blade=.5+.5*Math.sin(rot),pulse=blade**5;
  let engine=rpm*(.055*Math.sin(whine)+.021*Math.sin(whine*2.013)+.087*Math.sin(rot*5)+.095*Math.sin(rot*4.02)+.36*low);
  if(heavy)engine=.88*engine+rpm*(.145*Math.sin(rot*3)+.084*Math.sin(rot*6)+.32*dust);
- else engine+=rpm*(.032*Math.sin(whine*1.52)+.075*air*mid);
+ else engine+=rpm*(.032*Math.sin(whine*1.52)+.075*wind*mid);
  let chop=rpm*(.52*mid+.74*low)*(.21+.79*pulse);
  let motors=act*(.09*Math.sin(servo)+.04*Math.sin(servo*2)+mid*.18)+hyd*(.12*Math.sin(pump)+.05*Math.sin(3*pump)+mid*.33);
- impactPhase+=66*tau;let trans=hit*(.52*Math.sin(impactPhase)+mid*.8)+start*(.08*Math.sin(whine*.62)+.17*mid)+stop*(.07*Math.sin(whine*.44)+.21*low);
+ impact+=(hit-impact)*.008;starter+=(start-starter)*.008;shutdown+=(stop-shutdown)*.008;
+ impactPhase+=66*tau;let trans=impact*(.52*Math.sin(impactPhase)+mid*.8)+starter*(.08*Math.sin(whine*.62)+.17*mid)+shutdown*(.07*Math.sin(whine*.44)+.21*low);
  hit*=.9994;start*=.99993;stop*=.99995;
  data[j]=Math.tanh(engine+chop+motors+trans+wind*(low*.95+dust*1.3+mid*.14))
  }
@@ -998,7 +1353,8 @@ function enableAudio(test=false){
  audioCtx=new (window.AudioContext||window.webkitAudioContext)();
  nextSound=0;primed=false;bus=audioCtx.createGain();bus.gain.value=ref?0:volume;bus.connect(audioCtx.destination);
  audioCtx.onstatechange=()=>{if(audioCtx.state==='running'){audioFailed=false;feed()}else primed=false;audioLabel()};
- if(audioTimer===null)audioTimer=setInterval(feed,32)
+ startStream(audioCtx);
+ if(audioTimer===null)audioTimer=setInterval(feed,25)
  }
  if(audioCtx.state!=='running'){
  const resume=audioCtx.resume();
@@ -1012,14 +1368,105 @@ function enableAudio(test=false){
  audioLabel();feed()
  }catch(e){audioFailed=true;$('audio').textContent='재시도'}
 }
-function feed(){
- if(!audioCtx||audioCtx.state!=='running')return;
- let now=audioCtx.currentTime;nextSound=Math.max(nextSound,now+.006);
- let state={speed:r/320,air:Math.min(1,speed/topSpeed()+.1*h/flightCeiling),motor:+tilting,gear:+gearing};
- while(nextSound<now+.13){
- let b=audioCtx.createBuffer(wings.length?2:1,2048,audioCtx.sampleRate);mixer.fill(b.getChannelData(0),audioCtx.sampleRate,state);if(wings.length)wingSound(b,audioCtx.sampleRate);
- let source=audioCtx.createBufferSource();source.buffer=b;source.connect(bus);source.start(nextSound);nextSound+=b.duration;
+// One continuous stereo stream. The UI sends telemetry, never timed PCM, on the worklet path.
+let audioNode=null,audioLoading=false,queuedFX=[],audioGaps=0;
+function soundState(){
+ const state={heavy,speed:r/320,air:Math.min(1,speed/topSpeed()+.1*h/flightCeiling),motor:+tilting,gear:+gearing,wingA:null,wingB:null};
+ for(const b of wings){
+ const x=b.x-px,y=b.y-py,d=Math.hypot(x,y,b.h-h)||1,pan=clamp(x/110,-.87,.87);
+ const radial=((b.u-vx)*x+(b.v-vy)*y)/d;
+ const gain=(b.exit?.49:.26)*Math.min(1,90/d)**2*clamp((310-d)/120,0,1);
+ state[b.side>0?'wingA':'wingB']={hz:(16.2+.25*b.side+.039*b.speed)*clamp(343/(343+radial),.76,1.32),l:gain*Math.sqrt(1-pan),r:gain*Math.sqrt(1+pan)}
+ }
+ return state
+}
+function outputStage(){
+ const sides=[{p:1,l:0,r:0,hz:16},{p:-1,l:0,r:0,hz:16}];
+ function limit(x){
+ const a=Math.abs(x);return a<.86?x:Math.sign(x)*(.86+.12*Math.tanh((a-.86)/.12))
+ }
+ return (L,R,state,rate)=>{
+ R.set(L);
+ const q=1-Math.exp(-1/(rate*.023));
+ for(let n=0;n<2;n++){
+ const s=sides[n],target=n?state.wingB:state.wingA;
+ if(!target&&s.l+s.r<.00001)continue;
+ const hz=target?target.hz:s.hz,l=target?target.l:0,r=target?target.r:0;
+ for(let i=0;i<L.length;i++){
+ s.hz+=(hz-s.hz)*q;s.l+=(l-s.l)*q;s.r+=(r-s.r)*q;s.p+=2*pi*s.hz/rate;
+ let p=s.p,v=(.095*Math.sin(p*4)+.063*Math.sin(p*7)+.03*Math.sin(p*19))*(.8+.2*Math.sin(p));
+ L[i]+=v*s.l;R[i]+=v*s.r
  }}
+ for(let i=0;i<L.length;i++){L[i]=limit(L[i]);R[i]=limit(R[i])}
+ }
+}
+const fallbackStage=outputStage();
+function soundFX(id){
+ if(audioNode)audioNode.port.postMessage({fx:id});
+ else if(audioLoading)queuedFX.push(id);
+ else mixer.event(id)
+}
+function workletSource(){
+ return `const pi=Math.PI;
+ ${synthesizer.toString()}
+ ${outputStage.toString()}
+ class FlightAudio extends AudioWorkletProcessor{
+ constructor(){
+ super();this.engine=synthesizer();this.out=outputStage();this.s=null;
+ this.port.onmessage=({data})=>{if(data.fx)this.engine.event(data.fx);else this.s=data}
+ }
+ process(inputs,outputs){
+ const out=outputs[0];
+ if(this.s&&out.length===2){
+ this.engine.fill(out[0],sampleRate,this.s);
+ this.out(out[0],out[1],this.s,sampleRate)
+ }
+ return true
+ }}
+ registerProcessor('flight-stereo',FlightAudio)`
+}
+async function startStream(ctx){
+ audioNode=null;audioLoading=false;queuedFX=[];audioGaps=0;
+ const status=$('audioPath');
+ status.textContent='오디오 · 버퍼 재생';
+ if(!ctx.audioWorklet||typeof AudioWorkletNode==='undefined')return;
+ audioLoading=true;
+ let url,timeout;
+ try{
+ url=URL.createObjectURL(new Blob([workletSource()],{type:'text/javascript'}));
+ await Promise.race([ctx.audioWorklet.addModule(url),new Promise((_,reject)=>{timeout=setTimeout(()=>reject(new Error('audio timeout')),1500)})]);
+ if(ctx!==audioCtx)return;
+ const node=new AudioWorkletNode(ctx,'flight-stereo',{numberOfInputs:0,numberOfOutputs:1,outputChannelCount:[2]});
+ node.onprocessorerror=()=>{
+ if(node!==audioNode)return;
+ node.disconnect();audioNode=null;nextSound=0;status.textContent='오디오 · 버퍼 재생';feed()
+ };
+ node.connect(bus);node.port.postMessage(soundState());audioNode=node;
+ status.textContent='오디오 · 독립 재생'
+ }catch{
+ if(ctx===audioCtx)status.textContent='오디오 · 버퍼 재생'
+ }finally{
+ if(url)URL.revokeObjectURL(url);clearTimeout(timeout);
+ if(ctx===audioCtx){audioLoading=false;for(const fx of queuedFX)soundFX(fx);queuedFX=[];feed()}
+ }
+}
+function feed(){
+ if(!audioCtx||audioCtx.state!=='running'||audioLoading)return;
+ const state=soundState();
+ if(audioNode){audioNode.port.postMessage(state);return}
+ let now=audioCtx.currentTime;
+ const late=nextSound>0&&now>=nextSound;
+ if(late)$('audioPath').textContent='오디오 · 버퍼 재생 · 지연 '+(++audioGaps);
+ const start=nextSound<=now?now+.012:nextSound;
+ nextSound=start;
+ const rate=audioCtx.sampleRate;
+ while(nextSound<now+.24){
+ const b=audioCtx.createBuffer(2,2048,rate),L=b.getChannelData(0),R=b.getChannelData(1);
+ mixer.fill(L,rate,state);fallbackStage(L,R,state,rate);
+ if(late&&nextSound===start)for(let i=0;i<192;i++){L[i]*=i/192;R[i]*=i/192}
+ const source=audioCtx.createBufferSource();source.buffer=b;source.connect(bus);source.start(nextSound);nextSound+=b.duration
+ }
+}
 function mixVolume(){
  if(bus)bus.gain.setTargetAtTime(muted||ref||document.hidden?0:volume,audioCtx.currentTime,.018);
  audioLabel();$('level').textContent=Math.round(volume*100)+'%'
@@ -1033,6 +1480,7 @@ $('audio').onclick=()=>{
 $('volume').oninput=e=>{volume=e.target.value/100;muted=!volume;enableAudio();mixVolume()};
 if(typeof window!=='undefined'){
  const unlock=e=>{
+ if($('brief').open)return;
  if(e.target===$('audio')||e.target===$('volume')||muted)return;
  if(!audioCtx||audioCtx.state!=='running'||!primed)enableAudio()
  };
@@ -1087,45 +1535,66 @@ function edgeNotice(){
 const pads=[[-15,30,'01'],[-165,205,'02'],[208,37,'03']],largePad=[-100,30,'04'],allPads=[...pads,largePad];
 const rings=[[-48,66],[-98,134],[-165,205],[-201,112],[-160,9],[-76,-80],[33,-107],[135,-68],[208,37],[156,117],[68,90],[0,0]];
 const dist=q=>Math.hypot(q[0]-px,q[1]-py),clamp=(x,l,u)=>Math.max(l,Math.min(u,x)),move=(x,y,d)=>x+clamp(y-x,-d,d);
-const thumbAxes=[{x:0,y:0},{x:0,y:0}];
-let phoneActive=false,stopSticks=()=>{},updateBar=()=>{};
+const thumbAxes=Array.from({length:5},()=>({id:null,x:0,y:0}));
+let phoneActive=false,stopSticks=()=>{},updateBar=()=>{},leverSet=false,leverPower=0;
 function stickHeld(k){
- const [l,r]=thumbAxes;
+ const s=thumbAxes[1];
  switch(k){
- case 'a':return l.x<0;case 'd':return l.x>0;
- case 'w':return l.y<0;case 's':return l.y>0;
- case 'q':return r.x<0;case 'e':return r.x>0;
- case 'r':return r.y<0;case 'f':return r.y>0;
- case 'space':return Math.abs(l.y)>=.85;
- case 'shift':return Math.abs(l.x)>=.85||Math.abs(r.y)>=.85
+ case 'a':return s.x<0;case 'd':return s.x>0;
+ case 'r':return s.y<0;case 'f':return s.y>0;
+ case 'q':return thumbAxes[2].id!=null;case 'e':return thumbAxes[3].id!=null;
+ default:return false
  }
- return false
 }
+const fastTurn=()=>held('shift')||phoneActive&&Math.abs(thumbAxes[1].x)>=.85;
+const fastHeight=()=>held('shift')||phoneActive&&Math.abs(thumbAxes[1].y)>=.85;
+const speedRange=()=>hoverLock?lockSpeed:topSpeed();
 function setupMobile(){
  if(typeof window==='undefined'||!window.matchMedia)return;
  const mq=window.matchMedia('(any-pointer: coarse) and (max-width: 1180px), (max-width: 600px)');
- const panel=$('settings'),sticks=[$('portStick'),$('starStick')],slots=new Map();
+ const panel=$('settings'),sticks=['portStick','starStick','leftPad','rightPad','revPad'].map(id=>$(id)),slots=new Map();
  let menuPaused=false;
+ const labels=Array.from(sticks[1].querySelectorAll?.('b')||[]);
+ function drawLever(){
+ const pct=clamp(Math.round(command*100/speedRange()),0,100),label=pct+'%';
+ if($('lever').textContent!==label){$('lever').textContent=label;sticks[0].style.setProperty('--pct',label)}
+ sticks[0].classList.toggle('up',leverPower>0);sticks[0].classList.toggle('down',leverPower<0)
+ }
  function release(i){
  const node=sticks[i],axis=thumbAxes[i];
  axis.id=null;axis.x=axis.y=0;
- node.querySelector('i').style.transform='';node.classList.remove('active','boost')
+ if(i===0){leverPower=0;drawLever()}
+ if(i===1){node.querySelector('i').style.transform='';labels.forEach(b=>b.classList.remove('hot'))}
+ if(i===4&&phoneActive&&leverSet)reverse=false;
+ node.classList.remove('active','boost')
  }
- stopSticks=()=>{release(0);release(1)};
+ stopSticks=()=>{for(let i=0;i<5;i++)release(i);if(mode!=='air')leverSet=false};
  function movePad(i,x,y){
- const a=thumbAxes[i],node=sticks[i],R=a.r;
- let u=(x-a.cx)/R,v=(y-a.cy)/R;
- const length=Math.hypot(u,v),scale=Math.max(1,length);
- u/=scale;v/=scale;
- a.x=Math.abs(u)>.275?u:0;a.y=Math.abs(v)>.275?v:0;
- const strong=(!i&&Math.abs(a.x)>=.85)||Math.abs(a.y)>=.85;
- node.classList.toggle('boost',strong);
- node.querySelector('i').style.transform='translate(-50%,-50%) translate('+u*R*.79+'px,'+v*R*.79+'px)'
+ const a=thumbAxes[i],node=sticks[i];
+ if(i===0){
+ const pos=(y-a.top)/a.height;
+ // Reserve the part of each end zone covered by the handle for ordinary 0/100%.
+ const margin=Math.min(.09,13/a.height);
+ leverPower=pos<.22-margin?1:pos>.78+margin?-1:0;
+ command=clamp(Math.round((.78-pos)*100/.56),0,100)*speedRange()/100;
+ leverSet=true;reverse=false;stopTime=0;drawLever();return
+ }
+ if(i!==1)return;
+ let u=(x-a.cx)/a.r,v=(y-a.cy)/a.r;
+ const scale=Math.max(1,Math.hypot(u,v));u/=scale;v/=scale;
+ const curve=n=>Math.sign(n)*Math.max(0,(Math.abs(n)-.12)/.88);
+ a.x=curve(u);a.y=curve(v);
+ const hot=[-a.y,a.x,a.y,-a.x];labels.forEach((b,j)=>b.classList.toggle('hot',hot[j]>=.85));
+ node.classList.toggle('boost',hot.some(n=>n>=.85));
+ node.querySelector('i').style.transform='translate(-50%,-50%) translate('+u*a.r*.79+'px,'+v*a.r*.79+'px)'
  }
  function begin(i,id,x,y){
  if(!phoneActive||paused||mode!=='air'||panel.open||thumbAxes[i].id!=null)return false;
- const node=sticks[i],a=thumbAxes[i],b=node.getBoundingClientRect();
- a.cx=b.left+b.width/2;a.cy=b.top+b.height/2;a.r=b.width*.43;a.id=id;
+ if(i===4&&(thumbAxes[0].id!=null||command>0||speed>=.15||a<=87))return false;
+ if(i===0&&thumbAxes[4].id!=null)release(4);
+ if(i===4)leverSet=true;
+ const node=sticks[i],axis=thumbAxes[i],b=node.getBoundingClientRect();
+ axis.cx=b.left+b.width/2;axis.cy=b.top+b.height/2;axis.r=b.width*.43;axis.id=id;axis.top=b.top;axis.height=b.height;
  node.classList.add('active');movePad(i,x,y);return true
  }
  const block=e=>{if(e.cancelable)e.preventDefault()};
@@ -1164,21 +1633,28 @@ function setupMobile(){
  }
  $('reset').onclick=()=>{closeMenu();reset();display()};
  $('options').onclick=()=>{
- clearInputs();menuPaused=on&&!paused;if(menuPaused)setPause(true);panel.showModal()
+ clearInputs();menuPaused=phoneActive&&on&&!paused;if(menuPaused)setPause(true);panel.showModal()
  };
  $('closeMenu').onclick=closeMenu;
+ $('pause').onclick=()=>{if(menuPaused){menuPaused=false;closeMenu();setPause(true)}else{closeMenu();setPause(!paused)}};
+ for(const id of ['lift','ignition','lock']){
+ const handler=$(id).onclick;$(id).onclick=()=>{if(panel.open)closeMenu();handler();display()}
+ }
  panel.addEventListener('cancel',e=>{e.preventDefault();closeMenu()});
  panel.addEventListener('click',e=>{if(e.target===panel&&e.clientX<panel.getBoundingClientRect().left)closeMenu()});
  function refresh(){
  if(!phoneActive)return;
  const air=mode==='air';
  if(!air||paused)stopSticks();
+ drawLever();
+ sticks[4].disabled=!air||(!reverse&&(command>0||speed>=.15||a<=87));
+ for(let i=2;i<4;i++)sticks[i].disabled=!air||(thumbAxes[i].id==null&&lateralRate(a)===0);
  $('pads').classList.toggle('inactive',paused||!air);
  $('ignition').textContent=on?'시동 끄기':'시동';
  $('lift').textContent=mode==='ground'?'이륙':mode==='launch'?'이륙 중':mode==='landing'?'취소':occupied(closestPad())&&dist(closestPad())<=padRange?'점유': '착륙';
  $('lock').textContent=hoverLock?'고정 해제':'호버 고정';
- $('pause').textContent=paused?'재개':'일시정지';
- $('thumbHint').textContent=mode==='ground'?'시동 → 점검 완료 후 이륙 · 메뉴에서 기체 선택':'왼쪽 선회 · 오른쪽 옆 이동 · 끝까지 밀면 급기동';
+ $('pause').textContent=menuPaused?'정지 유지':paused?'재개':'일시정지';
+ $('thumbHint').textContent=mode==='ground'?'시동 → 점검 완료 후 이륙 · 메뉴에서 기체 선택':'왼쪽 속도 · 오른쪽 선회와 고도';
  audioLabel()
  }
  updateBar=refresh;
@@ -1187,10 +1663,11 @@ function setupMobile(){
  document.documentElement.classList.toggle('phone',phoneActive);
  $('phone').hidden=!phoneActive;
  if(phoneActive){
- for(const id of ['ignition','lift','lock','audio','pause'])relocate(id,'bar');
+ for(const id of ['options','ignition','lift','lock'])relocate(id,'bar');
+ for(const id of ['audio','pause'])relocate(id,'mobileAudio');
  relocate('fleet','phoneFleet');
  for(const id of ['volume','level'])relocate(id,'soundRow');
- for(const id of ['navCard','teleCard'])relocate(id,'infoCards');
+
  relocate('reset','phoneFoot');
  }else{
  for(const [id,mark] of slots)mark.after($(id));
@@ -1207,7 +1684,9 @@ function setupMobile(){
 
 const keys=new Set(),touch=new Map();
 const held=k=>(phoneActive&&stickHeld(k))||(k==='shift'&&(keys.has('shiftleft')||keys.has('shiftright')))||keys.has(k)||Array.from(touch.values()).includes(k);
-function clearInputs(){keys.clear();touch.clear();stopSticks()}
+function clearInputs(){keys.clear();touch.clear();stopSticks();
+ for(const id of binds){$('key-'+id).classList.toggle('pressed',false);$('key-'+id).classList.toggle('hot',false)}
+}
 function reset(){
  homeFleet();
  flora.clear();parkedFrame=false;lastGround="";lastMapPad=null;
@@ -1238,7 +1717,7 @@ const ceiling=()=>hoverLock?lockCeiling:flightCeiling;
 function switchLock(){
  if(paused||mode!=='air')return;
  if(!hoverLock&&(speed>lockEntry+1e-9||h>lockCeiling)){lockWarn=2;return}
- hoverLock=!hoverLock;lockWarn=0;turnLoss=0;brake=0;
+ if(phoneActive)stopSticks();hoverLock=!hoverLock;lockWarn=0;turnLoss=0;brake=0;
  command=hoverLock?0:clamp(localMotion().ahead,0,topSpeed());
  if(hoverLock){target=Math.max(60,target);holdH=Math.min(holdH,lockCeiling)}
 }
@@ -1246,7 +1725,7 @@ function ignition(){
  parkedFrame=false;
  if(pan||paused||mode!=='ground')return;
  on=!on;checkTime=on?4.8:0;command=holdH=0;
- mixer.event(on?'start':'stop')
+ soundFX(on?'start':'stop')
 }
 function toggleFlight(){
  if(paused||mode==='launch')return;
@@ -1282,10 +1761,16 @@ function update(dt){
  compression=bounce?19*Math.exp(-4.6*(.95-bounce))*Math.sin(12*(.95-bounce)):0;
  const oldA=a,oldG=gear,oldD=doors,manual=mode==='air',landing=mode==='landing',go=mode==='launch';
  r=move(r,on?(mode==='ground'?160:320):0,dt*105);p+=dt*r*pi/30;
- const rapid=hoverLock?0:rapidAxis();
- const climb=manual?(+held('r')-held('f')):0;
- let steer=manual?(+held('d')-held('a')):0,side=manual?(+held('e')-held('q')):0;
+ const lever=manual&&phoneActive&&leverSet&&!throttleAxis();
+ const rapid=lever?leverPower:hoverLock?0:rapidAxis();
+ const analog=manual&&phoneActive&&thumbAxes[1].id!=null;
+ const climb=analog?-thumbAxes[1].y:manual?(+held('r')-held('f')):0;
+ let steer=analog?thumbAxes[1].x:manual?(+held('d')-held('a')):0,side=manual?(+held('e')-held('q')):0;
  if(manual){
+ if(lever){
+ reverse=thumbAxes[4].id!=null&&command===0;
+ stopTime=0;brake=rapid<0&&speed>1.2?1:0
+ }else{
  const axis=throttleAxis();
  if(axis>=0||held('space')){reverse=false;stopTime=0}
  if(axis<0&&!reverse&&!held('space')&&command===0&&speed<.15&&a>87){
@@ -1301,6 +1786,7 @@ function update(dt){
  command=clamp(command+dt*axis*(heavy?(rapid?(axis>0?29:39):(axis>0?15:21)):(rapid?(axis>0?38:50):(axis>0?20:28))),0,topSpeed());
  brake=rapid<0&&speed>1.2?1:0;}
  
+ }
  if(climb&&h>=manualFloor)manualZ=true;
  if(manualZ){
  // Capture a reachable altitude on release, allowing braking distance.
@@ -1318,7 +1804,7 @@ function update(dt){
  }
  holdH=near>10||speed>22?clamp(near*.18,16,36):near<1.25&&speed<1.2&&gear===1&&a>89?0:Math.min(holdH,7);
  }
- boost=manual?move(boost,held('shift')&&steer?1:0,dt*4):0;
+ boost=manual?move(boost,fastTurn()&&steer?1:0,dt*4):0;
  turn=move(turn,steer,dt*(3+boost*2));
  const high=clamp((speed-60)/(topSpeed()-60),0,1);
  const rate=(58-34*Math.min(1,speed/60)-6*high)*(1+(heavy?.65:.92)*boost);
@@ -1348,7 +1834,8 @@ function update(dt){
  // Independent yaw and velocity control. Release translation to brake in world space.
  const tx=fx*forwardTarget+fy*sideTarget,ty=fy*forwardTarget-fx*sideTarget;
  let dx=tx-vx,dy=ty-vy;
- const gain=Math.min(heavy?2.5:3.2,(heavy?13:16)/Math.max(.001,Math.hypot(dx,dy)));
+ const impulse=rapid?(rapid>0?1.6:2):1;
+ const gain=Math.min((heavy?2.5:3.2)*impulse,(heavy?13:16)*impulse/Math.max(.001,Math.hypot(dx,dy)));
  ax=gain*dx;ay=gain*dy;af=fx*ax+fy*ay+drag*forward;
  }
  if(manual&&speed>32&&forward>0){
@@ -1370,7 +1857,7 @@ function update(dt){
  if(landing&&h>holdH+14)demand=-Math.min(18,3+(h-holdH-14)*.4);
  if(manual&&manualZ){
  const limit=climb>0?ceiling()-h:h-manualFloor;
- const rate=heavy?(held('shift')?(climb>0?24:22):(climb>0?9:8)):(held('shift')?(climb>0?30:27):(climb>0?12:10));
+ const rate=heavy?(fastHeight()?(climb>0?24:22):(climb>0?9:8)):(fastHeight()?(climb>0?30:27):(climb>0?12:10));
  demand=climb*Math.min(rate,Math.sqrt((climb>0?14:18)*Math.max(0,limit)),Math.max(0,limit)*1.65);
  }
  // Follow the approach corridor until directly over an obstacle-free pad.
@@ -1380,7 +1867,7 @@ function update(dt){
  if(safe>0&&h<safe+1.5&&demand<1){
  terrainWarning=.65;demand=Math.max(demand,clamp((safe+.6-h)*1.8,-2,22))
  }
- const fastZ=terrainWarning>0||manual&&manualZ&&((held('shift')&&climb!==0)||Math.abs(vz)>9.1);
+ const fastZ=terrainWarning>0||manual&&manualZ&&((fastHeight()&&climb!==0)||Math.abs(vz)>9.1);
  let gravity=9.81,verticalNeed=gravity+clamp((demand-vz)*(fastZ?3.5:2.6),fastZ?-9.6:-7,fastZ?13:7);
  let bank=Math.cos(roll*D),wingLift=liftFraction*verticalNeed*Math.max(bank,Math.cos(33*D));
  let rotorLift=Math.min((fastZ?26:19)*thrust**2*(.16+.84*Math.sin(a*D)),Math.max(0,verticalNeed-wingLift));
@@ -1396,7 +1883,7 @@ function update(dt){
  if(hoverLock){
  const mag=Math.hypot(vx,vy);
  // Reduce the entry speed continuously even while W is held.
- const cap=Math.max(lockSpeed,speed-10*dt);
+ const cap=Math.max(lockSpeed,speed-(rapid<0?24:10)*dt);
  if(mag>cap){vx*=cap/mag;vy*=cap/mag}
  if(!side&&!forwardTarget&&mag<.04)vx=vy=0;
  }
@@ -1409,7 +1896,7 @@ function update(dt){
  if(deploy){doors=move(doors,1,dt*2.4);if(doors>=1)gear=move(gear,1,dt*.82)}
  else{gear=move(gear,0,dt*.72);if(!gear)doors=move(doors,0,dt*2.4)}
  if(landing&&holdH===0&&h<.12&&gear===1){
- px=returnPad[0];py=returnPad[1];mode='ground';returnPad=null;h=holdH=vz=vx=vy=speed=turn=command=0;bounce=.95;on=true;mixer.event('hit')
+ px=returnPad[0];py=returnPad[1];mode='ground';returnPad=null;h=holdH=vz=vx=vy=speed=turn=command=0;bounce=.95;on=true;soundFX('hit')
  }
  roll=move(roll,hoverLock?-side*10:clamp(-turn*(4+boost*4+(29+boost*13)*Math.sqrt(liftFraction))-side*10,-50,50),dt*(52+boost*45));
  if(heavy)roll=clamp(roll,-clamp((h-6)*1.55,0,50),clamp((h-6)*1.55,0,50));
@@ -1423,9 +1910,9 @@ function update(dt){
  def=def.map((x,i)=>move(x,clamp(targetDef[i],-35,64),dt*speedBySurface[i]));
  if(oldG!==gear||oldD!==doors)trim=.1;
  trim=Math.max(0,trim-dt);tilting=a!==target;gearing=trim>0;
- escortUpdate(dt);followFlight(dt);if((gear===1&&oldG!==1)||(doors===0&&oldD!==0))mixer.event('hit')
+ escortUpdate(dt);followFlight(dt);if((gear===1&&oldG!==1)||(doors===0&&oldD!==0))soundFX('hit')
 }
-const backdrop=document.createElement('canvas');backdrop.width=660;backdrop.height=460;
+const backdrop=document.createElement('canvas');backdrop.width=BW;backdrop.height=BH;
 const bctx=backdrop.getContext('2d'),mapctx=$('map').getContext('2d');
 let seed=92;function rand(){seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296}
 const foam=Array.from({length:2550},()=>[rand()*240,rand()*240,1+rand()*3,rand()*6.28]);
@@ -1630,7 +2117,7 @@ function bakeLand(){
 bakeLand();
 const bgColors=['#0b6381','#106e89','#157e94','#16879b','#188ea0'];
 const sinView=Math.sin(35.26*D),cosView=Math.cos(35.26*D);
-let airX=660,airY=460,bottom=0,seaScale=17,craftScale=.68;
+let airX=BW,airY=BH,bottom=0,seaScale=17,craftScale=.68;
 const rig={}, track=[];
 function homeCamera(){
  Object.assign(rig,{x:0,y:0,dx:0,dy:0,z:17,dz:0,up:0,dup:0,vx:0,vy:0,ax:0,ay:0,age:0});
@@ -1672,16 +2159,17 @@ function followFlight(dt){
 }
 function layout(){
  seaScale=rig.z*(heavy?.61:1)*(1-.21*wide);craftScale=heavy?clamp(seaScale*.06,.24*(1-wide)+wide*Math.min(.1896,seaScale*.078),.63):clamp(seaScale/25,.208,.68);
- airX=Math.round(660+rig.x);
- airY=Math.round(460-rig.up+rig.y);
+ airX=Math.round(BW+rig.x*cam);
+ airY=Math.round(BH+(rig.y-rig.up)*cam);
  if(pan){
  const t=pan.age/.95,f=t*t*(3-2*t);
  seaScale=17*(pan.zoom+((heavy?.61:1)-pan.zoom)*f)/(1+1.15*Math.sin(pi*f));
  craftScale=seaScale*(heavy?.06:.04);
- airX+=Math.round((px-pan.from.x)*(1-f)*seaScale);
- airY+=Math.round((py-pan.from.y)*(1-f)*seaScale*sinView+(heavy?-1:1)*(158*.06-178*.04)*seaScale*cosView/.902*(1-f));
+ airX+=Math.round((px-pan.from.x)*(1-f)*seaScale*cam);
+ airY+=Math.round((py-pan.from.y)*(1-f)*seaScale*cam*sinView+cam*(heavy?-1:1)*(158*.06-178*.04)*seaScale*cosView/.902*(1-f));
  }
- bottom=airY+cosView/.902*(craftScale*(heavy?158:178)+408*Math.log1p(Math.min(180,h)/12)/Math.log(16)+clamp((h-180)/320,0,1)*43);
+ seaScale*=cam;craftScale*=cam;
+ bottom=airY+cosView/.902*(craftScale*(heavy?158:178)+cam*408*Math.log1p(Math.min(180,h)/12)/Math.log(16)+clamp((h-180)/320,0,1)*43*cam);
 }
 const droplets=Array.from({length:420},(_,i)=>[i*2.399963,((i*197)%421)/421,((i*113)%337)/337,Math.sin(i*1.92)]);
 // The offset rotor starts before phase zero. A signed remainder would give a negative ellipse radius.
@@ -1799,11 +2287,11 @@ function drawForeground(){
 function drawPort(){
  foreground.length=0;
  const k=seaScale,ky=k*sinView;
- if(Math.abs(px)>340+970/k||Math.abs(py)>320+1450/k)return;
+ if(Math.abs(px)>340+(BW+340)/k||Math.abs(py)>320+(BH+740)/ky)return;
  g.save();g.imageSmoothingEnabled=false;
  for(const b of district){
  const x=airX+(b.x-px)*k,y=bottom+(b.y-py)*ky,w=b.w*k,d=b.d*ky,z=b.h*k*cosView;
- if(x+w/2<0||x-w/2>1320||y+d/2<0||y-d/2-z>920)continue;
+ if(x+w/2<0||x-w/2>VW||y+d/2<0||y-d/2-z>VH)continue;
  const tile=buildingSprite(b);
  if(b.type==='boat'){g.fillStyle='#12364988';g.fillRect(x-w*.44,y-d*.3,w*.97,d*1.1)}
  const obscure=(u,v,a,r)=>b.y>v&&a<b.h+4&&Math.abs(u-b.x)<b.w/2+r&&b.y-v<r+(b.h-a)*1.42+b.d*.5;
@@ -1822,7 +2310,7 @@ const flora=(()=>{
 
  const kinds=[],plots=[],bins=new Map(),bits=[];
  const routeRoad=eastRoad;
- const palettes=[['#426b36','#699636','#b9d84c'],['#3e783e','#7bad37','#e4e978'],['#246042','#418645','#87c354'],['#1a523e','#277747','#61a647'],['#254d3b','#407c37','#9bbc44']];
+ const palettes=[['#426b36','#699636','#b9d84c'],['#3e783e','#7bad37','#e4e978'],['#2BH42','#418645','#87c354'],['#1a523e','#277747','#61a647'],['#254d3b','#407c37','#9bbc44']];
  // Preserve the original random stream without generating the retired short-grass sprites.
  for(let i=0;i<48;i++)rnd();
  for(let n=2;n<10;n++){
@@ -2004,12 +2492,12 @@ const flora=(()=>{
  
  if(fade===1){dust.length=credit=bits.length=0;return}
  visible.length=0;
- const L=Math.max(-10,Math.floor((px-airX/k-10)/32)),R=Math.min(9,Math.floor((px+(1320-airX)/k+10)/32));
- const T=Math.max(-5,Math.floor((py-bottom/ky-10)/32)),B=Math.min(9,Math.floor((py+(920-bottom)/ky+20)/32));
+ const L=Math.max(-10,Math.floor((px-airX/k-10)/32)),R=Math.min(9,Math.floor((px+(VW-airX)/k+10)/32));
+ const T=Math.max(-5,Math.floor((py-bottom/ky-10)/32)),B=Math.min(9,Math.floor((py+(VH-bottom)/ky+20)/32));
  for(let j=T;j<=B;j++)for(let i=L;i<=R;i++){
  let batch=bins.get(i+64*j);if(!batch)continue;
  for(let q of batch){
- if(Math.abs(q.x-px+(airX-660)/k)<660/k+6&&Math.abs(q.y-py+(bottom-460)/ky)<460/ky+16)visible.push(q)
+ if(Math.abs(q.x-px+(airX-BW)/k)<BW/k+6&&Math.abs(q.y-py+(bottom-BH)/ky)<BH/ky+16)visible.push(q)
  }}
  visible.sort((p,q)=>p.y-q.y);
  const power=washPower();
@@ -2169,15 +2657,16 @@ function vapour(){
 const banks=Array.from({length:12},()=>[rand()*490,rand()*490,rand()*15+12]);
 function atmosphere(c,k,ky,X,Y){
  if(h<24)return;
- c.save();c.globalAlpha=clamp((h-24)/600,0,.24);c.fillStyle='#bddffa';c.fillRect(0,0,660,460);
+ c.save();c.globalAlpha=clamp((h-24)/600,0,.24);c.fillStyle='#bddffa';c.fillRect(0,0,BW,BH);
  if(h>55){
  const fade=clamp((h-55)/44,0,1);
  for(let [x,y,size] of banks){
  let wx=x+clock*1.4,wy=y;
  let x0=wx+490*Math.round((px-wx)/490),y0=wy+490*Math.round((py-wy)/490);
- for(let i=-2;i<=2;i++)for(let j=-3;j<=3;j++){
+ const nx=Math.max(2,Math.ceil((BW+165)/(490*k))),ny=Math.max(3,Math.ceil((BH+105)/(490*ky)));
+ for(let i=-nx;i<=nx;i++)for(let j=-ny;j<=ny;j++){
  let u=X(x0+i*490),v=Y(y0+j*490)-ky*58;
- if(u<-165||u>825||v<-105||v>565)continue;
+ if(u<-165||u>BW+165||v<-105||v>BH+105)continue;
  let variant=Math.sin(size*33);
  for(let l=0;l<4;l++){
  c.globalAlpha=fade*[.17,.35,.48,.58][l];c.fillStyle=['#235876','#9ec4df','#e5f8ff','#ffffff'][l];
@@ -2198,15 +2687,15 @@ function atmosphere(c,k,ky,X,Y){
  }
  c.restore()
 }
-const seaRow=new Uint32Array(660),seaBase=new Uint32Array(660*460);
+let seaRow=new Uint32Array(BW),seaBase=new Uint32Array(BW*BH);
 let baseX,baseY,baseK,coastTime=-1,coastKey='';
-const oceanFrame=bctx.createImageData(660,460),waterPixels=new Uint32Array(oceanFrame.data.buffer);
+let oceanFrame=bctx.createImageData(BW,BH),waterPixels=new Uint32Array(oceanFrame.data.buffer);
 const seaInk=Object.fromEntries([...bgColors,'#77d7d9','#39a6b4','#0c607a'].map(s=>[s,parseInt('ff'+s.slice(5)+s.slice(3,5)+s.slice(1,3),16)]));
 function waterRect(x,y,w,h,col){
- const begin=Math.max(0,Math.floor(x)),end=Math.min(660,Math.floor(x)+Math.ceil(w));
+ const begin=Math.max(0,Math.floor(x)),end=Math.min(BW,Math.floor(x)+Math.ceil(w));
  if(begin>=end)return;
- for(let j=Math.max(0,Math.floor(y)),last=Math.min(460,Math.floor(y)+h);j<last;j++)
- waterPixels.fill(seaInk[col],j*660+begin,j*660+end)
+ for(let j=Math.max(0,Math.floor(y)),last=Math.min(BH,Math.floor(y)+h);j<last;j++)
+ waterPixels.fill(seaInk[col],j*BW+begin,j*BW+end)
 }
 // A coarse opacity grid lets the renderer skip hidden water without guessing the coastline.
 const dryCells=(()=>{
@@ -2230,10 +2719,10 @@ function sea(){
  let rect=(x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(Math.floor(x),Math.floor(y),Math.ceil(w),Math.ceil(h))};
  let line=(x,y,u,v,col,w=1)=>{c.strokeStyle=col;c.lineWidth=w;c.beginPath();c.moveTo(x,y);c.lineTo(u,v);c.stroke()};
  let oval=(x,y,w,h,col,stroke=false,t=1)=>{c.beginPath();c.ellipse(x,y,Math.abs(w),Math.abs(h),0,0,2*pi);c.lineWidth=t;if(stroke){c.strokeStyle=col;c.stroke()}else{c.fillStyle=col;c.fill()}};
- const dry=inland(px-airX/2/k-1,py-bottom/2/ky-1,660/k+2,460/ky+2);
+ const dry=inland(px-airX/2/k-1,py-bottom/2/ky-1,BW/k+2,BH/ky+2);
  const stationary=!pan&&dry&&mode==='ground'&&h===0;
  const groundKey=stationary?[px,py,k,airX,bottom,route].join(','):'';
- if(groundKey&&groundKey===lastGround){g.imageSmoothingEnabled=false;g.drawImage(backdrop,0,0,1320,920);flora.draw();return}
+ if(groundKey&&groundKey===lastGround){g.imageSmoothingEnabled=false;g.drawImage(backdrop,0,0,VW,VH);flora.draw();return}
  lastGround=groundKey;
  // Only reuse the distant layer while the camera is still. Keep live plants and aircraft separate.
  const stillSea=mode==='air'&&speed<.05&&Math.abs(vz)<.05&&Math.abs(roll)<2&&Math.abs(turn)<.01;
@@ -2244,18 +2733,18 @@ function sea(){
  const bx=px-airX/(2*k),by=py-bottom/(2*ky);
  if(baseK!==k||bx!==baseX||by!==baseY){
  baseX=bx;baseY=by;baseK=k;
- for(let y=0;y<460;y+=5){
+ for(let y=0;y<BH;y+=5){
  const my=by+y/ky;
- for(let x=0;x<660;x+=10){
+ for(let x=0;x<BW;x+=10){
  const mx=bx+x/k,v=Math.sin(mx*.047+my*.018)+Math.cos(my*.063+Math.sin(mx*.086))+.5*Math.sin(mx*.13-my*.08);
  seaRow.fill(seaInk[bgColors[clamp(Math.floor(2.5+v),0,4)]],x,x+10)
  }
- const offset=y*660;for(let t=0;t<3300;t+=660)seaBase.set(seaRow,offset+t)
+ const offset=y*BW;for(let t=0;t<BW*Math.min(5,BH-y);t+=BW)seaBase.set(seaRow,offset+t)
  }}
  waterPixels.set(seaBase);
- let span=240;for(let ix=Math.floor((px-airX/2/k)/span);ix<=Math.floor((px+(660-airX/2)/k)/span);ix++)for(let iy=Math.floor((py-bottom/2/ky)/span);iy<=Math.floor((py+(460-bottom/2)/ky)/span);iy++){
+ let span=240;for(let ix=Math.floor((px-airX/2/k)/span);ix<=Math.floor((px+(BW-airX/2)/k)/span);ix++)for(let iy=Math.floor((py-bottom/2/ky)/span);iy<=Math.floor((py+(BH-bottom/2)/ky)/span);iy++){
  for(let fi=0;fi<Math.min(foam.length,360*k*k);fi++){let [xx,yy,len,t]=foam[fi];
- let x=X(xx+ix*span),y=Y(yy+iy*span);if(x<-30||x>660||y<0||y>460)continue;
+ let x=X(xx+ix*span),y=Y(yy+iy*span);if(x<-30||x>BW||y<0||y>BH)continue;
  let ripple=Math.sin(clock*1.4+t);waterRect(x+ripple*2,y,len*k*.38,1+(k>5),ripple>.78?'#77d7d9':'#39a6b4');
  if(t>5.4)waterRect(x-3,y+3,len*k*.2,1,'#0c607a')
  }}
@@ -2270,10 +2759,10 @@ function sea(){
  let u=X(xx),v=Y(yy);
  if(name==='03')continue;
  const big=name==='04';
- if(big&&(u< -52*k||u>660+52*k||v< -52*ky-20||v>460+52*ky+20))continue;
+ if(big&&(u< -52*k||u>BW+52*k||v< -52*ky-20||v>BH+52*ky+20))continue;
  if(big){c.save();c.translate(u,v);c.scale(2.32,2.32);c.translate(-u,-v)}
  let w=22*k,l=22*ky;
- if(!big&&(u<-w||u>660+w||v<-l||v>460+l))continue;
+ if(!big&&(u<-w||u>BW+w||v<-l||v>BH+l))continue;
  function deck(d,dy,col){let w=k*d,l=ky*d;c.beginPath();for(let [x,y] of [[-1,-.76],[-.76,-1],[.76,-1],[1,-.76],[1,.76],[.76,1],[-.76,1],[-1,.76]])c.lineTo(u+x*w,v+y*l+dy);c.closePath();c.fillStyle=col;c.fill()}
  deck(22,0,'#717f7b');deck(21,0,'#99b8bc');deck(20.4,0,'#354959');deck(19.6,0,'#516873');
  for(let i=-4;i<=4;i++){line(u-w*.74,v+l*i/5.4,u+w*.74,v+l*i/5.4,'#465b67');line(u+w*i/5.4,v-l*.73,u+w*i/5.4,v+l*.73,'#455d68')}
@@ -2285,8 +2774,8 @@ function sea(){
  for(let s of [-1,1])rect(u+s*k*4-k,v-6*ky,2*k,12*ky,'#eff0da');rect(u-4*k,v-ky,k*8,ky*2,'#eff0da');
  c.fillStyle='#e8f2ef';c.font='bold '+Math.max(10,k*2.6)+'px monospace';c.textAlign='center';c.fillText(name,u,v-13.6*ky);if(big)c.restore()
  }
- atmosphere(c,k,ky,X,Y);for(let i=0;i<rings.length;i++){
- const [xx,yy]=rings[i],u=X(xx),v=Y(yy);if(u<-100||u>760||v<-100||v>550)continue;
+ atmosphere(c,k,ky,X,Y);if(!hudOff)for(let i=0;i<rings.length;i++){
+ const [xx,yy]=rings[i],u=X(xx),v=Y(yy);if(u<-100||u>BW+100||v<-100||v>BH+90)continue;
  let next=i===route;if(!next&&(i===2||i===8||i===11))continue;oval(u,v,14*k,14*ky,next?'#80ffe0':'#99fbe37a',true,next?3:1);
  if(k<1.4){if(next)oval(u,v,3,2,"#80ffe0");continue}
  for(let j=0;j<8;j++){
@@ -2294,8 +2783,8 @@ function sea(){
  rect(x-2,y-4,5,7,'#12475c');rect(x-2,y-6,4,5,next?'#87ffcf':'#ffb551')
  }}
  }
- g.imageSmoothingEnabled=false;g.drawImage(backdrop,0,0,1320,920);flora.draw();
- if(h>1){
+ g.imageSmoothingEnabled=false;g.drawImage(backdrop,0,0,VW,VH);flora.draw();
+ if(!hudOff&&h>1){
  g.save();g.globalAlpha=Math.min(1,(h-1)/5);
  const tint=vz>.45?'#91ffdf':vz<-.45?'#ffba69':'#b5edff';
  const pen=(color,w)=>{g.strokeStyle=color;g.lineWidth=w;g.stroke()};
@@ -2310,14 +2799,14 @@ function sea(){
  g.restore()
  }
  let nav=returnPad||rings[route]||(heavy?largePad:null);
- if(nav&&dist(nav)>15){
+ if(!hudOff&&nav&&dist(nav)>15){
  let dx=nav[0]-px,dy=(nav[1]-py)*sinView,angle=Math.atan2(dy,dx);
- let x=airX+Math.cos(angle)*Math.min(485,craftScale*495+165),y=airY+Math.sin(angle)*Math.min(300,craftScale*380+126);
- g.save();g.translate(clamp(x,38,1282),clamp(y,102,812));g.rotate(angle);g.fillStyle='#8affd8';g.strokeStyle='#0c3446';g.lineWidth=5;g.beginPath();g.moveTo(20,0);g.lineTo(-11,-15);g.lineTo(-5,0);g.lineTo(-11,15);g.closePath();g.stroke();g.fill();g.restore()
+ let x=airX+Math.cos(angle)*Math.min(BW*.78,craftScale*495+165*cam),y=airY+Math.sin(angle)*Math.min(BH*.68,craftScale*380+126*cam);
+ g.save();g.translate(clamp(x,38,VW-38),clamp(y,65,VH-85));g.rotate(angle);g.fillStyle='#8affd8';g.strokeStyle='#0c3446';g.lineWidth=5;g.beginPath();g.moveTo(20,0);g.lineTo(-11,-15);g.lineTo(-5,0);g.lineTo(-11,15);g.closePath();g.stroke();g.fill();g.restore()
  }
 }
 function mapDraw(){
- const c=mapctx;c.fillStyle='#0a1a29';c.fillRect(0,0,544,292);
+ const c=mapctx;c.clearRect(0,0,544,292);c.globalAlpha=settings71.navAlpha/100;c.fillStyle='#0a1a29';c.fillRect(0,0,544,292);
  const far=Math.max(Math.abs(px),Math.abs(py-75))>820;
  const scale=far?258/WORLD:Math.min(.60,239/(Math.abs(px)+20),134/(Math.abs(py-75)+20)),X=x=>272+x*scale,Y=y=>146+(y-(far?0:75))*scale;
  const cell=x=>String(cellOf(x)+1).padStart(2,'0');
@@ -2329,11 +2818,11 @@ function mapDraw(){
  c.strokeStyle=edgeNotice()?'#ffae59':'#6ea7b2';c.lineWidth=2;c.strokeRect(143,17,258,258);
  pathLand(c,X,Y);c.fillStyle='#88b77c';c.fill();
  const dest=rings[route]||(heavy?largePad:pads[0]);
- c.strokeStyle='#80dfbf';c.setLineDash([4,5]);c.beginPath();c.moveTo(X(px),Y(py));c.lineTo(X(dest[0]),Y(dest[1]));c.stroke();c.setLineDash([]);
+ c.globalAlpha=1;c.strokeStyle='#80dfbf';c.setLineDash([4,5]);c.beginPath();c.moveTo(X(px),Y(py));c.lineTo(X(dest[0]),Y(dest[1]));c.stroke();c.setLineDash([]);
  c.fillStyle='#acd8de';c.font='bold 18px monospace';c.textAlign='center';c.fillText('1 km',71,255);
  c.fillRect(55,263,32,2);
  c.fillStyle='#ffcd76';c.fillRect(X(dest[0])-3,Y(dest[1])-3,6,6);
- c.translate(X(px),Y(py));c.rotate(-yaw*D);c.fillStyle='#ffffff';c.beginPath();c.moveTo(0,10);c.lineTo(-6,-7);c.lineTo(6,-7);c.fill();c.restore();return
+ c.translate(X(px),Y(py));c.rotate(-yaw*D);c.fillStyle='#ffffff';c.beginPath();c.moveTo(0,10);c.lineTo(-6,-7);c.lineTo(6,-7);c.fill();c.restore();c.globalAlpha=1;return
  }
  c.lineWidth=1;c.strokeStyle='#1a384b';c.beginPath();for(let i=-8;i<=8;i++){c.moveTo(272+i*36,0);c.lineTo(272+i*36,292);c.moveTo(0,146+i*36);c.lineTo(544,146+i*36)}c.stroke();
  pathLand(c,X,Y);c.fillStyle='#285847';c.fill();c.strokeStyle='#9dc583';c.lineWidth=2;c.stroke()
@@ -2342,7 +2831,7 @@ function mapDraw(){
  c.fillStyle='#ad8859';c.beginPath();c.arc(X(208),Y(37),51*scale,0,2*pi);c.fill();c.restore();
  for(let [x,y,u,v] of piers){c.beginPath();c.moveTo(X(x),Y(y));c.lineTo(X(u),Y(v));c.strokeStyle='#94a6aa';c.lineWidth=Math.max(1,scale*9);c.stroke()}
  c.save();pathLand(c,X,Y);c.clip();channel(c,X,Y,-150,220);c.fillStyle='#3faabb';c.fill();c.restore();
- c.strokeStyle='#457c87';c.setLineDash([5,6]);c.beginPath();for(let [x,y] of rings)c.lineTo(X(x),Y(y));c.stroke();c.setLineDash([]);
+ c.globalAlpha=1;c.strokeStyle='#457c87';c.setLineDash([5,6]);c.beginPath();for(let [x,y] of rings)c.lineTo(X(x),Y(y));c.stroke();c.setLineDash([]);
  rings.forEach(([x,y],i)=>{c.fillStyle=i===route?'#76ffd4':i<route?'#6096a2':'#ddd';c.beginPath();c.arc(X(x),Y(y),i===route?9:4,0,pi*2);c.fill()});
  for(let pad of availablePads()){
  let active=(returnPad?pad===returnPad:mode==="air"&&!landingBlocks(pad).length);
@@ -2364,8 +2853,8 @@ const diffAngle=(x,y)=>((x-y)%360+540)%360-180;
 function disband(){wings=[];historyC=[];wide=0;escortReady=false}
 function screenWing(b){
  const x=airX+(b.x-px)*seaScale,y=airY+((b.y-py)*sinView+(h-b.h)*cosView)*seaScale;
- const margin=32*Math.max(seaScale,2.55);
- return {x,y,out:x< -margin||x>1320+margin||y< -margin||y>920+margin}
+ const margin=32*Math.max(seaScale,2.55*cam);
+ return {x,y,out:x< -margin||x>VW+margin||y< -margin||y>VH+margin}
 }
 function joinWing(side){
  layout();
@@ -2396,7 +2885,7 @@ function guide(b,dt){
  b.gap=Math.hypot(ex,ey);
  if(b.gap<6&&mode==='air')b.joined=true;
  b.state=!b.joined?'합류':b.gap>24?'재집결':'편대';
- const close=b.joined||q.speed>9?95:22;
+ const close=b.joined||q.speed>9?95:clamp((b.gap-110)*.55,22,80);
  const gain=Math.min(1.18,close/Math.max(.01,b.gap));
  u=q.u+omega*D*dy+gain*ex;v=q.v-omega*D*dx+gain*ey;
  b.targetH=Math.max(mode==='launch'?24:14,q.h)+(b.id===91?.5:.7)*Math.sin(clock*.88+b.side);
@@ -2645,7 +3134,7 @@ function showWings(){
  for(const b of wings){
  const {x,y,out}=screenWing(b),k=seaScale*.04;
  if(out)continue;
- const size=Math.max(k,Math.min(.103,k*1.3))*1280;
+ const size=Math.max(k,Math.min(.103*cam,k*1.3))*1280;
  if(!b.tile||b===due){wingSprite(b);b.redraw=clock+1/(size>142?24:13)}
  g.globalAlpha=.56/(1+b.h/65);g.drawImage(b.shade,x-720*k,bottom+(b.y-py)*sinView*seaScale-640*k,1440*k,1280*k);
  for(let side of [-1,1]){
@@ -2683,20 +3172,6 @@ function wingWater(c,k,ky,X,Y){
  }
  c.restore()
 }
-function wingSound(buffer,rate){
- const L=buffer.getChannelData(0),R=buffer.getChannelData(1);R.set(L);
- for(const b of wings){
- const x=b.x-px,y=b.y-py,d=Math.hypot(x,y,b.h-h)||1,pan=clamp(x/110,-.87,.87);
- const radial=((b.u-vx)*x+(b.v-vy)*y)/d;
- const gain=(b.exit?.49:.26)*Math.min(1,90/d)**2*clamp((310-d)/120,0,1);
- const inc=2*pi*(16.2+.25*b.side+.039*b.speed)*clamp(343/(343+radial),.76,1.32)/rate;
- for(let i=0;i<L.length;i++){
- b.gain+=(gain-b.gain)*.002;b.phase+=inc;
- const value=b.gain*(.095*Math.sin(b.phase*4)+.063*Math.sin(b.phase*7)+.03*Math.sin(b.phase*19))*(.8+.2*Math.sin(b.phase));
- L[i]+=value*Math.sqrt(1-pan);R[i]+=value*Math.sqrt(1+pan)
- }}
-}
-
 let mapTime=-1,lastCount=-1,lastMapPad=null,lastMapRoute=-1,parkedFrame=false;
 function display(){
  fleetUI();
@@ -2717,10 +3192,11 @@ function display(){
  if(!fine&&command>0)$('status').textContent='전진';
  }
  let pad=closestPad(),range=dist(pad),missing=landingBlocks(pad),locked=air&&missing.length>0;
+ if(phoneActive&&leverPower)$('status').textContent=leverPower>0?'급가속':'급제동';
  if(rapidAxis()>0)$('status').textContent=speed>topSpeed()-.1?'최고 속도':'급가속';
  if(rapidAxis()<0&&!fine)$('status').textContent='급감속';
- if(hoverLock){$('status').textContent=transitioning()?'호버 전환':'HOVER LOCK'}else if(air&&boost>.05)$('status').textContent=turn>0?'우급선회':'좌급선회';
- if(!hoverLock&&air&&held('shift')&&held('r')!==held('f')){
+ if(hoverLock&&!leverPower){$('status').textContent=transitioning()?'호버 전환':'HOVER LOCK'}else if(air&&boost>.05)$('status').textContent=turn>0?'우급선회':'좌급선회';
+ if(!hoverLock&&air&&fastHeight()&&held('r')!==held('f')){
  $('status').textContent=held('r')?(h>ceiling()-.1?'최고 고도':'급상승'):(h<manualFloor+.1?'최저 고도':'급하강')
  }
  $('lock').disabled=!air;$('lock').classList.toggle('on',hoverLock);
@@ -2738,13 +3214,17 @@ function display(){
  $('lift').textContent=locked?(range<=padRange&&occupied(pad)?pad[2]+' 주기 중':range>padRange?'착륙장 '+pad[2]+' · '+Math.ceil(range)+' m':h>landingAltitude?'고도 80 m 이하':'79.2 km/h 이하'):ground?'수직 이륙 · T':back?'복귀 취소 · T':mode==='launch'?'이륙 중':'착륙 '+pad[2]+' · T';
  
  $('angle').textContent=Math.round(a)+'°';$('vertical').textContent=vz.toFixed(1);
- $('throttle').textContent=back?'AUTO':reverse?'-25.2':hoverLock?(command?'79.2':'0'):Math.round(command*3.6);$('rpm').textContent=Math.round(r);
+ $('throttle').textContent=back?'AUTO':reverse?'-25.2':hoverLock?String(Math.round(command*36)/10):Math.round(command*3.6);$('rpm').textContent=Math.round(r);
  $('gear').textContent=bounce?'착지 완충':doors>0&&doors<1?'덮개 작동':gear===0?'바퀴 수납':gear===1?'바퀴 전개':'바퀴 작동 중';
  let dest=returnPad||rings[route]||(heavy?largePad:null);
  $('follow').textContent=back?'착륙장 '+returnPad[2]:route===rings.length?(heavy?'코스 완료 · 04 복귀':'코스 완료'):'경유지 '+(route+1)+' / '+rings.length;
  $('distance').textContent=dest?Math.round(dist(dest))+' m':'✓';
- $('notice').textContent=(air&&edgeNotice())||(air&&occupied(pad)&&range<=padRange?'03 주기 중 · '+(heavy?'04':'01·02')+' 이용':'')||((air||back)&&terrainWarning>0?'건물 접근 · 자동 고도 보정':'')|| (pan?'착륙장 이동 중':lockWarn>0?'H · 150 km/h 및 100 m 이하':locked&&hintTime>0?'착륙 · '+missing.join(' / ')+' 이하':held('r')&&h>=ceiling()-.1?'최고 고도 · '+ceiling()+' m':hoverLock&&held('shift')&&held('r')!==held('f')?(held('r')?'급상승':'급하강'):blocked?'정지 · S 유지 시 후진':strafe?(pct?(held('q')?'좌':'우')+' 이동 · '+pct+'%':'로터 15° 초과 시 옆 이동 가능'):fine&&speed>.45?'이동 중  ·  '+(speed*3.6).toFixed(1)+' km/h':ground?(!on?'I  ·  시동 켜기':checkTime?'시동 점검 중  ·  I로 종료':'T  ·  수직 이륙　 I  ·  시동 끄기'):back?'자동 복귀 중  ·  T로 취소':mode==='launch'?'24 m까지 자동 상승':route===rings.length?(locked?'코스 완료 · 착륙장으로 이동':'코스 완료 · T로 착륙'):air&&!hoverLock&&held('space')?'목표 '+Math.round(command*3.6)+' km/h · Space + W / S':brake&&!fine?'호버링 전환 중':'◆ '+(route+1)+' / '+rings.length+'　'+Math.round(dist(dest))+' m');
- for(let id of binds){$(id).classList.toggle('on',held(id));$(id).disabled=!air}
+ $('notice').textContent=(air&&edgeNotice())||(air&&occupied(pad)&&range<=padRange?'03 주기 중 · '+(heavy?'04':'01·02')+' 이용':'')||((air||back)&&terrainWarning>0?'건물 접근 · 자동 고도 보정':'')|| (pan?'착륙장 이동 중':lockWarn>0?'H · 150 km/h 및 100 m 이하':locked&&hintTime>0?'착륙 · '+missing.join(' / ')+' 이하':held('r')&&h>=ceiling()-.1?'최고 고도 · '+ceiling()+' m':hoverLock&&fastHeight()&&held('r')!==held('f')?(held('r')?'급상승':'급하강'):blocked?'정지 · S 유지 시 후진':strafe?(pct?(held('q')?'좌':'우')+' 이동 · '+pct+'%':'로터 15° 초과 시 옆 이동 가능'):fine&&speed>.45?'이동 중  ·  '+(speed*3.6).toFixed(1)+' km/h':ground?(!on?'I  ·  시동 켜기':checkTime?'시동 점검 중  ·  I로 종료':'T  ·  수직 이륙　 I  ·  시동 끄기'):back?'자동 복귀 중  ·  T로 취소':mode==='launch'?'24 m까지 자동 상승':route===rings.length?(locked?'코스 완료 · 착륙장으로 이동':'코스 완료 · T로 착륙'):air&&!hoverLock&&held('space')?'목표 '+Math.round(command*3.6)+' km/h · Space + W / S':brake&&!fine?'호버링 전환 중':'◆ '+(route+1)+' / '+rings.length+'　'+Math.round(dist(dest))+' m');
+ for(const id of binds){
+ const down=held(id);$(id).classList.toggle('on',down);$(id).disabled=!air;
+ if(!phoneActive){const el=$('key-'+id);el.classList.toggle('pressed',down);
+ el.classList.toggle('hot',down&&((held('shift')&&['shift','a','d','f','r'].includes(id))||(held('space')&&['space','w','s'].includes(id))))}
+ }
  if(phoneActive){
  const tip=$('notice');
  if(mode==='ground'&&!pan)tip.textContent=!on?'시동을 눌러 시작':checkTime?'시동 점검 '+Math.ceil(checkTime):'이륙 준비 완료';
@@ -2757,6 +3237,55 @@ function display(){
 }
 const binds=['q','w','e','a','s','d','r','f','shift','space'];
 function setPause(v){paused=v;ref=v;clearInputs();$('shade').hidden=!v;$('pause').textContent=v?'계속':'일시정지';mixVolume();updateBar()}
+// Draw each card from the exact parked model. The pending choice never touches the live fleet.
+function copyBriefArt(canvas,source,scale){
+ const w=source.width,h=source.height,data=source.getContext('2d').getImageData(0,0,w,h).data;
+ let left=w,right=0,top=h,bottom=0;
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(data[4*(y*w+x)+3]>20){
+ left=Math.min(left,x);right=Math.max(right,x);top=Math.min(top,y);bottom=Math.max(bottom,y)
+ }
+ if(right<=left||bottom<=top)return;
+ const width=right-left+1,height=bottom-top+1;
+ const z=scale*Math.min((canvas.width-10)/width,(canvas.height-12)/height);
+ const c=canvas.getContext('2d');c.imageSmoothingEnabled=false;c.clearRect(0,0,canvas.width,canvas.height);
+ c.drawImage(source,left,top,width,height,(canvas.width-width*z)/2,(canvas.height-height*z)/2,width*z,height*z)
+}
+let pendingCraft=false,briefArtReady=false;
+function markChoice(next){
+ pendingCraft=next;
+ $('start92').setAttribute('aria-pressed',String(!next));
+ $('startC').setAttribute('aria-pressed',String(next));
+ $('chosenBase').textContent=next?'C-03B  ·  04 착륙장 출발':'92호  ·  01 착륙장 출발'
+}
+function openBrief(){
+ if(!briefArtReady){
+ copyBriefArt($('art92'),heavy?hangar[0].image:tile,.86);
+ copyBriefArt($('artC'),heavy?tile:hangar[1].image,1);
+ briefArtReady=true
+ }
+ clearInputs();markChoice(heavy);
+ if(!$('brief').open)$('brief').showModal();
+ $('briefScroll').scrollTop=0;
+ $(heavy?'startC':'start92').focus({preventScroll:true})
+}
+function initBrief(){
+ const dialog=$('brief');
+ dialog.addEventListener('cancel',e=>e.preventDefault());
+ $('start92').onclick=()=>markChoice(false);
+ $('startC').onclick=()=>markChoice(true);
+ $('confirmBrief').onclick=()=>{
+ if(!dialog.open)return;
+ clearInputs();enableAudio();chooseCraft(pendingCraft,true);
+ dialog.close();last=performance.now();acc=0
+ };
+ $('reset').onclick=()=>{
+ if($('settings').open)$('closeMenu').click();
+ if(hudOff)$('clean').click();
+ reset();display();openBrief()
+ };
+ openBrief()
+}
+
 function controls(){
  $('pick92').onclick=()=>chooseCraft(false);$('pickC').onclick=()=>chooseCraft(true);
  for(let id of binds){let b=$(id);b.onpointerdown=e=>{e.preventDefault();if(paused||mode!=='air')return;b.setPointerCapture(e.pointerId);touch.set(e.pointerId,id)};
@@ -2766,7 +3295,23 @@ function controls(){
  const alias={ArrowDown:'f',ArrowUp:'r',ArrowLeft:'a',ArrowRight:'d',Space:'space'};
  const code=e=>alias[e.code]||e.code.replace('Key','').toLowerCase();
  document.addEventListener('keydown',e=>{
+ if($('brief').open){
+ if(e.code==='ArrowLeft'||e.code==='ArrowRight'){
+ e.preventDefault();const next=e.code==='ArrowRight';markChoice(next);$(next?'startC':'start92').focus({preventScroll:true})
+ }
+ if(e.code==='Enter'){
+ e.preventDefault();if(e.repeat)return;
+ if(e.target===$('startC')&&!pendingCraft||e.target===$('start92')&&pendingCraft)markChoice(e.target===$('startC'));
+ else $('confirmBrief').click()
+ }
+ return
+ }
  if(e.ctrlKey||e.metaKey||e.altKey)return;
+ if($('settings').open){
+ return
+ }
+ if(e.code==='Escape'&&($('radar').classList.contains('expanded')||document.fullscreenElement||document.webkitFullscreenElement))return;
+ 
  let k=code(e);if(![...binds,'shiftleft','shiftright','i','h','t','p','escape'].includes(k))return;
  if(!k.startsWith('shift'))e.preventDefault();if(e.repeat)return;
  if(k==='p'||k==='escape'){setPause(!paused);return}
@@ -2779,12 +3324,12 @@ function controls(){
 let last=0,acc=0,fpsStart=0,frames=0;
 function frame(t){
  let dt=Math.min(.15,(t-last)/1000);last=t;
- const idle=paused||parkedFrame&&!on&&mode==='ground'&&r===0&&!pan;
+ const idle=$('brief').open||paused||parkedFrame&&!on&&mode==='ground'&&r===0&&!pan;
  if(idle){fpsStart=0;frames=0;const msg=paused?'FPS Ⅱ':'FPS —';if($('fps').textContent!==msg)$('fps').textContent=msg}
  else if(!fpsStart){fpsStart=t;frames=0;$('fps').textContent='FPS …'}
  else if(++frames&&t-fpsStart>=500){$('fps').textContent='FPS '+Math.round(frames*1000/(t-fpsStart));fpsStart=t;frames=0}
  if(!idle){acc+=dt;while(acc>=1/90){update(1/90);acc-=1/90}display()}
  requestAnimationFrame(frame)
 }
-controls();reset();setupMobile();display();requestAnimationFrame(frame)
+controls();reset();setupMobile();initLayout();display();initBrief();requestAnimationFrame(frame)
 </script></html>

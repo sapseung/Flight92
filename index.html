@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Flight 92 · 중앙섬 해군기지 · 7.5.0</title>
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Flight 92 · 중앙섬 해군기지 · 7.5.5</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{color-scheme:dark;--ice:#94f9df;--dim:#abbdcf;--hud:1;--alpha:.72;--keys:.58;--stickFade:.84;--padZoom:1;--navZoom:1;--padX:max(12px,env(safe-area-inset-left),env(safe-area-inset-right));--padY:max(10px,env(safe-area-inset-top));--foot:max(10px,env(safe-area-inset-bottom))}
@@ -327,7 +327,7 @@ html:not(.phone) .touchGuide,.phone .keyboardGuide{display:none}
 #navNote{font-size:11px;margin-top:4px}}
 @media(max-width:610px){.navBody{grid-template-columns:1fr}.navHead small{font-size:10px}#navDialog button{font-size:12px;padding:5px}}
 </style>
-<main id="game"><div id="topEdge"></div><div id="rails"><header><div><strong>FLIGHT <span style="color:#74e8c8">92</span></strong>　<small id="subtitle">07　/　중앙섬 해군기지 · 7.5.0</small></div><div class="topright"><button id="audio">음소거</button><input id="volume" aria-label="음량" type="range" value="32" min="0" max="100"><small id="level">32%</small><button id="pause">일시정지</button><button id="options" title="메뉴 (M)">메뉴</button><button id="full" title="전체 화면 (G)">전체 화면</button></div></header>
+<main id="game"><div id="topEdge"></div><div id="rails"><header><div><strong>FLIGHT <span style="color:#74e8c8">92</span></strong>　<small id="subtitle">07　/　중앙섬 해군기지 · 7.5.5</small></div><div class="topright"><button id="audio">음소거</button><input id="volume" aria-label="음량" type="range" value="32" min="0" max="100"><small id="level">32%</small><button id="pause">일시정지</button><button id="options" title="메뉴 (M)">메뉴</button><button id="full" title="전체 화면 (G)">전체 화면</button></div></header>
 <nav id="fleet" aria-label="기체 선택"><button id="pick92" aria-pressed="true">92　다목적기</button><button id="pickC" aria-pressed="false">C-03B　대형 수송기</button><button id="pickL" aria-pressed="false">728　링스</button><span id="fleetHint"></span></nav>
 </div>
 <div id="shell"><div class="view" id="view"><canvas id="screen" width="1600" height="900"></canvas>
@@ -353,11 +353,11 @@ html:not(.phone) .touchGuide,.phone .keyboardGuide{display:none}
 <dialog id="navDialog" aria-label="착륙장 선택">
 <div class="navHead"><strong>항법 지도　<small>10 × 8 km　/　비행 일시 정지</small></strong><button id="navClose">닫기　×</button></div>
 <div class="navBody"><canvas id="atlas" width="900" height="720"></canvas><div id="padList"></div></div>
-<div id="navNote">Δ는 착륙면과의 높이 차이입니다. 선택한 곳에서 거리 80 m 이내, Δ 0~80 m, 기종별 제한 속도 이하일 때 자동 착륙을 누르세요.</div>
+<div id="navNote">색상은 현재 고도 기준입니다. Δ는 착륙면과의 높이 차이입니다. 선택한 곳에서 거리 80 m 이내, Δ 0~80 m, 기종별 제한 속도 이하일 때 자동 착륙을 누르세요.</div>
 </dialog>
 
 <dialog id="brief" aria-labelledby="briefTitle">
- <div class="briefHead"><div><small>FLIGHT 92　 /　 중앙섬 해군기지</small><h1 id="briefTitle">기체 선택과 비행 조작</h1></div><span class="briefTag">7.5.0</span></div>
+ <div class="briefHead"><div><small>FLIGHT 92　 /　 중앙섬 해군기지</small><h1 id="briefTitle">기체 선택과 비행 조작</h1></div><span class="briefTag">7.5.5</span></div>
  <div id="briefScroll" class="briefBody">
   <div id="airChoices" role="group" aria-label="출발 기체 선택">
    <button id="start92" class="airChoice" aria-pressed="true">
@@ -402,21 +402,21 @@ html:not(.phone) .touchGuide,.phone .keyboardGuide{display:none}
      <dt>오른스틱</dt><dd>좌우 선회 · 상하 고도 · 끝까지 밀면 급기동</dd>
      </dl>
    </div>
-   <p class="landingTip">10번은 링스 전용, 11번은 92호·링스 전용입니다. 항법 지도를 누르거나 N으로 목표를 선택하세요. 감속·정렬 후 착륙하며, 취소 시 안전고도로 복행합니다.<br><b>자동 착륙</b>　착륙장까지 80m 이내, 착륙면 기준 0~80m, 속도 <span id="landLimit">79.2</span>km/h 이하에서 <strong class="keyboardGuide">T</strong><strong class="touchGuide">착륙</strong> 버튼을 누르세요.</p>
+   <p class="landingTip"><span id="hoverSpec"></span><br>10번은 링스 전용, 11번은 92호·링스 전용입니다. 목표 선택 없이도 200 m 이내에서 착륙 허용 속도와 고도로 접근하면 진입선이 표시됩니다. 착륙은 직접 시작합니다. 항법 지도를 누르거나 N으로 목표를 선택하세요. 감속·정렬 후 착륙하며, 취소 시 안전고도로 복행합니다.<br><b>자동 착륙</b>　착륙장까지 80m 이내, 착륙면 기준 0~80m, 속도 <span id="landLimit">79.2</span>km/h 이하에서 <strong class="keyboardGuide">T</strong><strong class="touchGuide">착륙</strong> 버튼을 누르세요.</p>
   </section>
  </div>
  <div class="briefFoot"><div id="chosenBase" aria-live="polite"></div><button id="confirmBrief">확인</button></div>
 </dialog>
 <dialog id="settings" aria-label="비행 메뉴"><div class="row"><strong>FLIGHT 92</strong><button id="closeMenu">닫기</button></div>
 <div id="phoneFleet"></div><div id="mobileAudio"></div><div id="soundRow"><label for="volume">음량</label></div>
-<p id="explain">비행 화면에서 두 손가락을 모으면 C-03B는 75%, 나머지 기체는 50%까지 축소하고 벌리면 100%까지 확대해요. 자동 줌은 고도 24m와 속도 79.2km/h를 각각 넘을 때부터 작동해요. 92호와 링스는 최고 속도에서 저공 75%, 최고 고도 50%까지 축소돼요. C-03B는 최대 75%까지 축소돼요. 왼쪽 스로틀로 목표 속도를 설정해요. 100%는 호버 고정에서 79.2km/h, 링스 정밀 비행에서 54km/h예요. 맨 위와 아래를 누르는 동안 급가속과 급제동이 작동하고 손을 떼면 각각 100%, 0%가 유지돼요. 정지 후 로터가 수직이 되면 후진을 누르세요. 옆 이동은 저속에서 가능해요. 링스는 100 km/h와 지표·착륙면 +100 m 이하에서 정밀 비행으로 전환하고, 반경 80 m·고도 80 m·속도 54 km/h 이하에서 착륙해요. 오른쪽 스틱은 좌우 선회와 상하 고도를 조절하고 끝까지 밀면 해당 방향으로 급기동해요.</p>
+<p id="explain">비행 화면에서 두 손가락을 모으면 C-03B는 75%, 나머지 기체는 50%까지 축소하고 벌리면 100%까지 확대해요. 자동 줌은 고도 24m와 속도 79.2km/h를 각각 넘을 때부터 작동해요. 92호와 링스는 최고 속도에서 저공 75%, 최고 고도 50%까지 축소돼요. C-03B는 최대 75%까지 축소돼요. 왼쪽 스로틀로 목표 속도를 설정해요. 호버 고정 시 100%는 92호 120km/h, C-03B 100km/h, 링스 정밀 비행은 79.2km/h예요. 맨 위와 아래를 누르는 동안 급가속과 급제동이 작동하고 손을 떼면 각각 100%, 0%가 유지돼요. 정지 후 로터가 수직이 되면 후진을 누르세요. 옆 이동은 저속에서 가능해요. 모든 고도에서 92호와 C-03B는 150km/h 이하, 링스는 100km/h 이하일 때 전환할 수 있어요. 진입 보조와 착륙은 92호·C-03B 79.2km/h, 링스 54km/h 이하에서 가능해요. 오른쪽 스틱은 좌우 선회와 상하 고도를 조절하고 끝까지 밀면 해당 방향으로 급기동해요.</p>
  
 <details class="pcPref" open><summary>조작 패널 · 비행 가이드</summary><article id="opsCard"><div class="ops"><button id="ignition">시동 켜기 · I</button><button id="lift">수직 이륙 · T</button><button id="space" style="grid-column:1/-1">급가감속 <kbd>Space</kbd></button></div>
 <div id="controls">
 <button id="q">좌 이동 <kbd>Q</kbd></button><button id="w">가속 <kbd>W</kbd></button><button id="e">우 이동 <kbd>E</kbd></button>
 <button id="a">좌선회 <kbd>A</kbd></button><button id="s">감속 <kbd>S</kbd></button><button id="d">우선회 <kbd>D</kbd></button>
 <button id="f">하강 <kbd>↓</kbd></button><span class="altHint">정지 후 S<br>후진</span><button id="r">상승 <kbd>↑</kbd></button>
-</div><div class="row"><button id="shift">급기동 <kbd>Shift</kbd></button><button id="lock" aria-pressed="false">호버 고정 H</button></div><div class="row"><small id="authority"></small></div><div id="help">지상에서 I로 시동을 켜거나 끄고 점검 후 T로 이륙합니다. ↑·↓ 또는 R·F로 고도 조절, S로 감속 후 계속 누르면 후진합니다. 최고 고도는 92호 762 m, C-03B 650 m, 링스 366 m입니다. Space + W·S로 급가속·급감속하고 Shift + A·D 또는 ↑·↓로 급기동합니다.<br>고도 지표·착륙면 +100 m 이하에서 H를 누르세요. 틸트로터는 150 km/h 이하에서 호버 고정(최대 79.2 km/h), 링스는 100 km/h 이하에서 정밀 비행(최대 54 km/h)이 가능합니다. W·S는 전후진, A·D는 기수 회전, Q·E는 옆 이동입니다. 손을 떼면 정지합니다.<br>92호와 링스는 01~03, C-03B는 03·04를 사용합니다. 흙 착륙장 03은 한 번에 한 대만 주기할 수 있습니다. T 자동 착륙은 거리 80 m·고도 80 m·속도 79.2 km/h(링스 54 km/h) 이하여야 합니다.</div><footer><small id="gear"></small><button id="reset">처음으로</button></footer></article>
+</div><div class="row"><button id="shift">급기동 <kbd>Shift</kbd></button><button id="lock" aria-pressed="false">호버 고정 H</button></div><div class="row"><small id="authority"></small></div><div id="help">지상에서 I로 시동을 켜거나 끄고 점검 후 T로 이륙합니다. ↑·↓ 또는 R·F로 고도 조절, S로 감속 후 계속 누르면 후진합니다. 최고 고도는 92호 762 m, C-03B 650 m, 링스 366 m입니다. Space + W·S로 급가속·급감속하고 Shift + A·D 또는 ↑·↓로 급기동합니다.<br>H는 기종별 최고 고도까지 사용할 수 있습니다. 92호와 C-03B는 150km/h 이하에서 호버 고정(각각 최대 120·100km/h), 링스는 100km/h 이하에서 정밀 비행(최대 79.2km/h)으로 전환합니다. W·S는 전후진, A·D는 기수 회전, Q·E는 옆 이동입니다. 손을 떼면 정지합니다.<br>92호와 링스는 01~03, C-03B는 03·04를 사용합니다. 흙 착륙장 03은 한 번에 한 대만 주기할 수 있습니다. T 자동 착륙은 거리 80 m·고도 80 m·속도 79.2 km/h(링스 54 km/h) 이하여야 합니다.</div><footer><small id="gear"></small><button id="reset">처음으로</button></footer></article>
 <p id="keysHelp">M 메뉴　 G 전체 화면　 U HUD 숨기기　 F3 성능<br>비행 화면에서 마우스 휠로 시야 조절 (C-03B 75~100%, 그 외 50~100%)<br>자동 줌은 고도 24m와 속도 79.2km/h를 각각 넘을 때부터 작동합니다.<br>최고 속도에서 저공 → 최고 고도 기준으로 92호와 링스는 75% → 50%, C-03B는 91.25% → 75%입니다.<br>지도 클릭으로 확대하고 속도·고도 버튼으로 계기판을 접습니다.</p></details>
 <details class="prefs" open><summary>화면 설정</summary>
 <label>상세 성능 표시 · F3<input id="perfToggle" type="checkbox"></label>
@@ -425,7 +425,7 @@ html:not(.phone) .touchGuide,.phone .keyboardGuide{display:none}
 <label class=""><span>계기 크기</span><input type="range" id="set-hud" min="85" max="115" step="5"><output id="val-hud"></output></label><label class=""><span>지도 배경 불투명도</span><input type="range" id="set-navAlpha" min="20" max="100" step="5"><output id="val-navAlpha"></output></label><label class=""><span>계기 배경 불투명도</span><input type="range" id="set-alpha" min="20" max="100" step="5"><output id="val-alpha"></output></label><label class="pcPref"><span>입력 표시 배경 불투명도</span><input type="range" id="set-keys" min="15" max="95" step="5"><output id="val-keys"></output></label><label class="touchPref"><span>조작부 크기</span><input type="range" id="set-padZoom" min="80" max="115" step="5"><output id="val-padZoom"></output></label><label class="touchPref"><span>조작부 불투명도</span><input type="range" id="set-stickFade" min="20" max="100" step="5"><output id="val-stickFade"></output></label>
 <div class="row"><button id="factory">기본 설정</button><button id="clean">HUD 숨기기</button></div>
 <small>지도를 눌러 확대 · 속도와 고도를 눌러 상세 계기 접기<br>지형과 건물에 접근하면 자동 상승해요. 고도 한계에서는 방향을 바꿔 주세요.<br>HUD를 숨기면 모바일 조작부도 사라져요. 비행 화면을 누르면 다시 표시됩니다.</small>
-</details><div id="phoneFoot" class="row">7.5.0 <small id="audioPath">오디오 · 대기</small></div></dialog>
+</details><div id="phoneFoot" class="row">7.5.5 <small id="audioPath">오디오 · 대기</small></div></dialog>
 </main><script>
 // Display settings are independent of the aircraft physics and map coordinates.
 const defaults={hud:100,navAlpha:65,alpha:72,keys:58,padZoom:100,stickFade:84,keyState:true,quality:'900'};
@@ -444,8 +444,8 @@ function flightZoomProgress(){
  const heightPart=zoomCurve((h-24)/(flightCeiling-24));
  // Discount turn-induced losses only up to the pilot's requested speed.
  const correction=Math.max(0,Math.min(command,speed/(1-turnLoss))-speed);
- const cruise=speed+correction*zoomCurve((speed-22)/8);
- const speedPart=zoomCurve((cruise-22)/(topSpeed()-22));
+ const cruise=speed+correction*zoomCurve((speed-zoomStart)/8);
+ const speedPart=zoomCurve((cruise-zoomStart)/(topSpeed()-zoomStart));
  const w=profile.zoomAltitudeWeight;
  return w*heightPart+(1-w)*speedPart
 }
@@ -467,7 +467,7 @@ function advanceZoom(dt){
  zoomLabelTime=Math.max(0,zoomLabelTime-dt);
  if(!zoomLabelTime)$('scaleHint').hidden=true
  }
- if(h<=24&&speed<=22)zoomAnchor=0;
+ if(h<=24&&speed<=zoomStart)zoomAnchor=0;
  manualZoomTime=Math.max(0,manualZoomTime-dt);
  const targetZoom=zoomTarget();
  if(viewZoom===targetZoom)return;
@@ -508,7 +508,7 @@ function renderHudKeys(air,back,pad,range,missing){
  const modeButton=$('key-h'),land=$('landHud'),id=back?returnPad[2]:pad[2];
  modeButton.disabled=!air||paused;
  if(modeButton._lock!==hoverLock){modeButton._lock=hoverLock;modeButton.setAttribute('aria-pressed',String(hoverLock))}
- modeButton.title=profile.lock.name+(hoverLock?' 해제':' · '+profile.lock.entry+' km/h, 지표·착륙면 +100 m 이하');
+ modeButton.title=profile.lock.name+(hoverLock?' 해제':' · '+profile.lock.entry+' km/h 이하에서 전환');
  modeButton.setAttribute('aria-label',modeButton.title);
  const near=air&&range<=padRange+1e-9,ready=near&&!missing.length;
  land.disabled=paused||!(ready||back);
@@ -516,11 +516,11 @@ function renderHudKeys(air,back,pad,range,missing){
  if(land.dataset.state!==state)land.dataset.state=state;
  const label=back?id+' 착륙 취소':air?id+' 자동 착륙':'자동 착륙';
  const info=back?(assist?.phase||'접근')+' 중':near&&pad.half&&missing.length?missing[0]:near&&abovePad(pad)<0?'착륙면 아래':ready?'착륙 가능':near?
- occupied(pad)?'다른 기체 주기 중':(abovePad(pad)>landingAltitude?'고도 ≤ 80m':'')+(abovePad(pad)>landingAltitude&&speed>landingSpeed?' · ':'')+(speed>landingSpeed?'속도 ≤ '+profile.lock.speed:'')
+ occupied(pad)?'다른 기체 주기 중':(abovePad(pad)>landingAltitude?'고도 ≤ 80m':'')+(abovePad(pad)>landingAltitude&&speed>landingSpeed?' · ':'')+(speed>landingSpeed?'속도 ≤ '+profile.landingKmh:'')
  :air?(range>=1000?(range/1000).toFixed(1)+' km':Math.ceil(range)+' m')+' 거리':mode==='launch'?'이륙 중':'지상 대기';
  if($('landName').textContent!==label)$('landName').textContent=label;
  if($('landReason').textContent!==info)$('landReason').textContent=info;
- land.title=back?'자동 착륙 취소':id+' 착륙장 · 80 m 이내 · 착륙면 기준 0~80 m · '+profile.lock.speed+' km/h 이하'
+ land.title=back?'자동 착륙 취소':id+' 착륙장 · 80 m 이내 · 착륙면 기준 0~80 m · '+profile.landingKmh+' km/h 이하'
 }
 
 function canvasSize(w,h0){
@@ -650,25 +650,29 @@ const tile=document.createElement('canvas'),ctx=tile.getContext('2d');let pixels
 const profiles=[
  {name:'92호',minZoom:.5,zoomAltitudeWeight:.5,speed:504,ceiling:762,floor:16,home:0,mPerUnit:.04,zoom:1,origin:178,
    vertical:[48,90,40,81],side:48.6,reverse:37.8,yaw:[58,111],brakes:[15,35],cruisePower:24,lag:.13,
-   lock:{name:'호버 고정',speed:79.2,entry:150,vertical:[24,45,20,40.5],side:48.6,reverse:37.8,yaw:[58,111],response:3.2,accel:16}},
+   landingKmh:79.2,approachKmh:79.2,zoomStartKmh:79.2,
+   lock:{name:'호버 고정',speed:120,minAngle:47,decel:30,brakeResponse:4.2,entry:150,vertical:[24,45,20,40.5],side:48.6,reverse:37.8,yaw:[58,111],response:3.2,accel:16}},
  {name:'C-03B',minZoom:.75,zoomAltitudeWeight:.65,speed:414,ceiling:650,floor:16,home:3,mPerUnit:.06,zoom:.61,origin:158,
    vertical:[36,72,32,66],side:48.6,reverse:37.8,yaw:[58,96],brakes:[11,26],cruisePower:18,lag:.18,
-   lock:{name:'호버 고정',speed:79.2,entry:150,vertical:[18,36,16,33],side:48.6,reverse:37.8,yaw:[58,96],response:2.5,accel:13}},
+   landingKmh:79.2,approachKmh:79.2,zoomStartKmh:79.2,
+   lock:{name:'호버 고정',speed:100,minAngle:52,decel:21,brakeResponse:3.2,entry:150,vertical:[18,36,16,33],side:48.6,reverse:37.8,yaw:[58,96],response:2.5,accel:13}},
  {name:'링스',minZoom:.5,zoomAltitudeWeight:.5,speed:288,ceiling:366,floor:6,home:1,mPerUnit:1/30,zoom:1.89,origin:115,
    vertical:[20,39,18,36],side:81,reverse:64.8,yaw:[90,150],brakes:[18,37],cruisePower:13,lag:.10,
-   lock:{name:'정밀 비행',speed:54,entry:100,vertical:[12,22.5,10,18],side:43.2,reverse:43.2,yaw:[60,120],response:5,accel:19}}
+   landingKmh:54,approachKmh:54,zoomStartKmh:79.2,
+   lock:{name:'정밀 비행',speed:79.2,minAngle:90,decel:32,brakeResponse:6,entry:100,vertical:[12,22.5,10,18],side:43.2,reverse:43.2,yaw:[60,120],response:5,accel:19}}
 ];
 let craft=0,profile=profiles[0],heli=false,heavy=false,reverse=false,stopTime=0,pan=null;
-let lockSpeed,lockEntry,manualFloor,flightCeiling,landingSpeed;
+let lockSpeed,lockEntry,manualFloor,flightCeiling,landingSpeed,approachSpeed,zoomStart;
 function activate(id){
  craft=+id;profile=profiles[craft];heavy=craft===1;heli=craft===2;
- lockSpeed=landingSpeed=profile.lock.speed/3.6;lockEntry=profile.lock.entry/3.6;
+ landingSpeed=profile.landingKmh/3.6;approachSpeed=profile.approachKmh/3.6;zoomStart=profile.zoomStartKmh/3.6;
+ lockSpeed=profile.lock.speed/3.6;lockEntry=profile.lock.entry/3.6;
  manualFloor=profile.floor;flightCeiling=profile.ceiling
 }
 activate(0);
 const limits=()=>hoverLock?profile.lock:profile;
 const hangar=profiles.map(()=>({}));
-function homeFleet(){assist=null;capH=100;terrainWarning=0;blockedAhead=false;disband();
+function homeFleet(){assist=null;terrainWarning=0;blockedAhead=false;disband();
  hangar.forEach((o,i)=>{const pad=allPads[profiles[i].home];Object.assign(o,{x:pad[0],y:pad[1],yaw:-36,p:0,image:null})});
  pan=null;reverse=false;stopTime=0
 }
@@ -705,7 +709,7 @@ function chooseCraft(next,instant=false){
  layout();model();parkImage(hangar[craft]);
  const old=hangar[craft],dest=hangar[next];
  pan=instant?null:{from:old,to:dest,age:0,zoom:profile.zoom,oldHeight:profile.origin*profile.mPerUnit};
- navGoal=null;disband();activate(next);
+ navGoal=null;disband();activate(next);hazardMap.reliefLayer();
  if(zoomGoal<profile.minZoom)changeZoom(profile.minZoom);
  px=dest.x;py=dest.y;h=holdH=elevation(px,py);yaw=dest.yaw;p=dest.p;
  reverse=false;stopTime=0;hullKey='';lastGround='';lastMapPad=null;parkedFrame=false;clearInputs();flora.clear();homeCamera();display()
@@ -1520,8 +1524,11 @@ function shadowScale(){return seaScale*profile.mPerUnit}
 function floorShadow(center,scale){
  if(inspect||under)return;
  scale=shadowScale();
+ if(heavy)scale*=1.3;
+ const y=groundRow(px,py);
+ if(y-640*scale>=VH||y+640*scale<=0||airX-720*scale>=VW||airX+720*scale<=0)return;
  sc.putImageData(sh,0,0);g.save();g.globalAlpha=.63/(1+agl()/65);
- if(heavy)scale*=1.3;g.drawImage(shade,airX-720*scale,groundRow(px,py)-640*scale,1440*scale,1280*scale);g.restore()
+ g.drawImage(shade,airX-720*scale,y-640*scale,1440*scale,1280*scale);g.restore()
 }
 function rotorArc(O,U,V,rx,ry,s,p,power,N,det,zbuf,buf){
  const sector=2*pi/3,startX=Math.max(0,Math.floor(O[0]-rx)),endX=Math.min(N,O[0]+rx);
@@ -1854,12 +1861,7 @@ function viewDatum(){
  return z
 }
 function viewHeight(){return Math.max(0,h-viewDatum())}
-let assist=null,capH=100;
-function lockLimit(){
- let floor=groundZ(px,py);
- for(const p of specialPads)if(p.allowed.includes(craft)&&h>=p[3]&&dist(p)<=80)floor=Math.max(p[3],floor);
- return Math.min(flightCeiling,floor+100)
-}
+let assist=null;
 function deckPath(pad){
  const tx=pad[0],ty=pad[1]+(heli?pad.offset:0);
  const margin=heli?19:24;
@@ -1877,7 +1879,7 @@ function abortDeck(){
 }
 function deckFlight(dt){
  const nav=assist,pad=nav.pad,deck=pad[3];
- if(occupied(pad)&&nav.phase!=='복행')abortDeck();
+ if((!navAllowed(pad)||nav.level>flightCeiling)&&nav.phase!=='복행')abortDeck();
  const err=diffAngle(pad.heading,yaw);
  if(nav.phase!=='감속')yaw+=clamp(err,-52*dt,52*dt);
  turn=move(turn,0,dt*5);a=move(a,90,dt*42);target=90;
@@ -2071,6 +2073,8 @@ function clearInputs(){pinch=null;$('key-h').classList.toggle('pressed',false);$
  for(const id of binds){$('key-'+id).classList.toggle('pressed',false);$('key-'+id).classList.toggle('hot',false)}
 }
 function reset(){
+ resetRidge();
+ detour=null;detourText="";
  navGoal=null;
  zoomAnchor=manualZoomTime=0;zoomGoal=viewZoom=1;cam=baseCamera;pinch=null;zoomLabelTime=0;$('scaleHint').hidden=true;
  homeFleet();
@@ -2084,27 +2088,34 @@ const availablePads=()=>heavy?largeSites:smallSites;
 function occupied(pad){
  return hangar.some((o,i)=>i!==craft&&Math.hypot(o.x-pad[0],o.y-pad[1])<(pad.half?4:1))
 }
-const closestPad=()=>returnPad||navGoal||availablePads().reduce((best,pad)=>dist(pad)<dist(best)?pad:best);
+function closestPad(){
+ if(returnPad)return returnPad;
+ const local=inboundDeck();
+ if(local)return local;
+ if(navGoal&&dist(navGoal)<=padRange)return navGoal;
+ const near=availablePads().reduce((best,pad)=>dist(pad)<dist(best)?pad:best);
+ return dist(near)<=padRange&&mode==='air'?near:navGoal||near
+}
 let hintTime=0,manualZ=false,hoverLock=false,lockWarn=0;
-const lockCeiling=100,landingAltitude=80;
+const landingAltitude=80;
 function landingBlocks(pad){
  const reasons=[];
  if(pad.allowed&&!pad.allowed.includes(craft))reasons.push(pad===roof10?'링스 전용':'92호·링스 전용');
  if(occupied(pad))reasons.push(pad[2]+' 주기 중');
  if(dist(pad)>padRange+1e-9)reasons.push('거리 80 m');
  if(abovePad(pad)<-1e-9||abovePad(pad)>landingAltitude+1e-9)reasons.push('착륙면 기준 0~80 m');
- if(speed>landingSpeed+1e-9)reasons.push('속도 '+profile.lock.speed+' km/h');
+ if(speed>landingSpeed+1e-9)reasons.push('속도 '+profile.landingKmh+' km/h');
  return reasons
 }
-const transitioning=()=>hoverLock&&(speed>lockSpeed+1e-9||a<59.999);
+const transitioning=()=>hoverLock&&(speed>lockSpeed+1e-9||a<profile.lock.minAngle-.001);
 
-const ceiling=()=>hoverLock?Math.min(flightCeiling,capH):flightCeiling;
+const ceiling=()=>flightCeiling;
 function switchLock(){
  if(paused||mode!=='air')return;
- if(!hoverLock&&(speed>lockEntry+1e-9||h>lockLimit()+1e-8)){lockWarn=2;return}
+ if(!hoverLock&&speed>lockEntry+1e-9){lockWarn=2;return}
  if(phoneActive)stopSticks();hoverLock=!hoverLock;lockWarn=0;turnLoss=0;brake=0;
  command=hoverLock?0:clamp(localMotion().ahead,0,topSpeed());
- if(hoverLock){target=Math.max(60,target);capH=lockLimit();holdH=Math.min(holdH,capH)}
+ if(hoverLock)target=Math.max(profile.lock.minAngle,target)
 }
 function ignition(){
  parkedFrame=false;
@@ -2116,7 +2127,7 @@ function toggleFlight(){
  if(paused||mode==='launch')return;
  if(mode==='ground'){
  if(!on||checkTime>0)return;
- capH=lockLimit();hoverLock=h+24<=capH;lockWarn=0;mode='launch';holdH=h+24;
+ hoverLock=h+24<=flightCeiling;lockWarn=0;mode='launch';holdH=h+24;
  if(deckAt(px,py))holdH=Math.max(holdH,terrainTop(px,py,heli?19:24)+manualFloor+2);
  command=0
  }
@@ -2124,7 +2135,7 @@ function toggleFlight(){
  else{let pad=closestPad();
  if(landingBlocks(pad).length){hintTime=2.5;lockWarn=0;return}
  reverse=false;stopTime=0;hoverLock=false;lockWarn=0;manualZ=false;hintTime=0;mode='landing';returnPad=pad;
- if(pad.half){assist=deckPath(pad);
+ if(pad.half){resetRidge();detour=null;detourText='';assist=deckPath(pad);
  const v0=Math.hypot(vx,vy);
  if(v0>.2)Object.assign(assist,{phase:'감속',elapsed:0,duration:Math.max(.55,v0/11),ux:vx,uy:vy,level:Math.max(h,assist.level)});
  else vx=vy=speed=0;
@@ -2156,7 +2167,178 @@ function brakeAttitude(v,fast){
  return row[i]+(row[i+1]-row[i])*clamp((v-lo)/(hi-lo),0,1)
 }
 function precision(){return mode==='air'&&command===0&&a>=88&&localMotion().ahead<1.2}
+// World velocity defines the inbound course. Right normal = (-uy,ux).
+let detour=null,detourText='';
+// Only suppress lateral detours on a qualified, inbound final. Hard obstacle
+// checks remain active until the pilot explicitly requests automatic landing.
+function inboundDeck(){
+ if(mode!=='air'||speed>approachSpeed+1e-9)return null;
+ let local=null,best=200+1e-9;
+ for(const pad of specialPads){
+ const dx=pad[0]-px,dy=pad[1]-py;
+ if(Math.abs(dx)>best||Math.abs(dy)>best)continue;
+ const d=Math.hypot(dx,dy),dh=abovePad(pad);
+ if(d>best||dh< -1e-9||dh>landingAltitude+1e-9||!navAllowed(pad))continue;
+ if(d>padRange&&speed>.5&&dx*vx+dy*vy<d*speed*.82)continue;
+ local=pad;best=d
+ }
+ return local
+}
+function deckLane(c,X,Y,k){
+ const active=mode==='landing'&&assist&&assist.phase!=='복행';
+ const pad=active?assist.pad:inboundDeck();
+ if(!pad||!navAllowed(pad))return;
+ const d=dist(pad),fraction=active?1:Math.max(0,1-padRange/Math.max(1,d));
+ const x=X(px),y=Y(py),tx=active?X(assist.tx):X(px+(pad[0]-px)*fraction),ty=active?Y(assist.ty):Y(py+(pad[1]-py)*fraction);
+ c.save();c.lineCap='round';c.strokeStyle='#75fed949';c.lineWidth=Math.max(5,2*k*(heli?19:24));
+ c.beginPath();c.moveTo(x,y);c.lineTo(tx,ty);c.stroke();
+ c.lineWidth=3;c.strokeStyle='#88ffe5';c.setLineDash([6,5]);c.stroke();c.setLineDash([]);
+ if(!active){
+ c.beginPath();c.arc(X(pad[0]),Y(pad[1]),padRange*k,0,2*pi);c.stroke()
+ }
+ c.restore()
+}
+// In a turn both escorts take a common offset on the open side of the
+// obstacle. Each pilot still checks the terrain underneath its own rotor.
+function updateFormation(dt,fly){
+ const route=fly&&(detour||ridgePath);
+ if(route){
+ const dir=detour?detour.sign:Math.sign(ridgePath.offset);
+ const u=detour?detour.ux:ridgePath.u,v=detour?detour.uy:ridgePath.v;
+ groupPlan.x=-v*dir;groupPlan.y=u*dir;
+ groupPlan.hold=1.2;
+ }else groupPlan.hold=fly?Math.max(0,groupPlan.hold-dt):0;
+ groupPlan.amount=move(groupPlan.amount,groupPlan.hold>0?1:0,dt*(groupPlan.hold>0?1.1:.52))
+}
+const groupPlan={x:0,y:0,amount:0,hold:0};
+
+function flyAround(input,strafe,dt){
+ detourText='';
+ if(mode!=='air'||px<3300){detour=null;return input}
+ const margin=manualFloor,rad=heavy?47:heli?19:24;
+ const free=!hoverLock&&!reverse&&!strafe&&Math.abs(input)<.06;
+ if(detour&&(!free||h>=detour.s.top+margin||command<1||detour.age>55))detour=null;
+ if(!detour&&free&&command>=1&&speed>4){
+ const ux=vx/speed,uy=vy/speed;
+ if(ux*Math.sin(yaw*D)+uy*Math.cos(yaw*D)<.78)return input;
+ for(const s of city.sites){
+ if(h>=s.top+margin)continue;
+ const dx=s.x-px,dy=s.y-py,d=dx*ux+dy*uy,q=-dx*uy+dy*ux;
+ const along=towerRadius(s,rad),across=along;
+ const reach=along+Math.max(150,speed*4.7+65);
+ if(d<=0||d>reach||Math.abs(q)>across)continue;
+ const gap=across+(heavy?77:26);
+ let sign=q>0?-1:1;
+ const possible=k=>{
+ const x=s.x-uy*k*gap,y=s.y+ux*k*gap;
+ return x>WEST+rad&&x<EAST-rad&&y>NORTH+rad&&y<SOUTH-rad&&terrainTop(x,y,rad)+margin<=ceiling()
+ };
+ if(!possible(sign)){if(!possible(-sign))continue;sign=-sign}
+ detour={s,ux,uy,along,gap,sign,age:0,course:Math.atan2(ux,uy)/D,returning:false};
+ break
+ }
+ }
+ if(!detour)return input;
+ const p=detour,{s,ux,uy,along,sign,gap}=p;
+ p.age+=dt;
+ const d=(s.x-px)*ux+(s.y-py)*uy;
+ const offset=(-(px-s.x)*uy+(py-s.y)*ux)*sign;
+ if(d< -along-8||offset>=gap&&d<along)p.returning=true;
+ const angle=p.returning?0:Math.atan2(Math.max(0,gap-offset),Math.max(22,d-along*.8-speed*.55))/D;
+ const aim=p.course-sign*Math.min(77,angle);
+ const delta=diffAngle(yaw,aim);
+ if(p.returning&&Math.abs(delta)<.8&&Math.abs(turn)<.06){detour=null;return input}
+ detourText=s.name+(p.returning?' · 기수 복귀':sign>0?' · 우측 자동 우회':' · 좌측 자동 우회');
+ return clamp(delta/(speed>55?10:17),-1,1)
+}
+// One circular envelope shared by HUD, approach, brake and collision tests.
+function towerRadius(s,r){return Math.hypot(s.w,s.d)*.5+r}
+function guardTowers(dt){
+ if(mode!=='air'||px<3750)return;
+ for(const s of city.sites){
+ if(h>=s.top+manualFloor)continue;
+ const dx=px-s.x,dy=py-s.y,d=Math.hypot(dx,dy);
+ const radius=towerRadius(s,heavy?47:heli?19:24);
+ if(d<.01||d>radius+450)continue;
+ const nx=dx/d,ny=dy/d,inward=-(vx*nx+vy*ny);
+ if(inward<=0)continue;
+ // A passing tangent must not receive a braking impulse.
+ if(Math.abs(dx*vy-dy*vx)>(radius+.05)*Math.hypot(vx,vy))continue;
+ const gap=Math.max(0,d-radius-.05);
+ const cap=Math.min(Math.sqrt(2*(hoverLock?14:32)*gap),gap*.98/dt);
+ if(inward>cap){
+ vx+=nx*(inward-cap);vy+=ny*(inward-cap);
+ if(!detourText)detourText=s.name+' · 진입 제한 · 감속'
+ }
+ }
+}
+let ridgePath=null,ridgeScan=0;
+function resetRidge(){ridgePath=null;ridgeScan=0}
+function contourPilot(input,strafe,dt){
+ if(mode!=='air'||hoverLock||reverse||strafe||Math.abs(input)>.055||command<1||px<2700||Math.abs(py)<850){
+ resetRidge();return null
+ }
+ if(!ridgePath){
+ ridgeScan-=dt;
+ if(detour||speed<6||ridgeScan>0)return null;
+ ridgeScan=.22;
+ const u=vx/speed,v=vy/speed;
+ if(u*Math.sin(yaw*D)+v*Math.cos(yaw*D)<.8)return null;
+ const ahead=clamp(speed*7+200,410,1180);
+ const level=Math.max(85,h-manualFloor);
+ const height=hazardMap.ridge;
+ let first=0;
+ for(let t=30;t<=ahead;t+=20){
+ if(height(px+u*t,py+v*t)>level){first=t;break}
+ }
+ if(!first)return null;
+ // Look through the massif for a pass, with a smooth lateral transition.
+ // Choose the shortest reachable flank, penalising climbs and map edges.
+ const along=Math.max(180,first*.94),reach=Math.min(2850,first+1770);
+ const probe=(t,y)=>{
+ const x=px+t*u-y*v,b=py+t*v+y*u;
+ if(x>EAST-65||b<NORTH+65||b>SOUTH-65)return null;
+ if(!heavy)return height(x,b);
+ return Math.max(height(x,b),height(x-v*48,b+u*48),height(x+v*48,b-u*48))
+ };
+ let best=Infinity,offset=0,finish=0;
+ for(let a=40;a<=1600;a+=40){
+ if(a>best)break;
+ for(const side of [-1,1]){
+ let excess=0,last=first,len=0;
+ for(let t=20;t<=reach;t+=20){
+ const f=Math.min(1,t/along),q=side*a*f*f*(3-2*f);
+ const z=probe(t,q);if(z===null)break;
+ len=t;excess=Math.max(excess,z+6-level);
+ if(probe(t,0)>level)last=t;
+ if(a+excess*18>=best)break
+ }
+ if(len<first+100)continue;
+ const score=a+excess*18+Math.max(0,Math.min(reach,1700)-len)*.8;
+ if(score<best){best=score;offset=side*a;finish=last}
+ }}
+ if(!offset)return null;
+ ridgePath={x:px,y:py,u,v,course:Math.atan2(u,v)/D,offset,along,finish,age:0,threshold:level,area:py<0?'북한산':'남산'};
+ }
+ const r=ridgePath;
+ r.age+=dt;
+ const t=(px-r.x)*r.u+(py-r.y)*r.v,q=-(px-r.x)*r.v+(py-r.y)*r.u;
+ if(r.age>100||(manualZ&&(h-manualFloor>r.threshold+25||h-manualFloor<r.threshold-35))){
+ resetRidge();return null
+ }
+ const lead=clamp(speed*1.25,52,178);
+ const f=clamp((t+lead)/r.along,0,1);
+ const target=r.offset*f*f*(3-2*f);
+ const angle=Math.atan2(target-q,lead)/D;
+ const aim=r.course-clamp(angle,-74,74);
+ const delta=diffAngle(yaw,aim);
+ if(t>r.finish&&Math.abs(diffAngle(yaw,r.course))<2&&Math.abs(turn)<.1){resetRidge();return null}
+ detourText=r.area+(t>r.along?' · 능선 우회':r.offset>0?' · 우측 우회':' · 좌측 우회');
+ return clamp(delta/(speed>55?13:20),-1,1)
+}
+
 function update(dt){
+ if(mode!=="air"){resetRidge();detour=null;detourText=""}
  if(pan){
  pan.age+=dt;if(pan.age>=.95){pan=null;lastGround='';parkedFrame=false}
  return
@@ -2166,11 +2348,6 @@ function update(dt){
  const oldA=a,oldG=gear,oldD=doors,manual=mode==='air',landing=mode==='landing',go=mode==='launch';
  r=move(r,on?(mode==='ground'?160:320):0,dt*105);p+=dt*r*pi/30;
  if(landing&&assist){deckFlight(dt);return}
- if(hoverLock){
- const limit=lockLimit();
- capH=limit>=capH?limit:Math.max(limit,capH-8*dt,Math.min(h,terrainTop(px,py,heli?19:heavy?47:24)+manualFloor));
- if(h>limit)holdH=Math.min(holdH,Math.max(limit,capH-4))
- }
  const lever=manual&&phoneActive&&leverSet&&!throttleAxis();
  const rapid=lever?leverPower:rapidAxis();
  const analog=manual&&phoneActive&&thumbAxes[1].id!=null;
@@ -2206,6 +2383,11 @@ function update(dt){
  }
  const deckZ=landing?padZ(returnPad):0;
  let desired=manual?command:0,dx=0,dy=0,near=0;
+ if(ridgePath){
+ const path=ridgePath;
+ const settled=heavy&&(px-path.x)*path.u+(py-path.y)*path.v>path.along&&Math.abs(diffAngle(yaw,path.course))<3&&Math.abs(turn)<.1;
+ desired=Math.min(desired,Math.abs(path.offset)>path.along*.6?(settled?72:57):92)
+ }
  if(landing){
  near=dist(returnPad);dx=returnPad[0]-px;dy=returnPad[1]-py;
  if(near<=5&&returnPad.heading!=null){steer=0;turn=0;yaw+=clamp(diffAngle(returnPad.heading,yaw),-55*dt,55*dt)}
@@ -2215,6 +2397,14 @@ function update(dt){
  desired=Math.min(32,(near-4)*.44)*Math.max(0,Math.cos(delta*D));
  }
  holdH=deckZ+(near>10||speed>landingSpeed?clamp(near*.18,16,36):near<1.25&&speed<1.2&&gear===1&&a>89&&(returnPad.heading==null||Math.abs(diffAngle(returnPad.heading,yaw))<2)?0:Math.min(holdH-deckZ,7));
+ }
+ if(manual){
+ const inbound=inboundDeck();
+ if(inbound){resetRidge();detour=null;detourText=''}
+ else{
+ const ridgeSteer=contourPilot(steer,side,dt);
+ if(ridgeSteer!==null)steer=ridgeSteer;
+ else steer=flyAround(steer,side,dt);}
  }
  boost=manual?move(boost,fastTurn()&&steer?1:0,dt*4):0;
  turn=move(turn,steer,dt*(3+boost*2));
@@ -2231,13 +2421,13 @@ function update(dt){
  let fx=Math.sin(yaw*D),fy=Math.cos(yaw*D),forward=vx*fx+vy*fy,lateral=vx*fy-vy*fx;
  
  target=desired<=.1?90:90*(1-clamp(desired/44,0,1));
- target=Math.max(target,90*clamp(1-speed/39,0,1));if(hoverLock)target=Math.max(60,target,90-30*desired/lockSpeed);if(heli)target=90;a=move(a,target,dt*36);
+ target=Math.max(target,90*clamp(1-speed/39,0,1));if(hoverLock)target=Math.max(target,90-(90-cfg.minAngle)*clamp(desired/lockSpeed,0,1));if(heli)target=90;a=move(a,target,dt*36);
  let thrust=r/320,tilt=Math.cos(a*D),liftFraction=heli?0:clamp((Math.max(0,forward)/39)**2,0,1);
  const drag=(.75+.07*high)*profile.cruisePower*speed/topSpeed()**2,slipDrag=1.9+speed*.022;
  // Model +X is port. Starboard is (-cos(yaw), sin(yaw)).
  side*=lateralRate(a);
  let sideTarget=-side*cfg.side/3.6,forwardTarget=manual&&reverse?-cfg.reverse/3.6:hoverLock?command:desired*(1-turnLoss);
- if(hoverLock)forwardTarget=clamp(forwardTarget,-cfg.reverse/3.6,Math.sqrt(lockSpeed**2-sideTarget**2));
+ if(hoverLock)forwardTarget=clamp(forwardTarget,-cfg.reverse/3.6,Math.sqrt(Math.max(0,lockSpeed**2-sideTarget**2)));
  const maxPower=heli?profile.cruisePower+(rapid>0?10:0):
  (heavy||!manual?1:1.36)*(5+9*tilt+3*clamp((speed-34)/26,0,1)+(rapid>0?5+5*tilt:0));
  const brakeForce=rapid<0?profile.brakes[1]:brake?profile.brakes[1]*.78:profile.brakes[0];
@@ -2250,7 +2440,10 @@ function update(dt){
  const tx=fx*forwardTarget+fy*sideTarget,ty=fy*forwardTarget-fx*sideTarget;
  let dx=tx-vx,dy=ty-vy;
  const impulse=rapid?(rapid>0?1.6:2):1;
- const gain=Math.min(profile.lock.response*impulse,profile.lock.accel*impulse/Math.max(.001,Math.hypot(dx,dy)));
+ // Strengthen braking without applying the same gain to ordinary turns or acceleration.
+ const slowing=Math.hypot(tx,ty)<speed-.01||tx*vx+ty*vy<0;
+ const response=slowing?cfg.brakeResponse:cfg.response,force=slowing?cfg.decel:cfg.accel;
+ const gain=Math.min(1/dt,response*impulse,force*impulse/Math.max(.001,Math.hypot(dx,dy)));
  ax=gain*dx;ay=gain*dy;af=fx*ax+fy*ay+drag*forward;
  }
  if(manual&&!hoverLock&&speed>32&&forward>0){
@@ -2283,7 +2476,7 @@ function update(dt){
  const look=landing?1.4:clamp(2.5+speed*.012+Math.max(0,-vz)*.065,2.5,7);
  // Include the first post-thrust step when departing from a standstill.
  const probe=protect&&px>190&&speed<2;
- const safe=protect?clearance(px,py,probe?vx+ax*dt:vx,probe?vy+ay*dt:vy,heavy,look):0;
+ const safe=protect?clearance(px,py,probe?vx+ax*dt:vx,probe?vy+ay*dt:vy,heavy,ridgePath?Math.min(look,1.65):look,craft,manual):0;
  const emergency=safe>ceiling();
  if(!terrainWarning)blockedAhead=false;
  const sink=Math.max(0,-vz),avoid=safe>0&&(emergency||h<safe+1+sink*sink/36);
@@ -2328,11 +2521,12 @@ function update(dt){
  }
  // Slow down before a steep slope or a summit above the current ceiling.
  // Reject unsafe motion instead of teleporting vertically through an obstacle.
- if(protect&&safe>h+.01){
+ if(manual)guardTowers(dt);
+ if(protect&&(safe>h+.01||detour||ridgePath)){
  const ahead=clearance(px,py,vx,vy,heavy,dt);
  if(ahead>h+.01){
  vx=vy=0;terrainWarning=.65;blockedAhead=ahead>ceiling();
- }else if(emergency||safe-h>cfg.vertical[0]*look*.6){
+ }else if(safe>h+.01&&(emergency||safe-h>cfg.vertical[0]*look*.6)){
  const factor=Math.max(0,1-32*dt/Math.max(.1,Math.hypot(vx,vy)));
  vx*=factor;vy*=factor
  }
@@ -2660,10 +2854,33 @@ function groundRatio(height){
  const depth=heli?200:heavy?660:420;
  return 1/(1+height*height/((height+46)*depth))
 }
-const rig={}, track=[];
+const rig={}, track=[],forestTrail=[];
+const windProfiles=[
+ {plants:100,wake:120,life:2.5,water:80,spray:45,dust:45},
+ {plants:150,wake:180,life:4,water:120,spray:65,dust:60},
+ {plants:85,wake:100,life:2,water:70,spray:40,dust:40}
+];
+const windSpec=()=>windProfiles[craft];
+const gustCurve=[1,.99,.96,.90,.82,.72,.60,.45,.30,.15,0];
+function gustAt(gap,limit){
+ const u=clamp(gap/limit,0,1)*10,i=Math.min(9,Math.floor(u));
+ return gustCurve[i]+(gustCurve[i+1]-gustCurve[i])*(u-i)
+}
+function liveForest(){
+ return washHeight()<windSpec().plants+8||forestTrail.length>0||wings.some(b=>aglAt(b.x,b.y,b.h)<50)
+}
+function movingTile(x,y){
+ const rad=heavy?265:225;
+ if(Math.abs(px-x)<rad&&Math.abs(py-y)<rad)return true;
+ for(let i=0;i<forestTrail.length;i+=4){
+ const t=forestTrail[i];
+ if(Math.abs(t.x-x)<215&&Math.abs(t.y-y)<215)return true
+ }
+ return false
+}
 function homeCamera(){
  Object.assign(rig,{x:0,y:0,dx:0,dy:0,z:17,dz:0,up:0,dup:0,vx:0,vy:0,ax:0,ay:0,age:0,depth:null});
- track.length=0;
+ track.length=0;forestTrail.length=0;
 }
 function followFlight(dt){
  const c=rig;
@@ -2696,10 +2913,16 @@ function followFlight(dt){
  const bank=clamp((Math.abs(roll)-4)/29,0,1);
  const pull=.25*clamp(vz/9,0,1)+.55*clamp((vz-9)/15,0,1);
  const w=flow*Math.max(cruise,bank*(.80+.20*boost),pull*1.15);
- const jet=heli?0:(r/320)**2*Math.cos(a*D)**2*clamp((speed-7)/54,0,1);
- const gap=washHeight(),wake=(heavy?1.36:1)*jet*clamp(1-(gap/48)**2,0,1);
+ const env=windSpec(),gap=washHeight();
+ const jet=(r/320)**2*(heli?.85:Math.cos(a*D)**2)*clamp((speed-7)/(heli?38:54),0,1);
+ const wake=(heavy?1.36:1)*jet*gustAt(gap,env.wake);
+ while(forestTrail.length&&clock-forestTrail[forestTrail.length-1].stamp>env.life+1.5)forestTrail.pop();
+ if(wake>.014&&(!forestTrail.length||clock-forestTrail[0].stamp>.06)){
+ const len=Math.hypot(vx,vy);
+ forestTrail.unshift({x:px,y:py,gap,wake,stamp:clock,sx:len>1?vx/len:Math.sin(yaw*D),sy:len>1?vy/len:Math.cos(yaw*D)})
+ }
  track.unshift({x:px,y:py,t:yaw*D,b:roll*D,h,gap,w,wake,stamp:clock,
- sx:Math.sin(yaw*D),sy:Math.cos(yaw*D),spray:wake*clamp((38-gap)/18,0,1)});
+ sx:Math.sin(yaw*D),sy:Math.cos(yaw*D),ripple:wake*gustAt(gap,env.water),spray:wake*clamp((env.spray-gap)/18,0,1)});
   if(track.length>45)track.pop()
  }
 }
@@ -3060,20 +3283,26 @@ const east=(()=>{
  ctx.putImageData(image,0,0);
  return {plants,layer}
  }
- function show(c,k,ky,X,Y,offset){
+ function show(c,k,ky,X,Y,offset,width=BW,height=BH){
  near.length=0;bins.clear();
- const live=washHeight()<72;
+ const live=liveForest();
  for(const t of tiles){
  const x=X(t.x-12),y=Y(t.top-42)+offset;
- if(!t.seeds.length||x>=BW||X(t.x+262)<0||y>=BH||Y(t.end+18)+offset<0)continue;
+ if(!t.seeds.length||x>=width||X(t.x+262)<0||y>=height||Y(t.end+18)+offset<0)continue;
  const entry=tile(t);const stand=entry.stand??=forest(t);
- if(!live||Math.abs(px-t.x-125)>245||Math.abs(py-t.y-125)>245){
+ if(!live||!movingTile(t.x+125,t.y+125)){
  c.drawImage(stand.layer,x,y,274*k,stand.layer.height*ky);
  continue
  }
  for(const q of stand.plants){
  const sx=X(q.x),sy=Y(q.y)+offset-q.z*k*cosView;
  if(sx< -9*k||sx>BW+9*k||sy< -5*k||sy>BH+18*k)continue;
+ const radius=heli?68:heavy?132:98;
+ if((q.x-px)**2+(q.y-py)**2>radius*radius&&(!q.frame||clock-q.seen>.5)&&!wings.length&&!forestTrail.length){
+ const [l,b,w,h,pic]=flora.crop[q.n*33],s=k*q.scale*.25;
+ c.drawImage(pic,Math.round(sx+(l-40)*s),Math.round(sy+(b-62)*s),w*s,h*s);
+ continue
+ }
  near.push(q);
  const id=binKey(Math.floor(q.x/32),Math.floor(q.y/32));
  let batch=bins.get(id);if(!batch)bins.set(id,batch=[]);batch.push(q)
@@ -3141,15 +3370,14 @@ const east=(()=>{
  else{value=bake(t);if(shelf.size>=64)shelf.delete(shelf.keys().next().value)}
  shelf.set(t,value);return value
  }
- function draw(c,k,ky,X,Y){
- near.length=0;bins.clear();if(X(4000)>BW+300*k)return;
+ function terrain(c,k,ky,X,Y,w,h){
  const offset=0;
  let next=null,dist=Infinity;
  for(const t of tiles){
  const x0=X(t.x),x1=X(t.x+250),y0=Y(t.top)+offset,y1=Y(t.end)+offset;
- if(x0>=BW||x1<=0||y0>=BH||y1<=0){
+ if(x0>=w||x1<=0||y0>=h||y1<=0){
  if(!shelf.has(t)){
- const d=Math.max(0,x0-BW,-x1)/k+Math.max(0,y0-BH,-y1)/ky;
+ const d=Math.max(0,x0-w,-x1)/k+Math.max(0,y0-h,-y1)/ky;
  if(d<dist&&d<300){next=t;dist=d}
  }
  continue
@@ -3157,8 +3385,30 @@ const east=(()=>{
  const l=Math.round(x0),a=Math.round(y0);
  c.drawImage(tile(t),l,a,Math.round(x1)-l,Math.round(y1)-a)
  }
- city.streets(c,k,ky,X,Y,offset);show(c,k,ky,X,Y,offset);
+ city.streets(c,k,ky,X,Y,offset,w,h);
  if(next){const row=tile(next);if(next.seeds.length)row.stand??=forest(next)}
+ }
+ // One transparent, padded terrain buffer. Water, foliage and buildings stay live.
+ const groundCache={canvas:document.createElement('canvas'),scale:0,hits:0,misses:0};
+ let lastScale=0;
+ function draw(c,k,ky,X,Y){
+ near.length=0;bins.clear();if(X(4000)>BW+300*k)return;
+ const row=groundCache,x=X(5000),y=Y(0),pad=88;
+ const w=BW+2*pad,h=BH+2*pad;
+ const live=liveForest(),stable=Math.abs(lastScale-k)*Math.max(BW,BH)<k*.08;
+ lastScale=k;
+ const dx=x-row.x,dy=y-row.y,ratio=k/row.scale;
+ if(row.live===live&&row.canvas.width===w&&row.canvas.height===h&&Math.abs(ratio-1)*(Math.abs(y)+Math.abs(x)+w+h)<.35&&Math.abs(dx)<pad-1&&Math.abs(dy)<pad-1){
+ c.drawImage(row.canvas,pad-Math.round(dx),pad-Math.round(dy),BW,BH,0,0,BW,BH);row.hits++
+ }else if(stable&&!pan){
+ if(row.canvas.width!==w||row.canvas.height!==h){row.canvas.width=w;row.canvas.height=h}
+ const brush=row.canvas.getContext('2d');brush.clearRect(0,0,w,h);brush.imageSmoothingEnabled=false;
+ terrain(brush,k,ky,u=>X(u)+pad,v=>Y(v)+pad,w,h);
+ if(!live)show(brush,k,ky,u=>X(u)+pad,v=>Y(v)+pad,0,w,h);
+ row.live=live;row.scale=k;row.x=x;row.y=y;row.misses++;
+ c.drawImage(row.canvas,pad,pad,BW,BH,0,0,BW,BH)
+ }else{terrain(c,k,ky,X,Y,BW,BH);show(c,k,ky,X,Y,0);return}
+ if(live)show(c,k,ky,X,Y,0)
  }
  const mini=document.createElement('canvas');mini.width=200;mini.height=800;
  const mc=mini.getContext('2d'),raster=mc.createImageData(200,800),pix=new Uint32Array(raster.data.buffer);
@@ -3166,7 +3416,7 @@ const east=(()=>{
  const z=raw(i,j);if(z)pix[j*200+i]=z>=300?ink(198,193,167):z>135?ink(58,111,83):z>18?ink(82,142,96):z<5?ink(201,195,149):ink(136,183,124)
  }
  mc.putImageData(raster,0,0);
- return {draw,mini,shelf,near,bins,canopy,tiles,water:[ink(24,106,124),ink(28,119,133),ink(32,131,141),ink(40,144,151),ink(53,155,159)]}
+ return {draw,groundCache,mini,shelf,near,bins,canopy,tiles,water:[ink(24,106,124),ink(28,119,133),ink(32,131,141),ink(40,144,151),ink(53,155,159)]}
 })();
 
 // Orthographic views baked from the cuboids in river.h, 3 samples per metre.
@@ -3193,14 +3443,17 @@ const city=(()=>{
  const river=x=>55*Math.sin((x-5000)/395);
  const reserve=(x,y,w,d)=>Math.abs(x-5000)<75+w/2&&Math.abs(y+750)<86+d/2||Math.abs(x-4600)<85+w/2&&Math.abs(y-850)<93+d/2;
  // Occupancy in world space stays independent of the graphics cache.
- const obstacles=new Map();
- function mark(x,y,w,d,z){
+ const obstacles=new Map(),belowTowers=new Map();
+ function mark(x,y,w,d,z,isTower=false){
  for(let j=rowOf(y-d/2-10);j<=rowOf(y+d/2+10);j++)for(let i=colOf(x-w/2-10);i<=colOf(x+w/2+10);i++){
  const key=j*40+i;let grid=obstacles.get(key);if(!grid)obstacles.set(key,grid=new Uint16Array(676));
  const a=x-WEST-i*250,b=y-NORTH-j*250;
  for(let v=Math.max(0,Math.floor((b-d/2)/10));v<=Math.min(25,Math.ceil((b+d/2)/10));v++)
  for(let u=Math.max(0,Math.floor((a-w/2)/10));u<=Math.min(25,Math.ceil((a+w/2)/10));u++){
- const index=v*26+u;grid[index]=Math.max(grid[index],Math.ceil(z))
+ const index=v*26+u;
+ if(isTower){if(!belowTowers.has(key))belowTowers.set(key,grid.slice())}
+ else if(belowTowers.has(key)){const layer=belowTowers.get(key);layer[index]=Math.max(layer[index],Math.ceil(z))}
+ grid[index]=Math.max(grid[index],Math.ceil(z))
  }
  }}
  function put(id,x,y){
@@ -3330,7 +3583,7 @@ const sites=[
 ];
 for(const s of sites){
  const m=models[s.id];s.top=s.id===33?260:s.z+m.height;
- blocks.push({...s,m});mark(s.x,s.y,m.w,m.d,s.base);mark(s.x,s.y,s.w,s.d,s.top)
+ blocks.push({...s,m});mark(s.x,s.y,m.w,m.d,s.base);mark(s.x,s.y,s.w,s.d,s.top,true)
 }
 blocks.push({id:36,x:5400,y:3190,z:105,m:models[36],w:60,d:60});
  mark(5400,3190,62,62,105);mark(5358,3190,19,39,116);
@@ -3369,15 +3622,16 @@ function cableDraw(k,ky,kz,base){
  }
 }
 function warning(){
+ if(detourText)return detourText;
  if(px<3450)return '';
  const t=clamp(2.5+speed*.012+Math.max(0,-vz)*.065,2.5,7),r=heavy?47:heli?19:24;
  for(const s of sites){
  const delta=clamp(((s.x-px)*vx+(s.y-py)*vy)/Math.max(1,vx*vx+vy*vy),0,t);
  const dx=Math.abs(px+vx*delta-s.x),dy=Math.abs(py+vy*delta-s.y);
- if(dx>s.w/2+r+22||dy>s.d/2+r+22)continue;
+ if(Math.hypot(dx,dy)>towerRadius(s,r)+22)continue;
  const need=s.top+manualFloor;
  if(h>=need+1&&!blockedAhead)continue;
- return s.name+(need>ceiling()?' · 상승 한계 · 우회 필요':' · 안전고도 '+need+' m · 자동 상승')
+ return s.name+(need>ceiling()?' · 상승 한계 · 우회 필요':' · 통과 고도 '+need+' m')
  }
  return ''
 }
@@ -3389,13 +3643,13 @@ function warning(){
  }
  return pic
  }
- function streets(c,k,ky,X,Y,offset){
- if(X(4000)>BW||X(6000)<0)return;
+ function streets(c,k,ky,X,Y,offset,width=BW,height=BH){
+ if(X(4000)>width||X(6000)<0)return;
  const shift=offset-6*k*cosView;
  for(const id of roads.keys()){
  const x=WEST+(id%40)*250,y=NORTH+Math.floor(id/40)*250;
  const l=Math.round(X(x)),r=Math.round(X(x+250)),a=Math.round(Y(y)+shift),b=Math.round(Y(y+250)+shift);
- if(l>=BW||a>=BH||r<=0||b<=0)continue;
+ if(l>=width||a>=height||r<=0||b<=0)continue;
  let pic=paving.get(id);if(pic)paving.delete(id);else pic=pave(id);
  paving.set(id,pic);if(paving.size>32)paving.delete(paving.keys().next().value);
  c.drawImage(pic,l,a,r-l,b-a)
@@ -3445,7 +3699,7 @@ function warning(){
  mc.fillStyle=b.id===30?'#fa6841':b.id===31?'#f6e4ac':b.id<10?'#bdbcb0':b.id<20?'#e2ddca':'#7293a3';
  mc.fillRect((b.x-4000-b.m.w*.5)/10,(b.y+4000-b.m.d*.5)/10,b.m.w/10,b.m.d/10)
  }
- return {blocks,obstacles,streets,draw,roads,paving,models,reserve,sites,warning,cable}
+ return {blocks,obstacles,belowTowers,streets,draw,roads,paving,models,reserve,sites,warning,cable}
 })();
 
 function aglAt(x,y,z){return Math.max(0,z-groundZ(x,y))}
@@ -3458,13 +3712,16 @@ function rotorGap(side){
 }
 function washHeight(){return heli?agl():Math.min(agl(),rotorGap(-1),rotorGap(1))}
 let terrainWarning=0,blockedAhead=false;
-function protectionText(){return city.warning()||(blockedAhead?'상승 한계 · 우회 필요':'지형·건물 접근 · 자동 상승')}
+function protectionText(){return detourText||city.warning()||(blockedAhead?'상승 한계 · 우회 필요':'지형·건물 접근 · 자동 상승')}
 // The terrain strip covers the body and rotor tips, including during turns.
-function terrainTop(x,y,radius){
+function terrainTop(x,y,radius,skipSpire=false){
  let peak=airport.peak(x,y,radius);
+ if(!skipSpire&&x>3750)for(const s of city.sites){
+ if(Math.abs(s.y-y)<radius+100&&Math.hypot(x-s.x,y-s.y)<=towerRadius(s,radius))peak=Math.max(peak,s.top)
+ }
  if(!relief.size||x+radius<4000&&!hasCustomRelief)return peak;
  for(let j=rowOf(y-radius);j<=rowOf(y+radius);j++)for(let i=colOf(x-radius);i<=colOf(x+radius);i++){
- const key=j*COLS+i,z=relief.get(key),urban=city.obstacles.get(key);if(!z&&!urban)continue;const crowns=east.canopy.get(key);
+ const key=j*COLS+i,z=relief.get(key),urban=city.belowTowers.get(key)||city.obstacles.get(key);if(!z&&!urban)continue;const crowns=east.canopy.get(key);
  const u=(x-WEST-i*CELL)/TERRAIN_STEP,v=(y-NORTH-j*CELL)/TERRAIN_STEP,s=radius/TERRAIN_STEP;
  const lo=Math.max(0,Math.floor(u-s)),hi=Math.min(TERRAIN_N-1,Math.ceil(u+s));
  for(let n=Math.max(0,Math.floor(v-s));n<=Math.min(TERRAIN_N-1,Math.ceil(v+s));n++){
@@ -3476,13 +3733,13 @@ function terrainTop(x,y,radius){
 }
 // One shared query for pilot and escorts. Collision data stays available
 // independently of the renderer. The forecast follows actual world velocity.
-function clearance(x,y,u,v,big,look,id=big?1:craft){
+function clearance(x,y,u,v,big,look,id=big?1:craft,skipSpire=false){
  const radius=id===2?19:big?47:24,margin=id===2?6:big?13:8;
  const length=Math.hypot(u,v)*look,steps=Math.ceil(length/14);
  let floor=0;
  if((Math.min(y,y+v*look)-radius<=-225&&Math.max(y,y+v*look)+radius>=-1025&&Math.max(x,x+u*look)+radius>=250)||relief.size&&(Math.max(x,x+u*look)+radius>=4000||hasCustomRelief))for(let n=0;n<=steps;n++){
  const time=steps?look*n/steps:0;
- const ground=terrainTop(x+u*time,y+v*time,radius);
+ const ground=terrainTop(x+u*time,y+v*time,radius+(skipSpire&&(detour||ridgePath)?8:0),skipSpire);
  if(ground>0)floor=Math.max(floor,ground+profiles[id].floor)
  }
  nearBuildings(x,y,radius+stream.padX+stream.padY+length+5,b=>{
@@ -3583,7 +3840,7 @@ const flora=(()=>{
  const strength=frame?Math.ceil(frame/8)/4:0,angle=(frame-1)*pi/4,ox=40,oy=62;
  A.fillStyle='#1f422f55';A.fillRect(ox-7,oy-2,tree?28:17,tree?7:4);
  for(let {x,y,z,pal,bend} of cubes){
- let amount=bend*bend*strength*(tree?1.55:shrub?3.1:6);
+ let amount=strength*(tree?(bend===0?.30*z/5:.30+2.25*bend*bend):bend*bend*(shrub?3.1:6));
  let X=Math.round(ox+(x+Math.cos(angle)*amount)*4)-2;
  let Y=Math.round(oy+(y+Math.sin(angle)*amount)*2.3-(z*(1-(tree?.04:shrub?.2:.56)*bend*strength))*3.26);
  l=Math.min(l,X);t=Math.min(t,Y-6);right=Math.max(right,X+4);bt=Math.max(bt,Y);
@@ -3642,15 +3899,16 @@ const flora=(()=>{
  function wakeField(){
  pass++;
  let plume=null,peak=0;
- for(let i=2;i<track.length;i+=3){
- const t=track[i];if(t.wake<.015)continue;
- const age=clock-t.stamp-t.gap*.006;
- if(age<=0)continue;
- const f=t.wake*Math.min(1,age*9)*Math.max(0,1-age/1.32)**1.65;
- if(f<.02)continue;
- if(f>peak){plume=t;peak=f}
- const half=heavy?17+age*5:26+age*8;
- const width=heavy?33+half+2:half;
+ const env=windSpec(),span=heli?0:heavy?33:16.6;
+ for(const t of forestTrail){
+ const age=clock-t.stamp-t.gap*.003;
+ if(age<=0||age>=env.life)continue;
+ const f=t.wake*Math.min(1,age*9)*(1-(age/env.life)**1.8);
+ if(f<.015)continue;
+ if(f>peak&&t.gap<env.dust){plume=t;peak=f}
+ const half=heli?23+age*6:heavy?19+age*3:12+age*1.6;
+ const width=span+half+2;
+ if(Math.abs(t.x-px)>BW/seaScale+width+100||Math.abs(t.y-py)>BH/(seaScale*sinView)+width+washHeight()*1.5+100)continue;
  for(let j=Math.floor((t.y-width)/32);j<=Math.floor((t.y+width)/32);j++)
  for(let l=Math.floor((t.x-width)/32);l<=Math.floor((t.x+width)/32);l++){
  if(l<binLeft||l>binRight||j<binTop||j>binBottom)continue;
@@ -3658,13 +3916,12 @@ const flora=(()=>{
  for(const q of batch){
  const x=q.x-t.x,y=q.y-t.y,along=x*t.sx+y*t.sy,across=x*t.sy-y*t.sx;
  if(Math.abs(along)>9||Math.abs(across)>width)continue;
- // Two rotor corridors on the transport, aligned to the recorded heading.
- const offset=heavy?across-Math.sign(across)*33:across;
- if(Math.abs(offset)>=half||heavy&&across===0)continue;
+ const offset=across-(across<0?-span:span);
+ if(Math.abs(offset)>=half)continue;
  const gain=f*(1-(along/9)**2)*(1-(offset/half)**4);
  if(q.pass===pass&&gain<=q.gain)continue;
  q.pass=pass;q.gain=gain;
- const out=offset/half*.55+.19*Math.sin(clock*11+q.phase);
+ const out=offset/half*.86+.19*Math.sin(clock*11+q.phase);
  q.wx=1.45*gain*(-t.sx+out*t.sy);q.wy=1.45*gain*(-t.sy-out*t.sx);
  }
  }
@@ -3675,13 +3932,13 @@ const flora=(()=>{
  let credit=0;
  function groundDust(dt,power,cx,cy,rx,ry,k,ky,plume){
  const jet=plume?plume.wake:0;
- const force=Math.min(1,power+jet)*clamp((36-washHeight())/20,0,1)*(onSoil(px,py)?1.45:1);
+ const force=Math.min(1,power+jet)*clamp((windSpec().dust-washHeight())/20,0,1)*(onSoil(px,py)?1.45:1);
  credit=force>.025?Math.min(10,credit+dt*(heavy?108:88)*Math.sqrt(force)):0;
  while(credit>=1&&dust.length<96){
  credit--;
  const side=rnd()<.5?-1:1,t=rnd()*pi*2,u=Math.cos(t),v=Math.sin(t),d=5+rnd()*9;
  const trail=jet>0&&rnd()*(power+jet)<jet;
- if(!trail&&rotorGap(side)>=36)continue;
+ if(!trail&&rotorGap(side)>=windSpec().dust)continue;
  const x=trail?plume.x+side*plume.sy*(heavy?33:12)+u*d:cx+side*rx+u*d;
  const y=trail?plume.y-side*plume.sx*(heavy?33:12)+v*d:cy+side*ry+v*d;
  if(x>=4000?groundZ(x,y)<1:!inland(x,y,0,0))continue;
@@ -3705,12 +3962,12 @@ const flora=(()=>{
  g.globalAlpha=1
  }
  let lastTime=0,leaves=0;
- function clear(){east.near.length=0;east.bins.clear();prevK=0;dust.length=credit=bits.length=0;lastTime=leaves=0;for(let q of plots)q.dx=q.dy=q.frame=q.seen=0}
+ function clear(){east.near.length=0;east.bins.clear();prevK=0;dust.length=credit=bits.length=0;lastTime=leaves=0;for(let q of plots)q.dx=q.dy=q.ux=q.uy=q.frame=q.seen=0}
  const visible=[];let prevX,prevY,prevK,prevW,prevH,prevRevision;
  function draw(){
  let dt=clamp(clock-lastTime,0,.15);lastTime=clock;
  const k=seaScale,ky=k*sinView,siteZ=0;
- const fade=clamp((washHeight()-48)/24,0,1);
+ const fade=liveForest()?0:1;
  
  if(fade===1){visible.length=dust.length=credit=bits.length=0;prevK=0;return}
  const jets=wingWind();
@@ -3739,7 +3996,7 @@ const flora=(()=>{
  g.globalAlpha=px>3500?1:1-fade;
  leaves=Math.min(1,leaves+dt*9);
  for(let q of visible){
- if(clock<q.seen||clock-(q.seen||0)>.5){q.dx=q.dy=0}
+ if(clock<q.seen||clock-(q.seen||0)>.5){q.dx=q.dy=q.ux=q.uy=q.frame=0;q.tick=undefined}
  q.seen=clock;
  let dx=0,dy=0;
  for(const jet of jetsMain){
@@ -3753,13 +4010,31 @@ const flora=(()=>{
  }
  if(q.pass===pass){dx+=q.wx;dy+=q.wy}
  const woody=q.n>=4;
- const stiffness=q.n>=6?.39:woody?.57:1.08;
+ const stiffness=q.n>=6?.55:woody?.70:1.08;
  dx*=stiffness;dy*=stiffness;
- const interp=1-Math.exp(-dt*(dx||dy?(woody?7:15):(woody?2.9:4.2)));
- q.dx+=(dx-q.dx)*interp;q.dy+=(dy-q.dy)*interp;
- let amp=Math.sqrt(q.dx*q.dx+q.dy*q.dy);
- let level=Math.min(woody?3:4,Math.round(amp*5));
+ const energy=Math.abs(dx)+Math.abs(dy),weak=energy<.17;
+ const step=q.tick===undefined?dt:clamp(clock-q.tick,0,.15);
+ let level=Math.ceil(q.frame/8);
+ if(energy||q.dx||q.dy||q.ux||q.uy){
+ if(!weak||step>=.049||q.tick===undefined){
+ q.tick=clock;
+ if(woody){
+ // Exact damped spring step with fixed target over this frame.
+ const omega=(q.n>=6?8:11)*(1+.13*Math.sin(q.phase)),d=omega*.51,w=omega*.86017;
+ const decay=Math.exp(-d*step),co=Math.cos(w*step),si=Math.sin(w*step)/w;
+ const x=q.dx-dx,y=q.dy-dy,u=q.ux||0,v=q.uy||0;
+ q.dx=dx+decay*(x*co+(u+d*x)*si);q.dy=dy+decay*(y*co+(v+d*y)*si);
+ q.ux=decay*(u*co-(omega*omega*x+d*u)*si);q.uy=decay*(v*co-(omega*omega*y+d*v)*si)
+ }else{
+ const interp=1-Math.exp(-step*(energy?15:4.2));
+ q.dx+=(dx-q.dx)*interp;q.dy+=(dy-q.dy)*interp
+ }
+ if(!energy&&Math.abs(q.dx)+Math.abs(q.dy)<.01&&Math.abs(q.ux||0)+Math.abs(q.uy||0)<.1)q.dx=q.dy=q.ux=q.uy=0;
+ const amp=Math.hypot(q.dx,q.dy);
+ level=Math.min(4,Math.round(amp*(woody?6.6:5)));
  q.frame=level?1+(level-1)*8+((Math.round(Math.atan2(q.dy,q.dx)*4/pi)+8)%8):0;
+ }
+ }else q.tick=undefined;
  const s=k*q.scale*.25;
  const idx=q.n*33+q.frame,[l,t,w0,h0,cut]=crop[idx];
  const left=Math.round(airX+(q.x-px)*k-40*s)+l*s,top=Math.round(bottom+(q.y-py)*ky+(q.z===undefined?0:siteZ-q.z)*k*cosView-62*s)+t*s;
@@ -3787,14 +4062,14 @@ const flora=(()=>{
  return {draw,clear,plots,bits,dust,visible,far,crop}
 })();
 
-function washPower(gap=agl()){
- return (heli?1.16*clamp(1-speed/85,.22,1):heavy?1.32:1)*(r/320)**2*Math.sin(a*D)**2*clamp(1-(gap/48)**1.6,0,1)
+function washPower(gap=agl(),limit=windSpec().plants){
+ return (heli?1.16*clamp(1-speed/85,.22,1):heavy?1.32:1)*(r/320)**2*Math.sin(a*D)**2*gustAt(gap,limit)
 }
 function waterFX(c,k,ky,X,Y){
- if((washHeight()>48||r===0)&&!track.some(t=>t.wake))return;
+ if((washHeight()>=windSpec().water||r===0)&&!track.some(t=>t.ripple))return;
  c.save();
  for(let side of heli?[0]:[-1,1]){
- const gap=rotorGap(side),force=washPower(gap);
+ const gap=rotorGap(side),force=washPower(gap,windSpec().water);
  let drift=gap*.65*Math.cos(a*D)+(heavy?3:0);
  let ox=X(px+side*(heavy?33:16.6)*Math.cos(yaw*D)-drift*Math.sin(yaw*D)),oy=Y(py-side*(heavy?33:16.6)*Math.sin(yaw*D)-drift*Math.cos(yaw*D));
  const radius=(heli?18.67:heavy?19:11)+gap*.21;
@@ -3826,12 +4101,12 @@ function waterFX(c,k,ky,X,Y){
  c.fillStyle='#095d78';c.fillRect(xx,yy+2,4,2);
  c.fillStyle=noise>.68?'#d6ffff':'#72ebea';c.fillRect(xx,yy,4,noise>.8?2:1)
  }}
- for(let [angle,offset,q,w] of droplets){
+ if(gap<windSpec().spray)for(let [angle,offset,q,w] of droplets){
  let u=wavePhase(offset+t*(.66+q*.39)),theta=angle+side*(t*.16+u*.4);
  let rad=R*(.19+u*(.58+.64*q)),arc=4*u*(1-u);
  let x=ox+k*(rad*Math.cos(theta)-vx*.27*u),y=oy+ky*(rad*Math.sin(theta)-vy*.27*u);
  let lift=q>.68?k*arc*(q-.68)*8*force:0;
- c.globalAlpha=Math.min(1,force*arc*(.50+.49*q));
+ c.globalAlpha=Math.min(1,clamp((windSpec().spray-gap)/12,0,1)*force*arc*(.50+.49*q));
  c.fillStyle=q>.68?'#efffff':q>.37?'#99faf1':'#43c9da';
  c.fillRect(Math.round(x),Math.round(y-lift),Math.max(2,Math.round(k*(.58+.24*w))),q>.8?2:1);
  if(lift>2){c.globalAlpha*=.45;c.fillRect(Math.round(x-2),Math.round(y),4,1)}
@@ -3841,8 +4116,8 @@ function waterFX(c,k,ky,X,Y){
  let prev=null;
  for(const q of track){
  const age=clock-q.stamp-q.gap*.006;
- if(q.spray<.015||age<=0){prev=null;continue}
- const fade=q.spray*Math.min(1,age*12)*Math.max(0,1-age/1.48);
+ if(q.ripple<.015||age<=0){prev=null;continue}
+ const fade=q.ripple*Math.min(1,age*12)*Math.max(0,1-age/1.48);
  const radius=side*((heavy?33+age*3:6+age*17)+.65*Math.sin(13*q.stamp+side));
  const x=X(q.x+radius*q.sy),y=Y(q.y-radius*q.sx);
  if(prev){
@@ -3852,12 +4127,12 @@ function waterFX(c,k,ky,X,Y){
  c.beginPath();c.moveTo(prev.x,prev.y);c.lineTo(x,y);c.stroke()
  }
  prev={x,y};
- for(let j=0;j<(heavy?11:8);j++){
+ if(q.spray>.015)for(let j=0;j<(heavy?11:8);j++){
  const seed=q.stamp*83+j*13+side*5,u=wavePhase(age*1.7+j*.37);
  const spread=side*(u*5+Math.sin(seed)*(2+age*4));
  const xx=x+k*(spread*q.sy+Math.cos(seed*3)*2);
  const yy=y+ky*(-spread*q.sx+Math.sin(seed*4)*2);
- const lift=4*u*(1-u)*fade*k*(2+3*Math.cos(seed)**2);
+ const lift=4*u*(1-u)*fade*clamp(q.spray,0,1)*k*(2+3*Math.cos(seed)**2);
  c.globalAlpha=Math.min(1,fade*(1-u*.6));c.fillStyle=j%3?'#edffff':'#75e7ef';
  c.fillRect(Math.round(xx),Math.round(yy-lift),j%3?3:6,2)
  }
@@ -3903,6 +4178,7 @@ const bankPattern=banks.map(([x,y,size])=>{
  return pieces
  })
 });
+const cloudPaths=[];
 function atmosphere(c,k,ky,X,Y){
  if(h<24)return;
  c.save();c.globalAlpha=clamp((h-24)/(flightCeiling-24),0,1)*.24;c.fillStyle='#bddffa';c.fillRect(0,0,BW,BH);
@@ -3918,16 +4194,24 @@ function atmosphere(c,k,ky,X,Y){
  if(u<-165||u>BW+165||v<-105||v>BH+105)continue;
  for(let l=0;l<4;l++){
  c.globalAlpha=fade*[.17,.35,.48,.58][l];c.fillStyle=['#235876','#9ec4df','#e5f8ff','#ffffff'][l];
- c.beginPath();
+ const cached=typeof Path2D==='function',idx=n*4+l;
+ let shape=cloudPaths[idx];
+ if(cached&&shape&&Math.abs(shape.k-k)<k*.006){
+ c.save();c.translate(Math.round(u),Math.round(v));c.fill(shape.path);c.restore();continue
+ }
+ const path=cached?new Path2D():c;
+ if(!cached)c.beginPath();
  for(const {m,rad,slices,variant,dy} of bankPattern[n][l]){
  const x=u+k*size*m*(.48+variant*.09)+k*(l===0?8:-l*.8),y=v+ky*size*dy+ky*(l===0?48:-l*2.8);
  const sy=Math.max(1,Math.round(ky*rad/5));
  for(let t=-5;t<=5;t++){
  const slice=slices[t+5],w=Math.round(k*rad*slice[0]*slice[1]);
- c.rect(Math.round(x-w),Math.round(y)+t*sy,2*w,sy)
+ path.rect(Math.round(x-w)-(cached?Math.round(u):0),Math.round(y)+t*sy-(cached?Math.round(v):0),2*w,sy)
  }
  }
- c.fill()
+ if(cached){
+ cloudPaths[idx]={k,path};c.save();c.translate(Math.round(u),Math.round(v));c.fill(path);c.restore()
+ }else c.fill()
  }
  }}
  }
@@ -3988,17 +4272,15 @@ function markerScale(){
  return 1-.61*Math.log1p(Math.max(0,agl()-manualFloor)/50)/Math.log1p((flightCeiling-manualFloor)/50)
 }
 function contactGuide(){
- // The plumb line ends at the real terrain or landing deck. Do not
- // draw a false contact marker at the viewport edge during high flight.
- const contactY=groundRow(px,py);
- if(!hudOff&&agl()>1&&contactY<VH+14){
+ const contactY=groundRow(px,py),visible=contactY<VH-14;
+ if(!hudOff&&agl()>1){
  g.save();g.globalAlpha=Math.min(1,(agl()-1)/5);
  const tint=vz>.45?'#91ffdf':vz<-.45?'#ffba69':'#b5edff';
  const pen=(color,w)=>{g.strokeStyle=color;g.lineWidth=w;g.stroke()};
  g.beginPath();const m=markerScale(),stroke=Math.sqrt(m);
- g.ellipse(airX,contactY,28*m,12*m,0,0,pi*2);pen('#052f45',7*stroke);pen(tint,3*stroke);
- g.setLineDash([7,8]);g.beginPath();g.moveTo(airX,airY);g.lineTo(airX,contactY-12*m-stroke);pen('#103644',6*stroke);pen(tint,3*stroke);g.setLineDash([]);
- if(Math.abs(vz)>.45){
+ if(visible){g.ellipse(airX,contactY,28*m,12*m,0,0,pi*2);pen('#052f45',7*stroke);pen(tint,3*stroke)}
+ g.setLineDash([7,8]);g.beginPath();g.moveTo(airX,airY);g.lineTo(airX,visible?contactY-12*m-stroke:VH);pen('#103644',6*stroke);pen(tint,3*stroke);g.setLineDash([]);
+ if(visible&&Math.abs(vz)>.45){
  let y=contactY-32;
  g.fillStyle='#082334e6';g.fillRect(airX+38,y-21,170,42);
  g.fillStyle=tint;g.font='bold 26px monospace';g.fillText((vz>0?'▲ ':'▼ ')+Math.abs(vz).toFixed(1)+' m/s',airX+46,y+9)
@@ -4018,8 +4300,8 @@ function sea(){
  lastGround=groundKey;
  // Only reuse the distant layer while the camera is still. Keep live plants and aircraft separate.
  const stillSea=mode==='air'&&speed<.05&&Math.abs(vz)<.05&&Math.abs(roll)<2&&Math.abs(turn)<.01;
- const coast=stillSea?[Math.round(px*20),Math.round(py*20),airX,Math.round(bottom),Math.round(k*600),route,heavy,Math.round(yaw*2),washHeight()>=58].join(','):'';
- if(!coast||coast!==coastKey||clock<coastTime||clock-coastTime>=.053){
+ const coast=stillSea?[Math.round(px*20),Math.round(py*20),airX,Math.round(bottom),Math.round(k*600),route,heavy,Math.round(yaw*2),!liveForest()].join(','):'';
+ if(!coast||coast!==coastKey||clock<coastTime||clock-coastTime>=(px>4000&&groundZ(px,py)>90&&!forestTrail.length&&!wings.length?.16:.053)){
  coastTime=clock;coastKey=coast;
  if(!dry){
  const bx=px-airX/(2*k),by=py-bottom/(2*ky);
@@ -4053,10 +4335,10 @@ function sea(){
  }}
  c.putImageData(oceanFrame,0,0);
  const gap=washHeight(),washRadius=(heavy?39:20)+1.7*((heli?18.67:heavy?19:11)+gap*.21)+gap*.65*Math.cos(a*D)+speed*.35;
- if(track.some(t=>t.wake)||!inland(px-washRadius,py-washRadius,2*washRadius,2*washRadius))waterFX(c,k,ky,X,Y);if(wings.length)wingWater(c,k,ky,X,Y);
+ if(track.some(t=>t.ripple)||!inland(px-washRadius,py-washRadius,2*washRadius,2*washRadius))waterFX(c,k,ky,X,Y);if(wings.length)wingWater(c,k,ky,X,Y);
  }
  c.imageSmoothingEnabled=false;
- drawIsland(c,washHeight()>=58?flora.far:landscape,X(-320),Y(-165),640*k,480*ky);
+ drawIsland(c,!liveForest()?flora.far:landscape,X(-320),Y(-165),640*k,480*ky);
  east.draw(c,k,ky,X,Y);airport.draw(c,k,ky,X,Y);
  // Recessed concrete helipads
  for(let [xx,yy,name] of allPads){
@@ -4088,13 +4370,173 @@ function sea(){
  }}
  }
  g.imageSmoothingEnabled=false;g.drawImage(backdrop,0,0,VW,VH);flora.draw();
- let nav=returnPad||navGoal||rings[route]||allPads[profile.home];
+ let nav=returnPad||navGoal||inboundDeck()||rings[route]||allPads[profile.home];
  if(!hudOff&&nav&&dist(nav)>15){
  let dx=nav[0]-px,dy=(nav[1]-py)*sinView,angle=Math.atan2(dy,dx);
  let x=airX+Math.cos(angle)*Math.min(BW*.78,craftScale*495+165*cam),y=airY+Math.sin(angle)*Math.min(BH*.68,craftScale*380+126*cam);
  g.save();g.translate(clamp(x,38,VW-38),clamp(y,65,VH-85));g.rotate(angle);g.fillStyle='#8affd8';g.strokeStyle='#0c3446';g.lineWidth=5;g.beginPath();g.moveTo(20,0);g.lineTo(-11,-15);g.lineTo(-5,0);g.lineTo(-11,15);g.closePath();g.stroke();g.fill();g.restore()
  }
 }
+// Advisory map. This layer never issues flight commands.
+const hazardMap=(()=>{
+ const color=['#77f4d1','#ffb443','#ff5363','#ff667c'],radius=()=>heli?19:heavy?47:24;
+ function status(z){
+ const need=z+manualFloor;
+ return need>flightCeiling?3:h<need?2:h<need+30?1:0
+ }
+ const maps=new Map();
+ function reliefLayer(){
+ let m=maps.get(craft);
+ if(!m){
+ const cv=document.createElement('canvas');cv.width=104;cv.height=400;
+ const ctx=cv.getContext('2d'),img=ctx.createImageData(104,400),heights=new Uint16Array(41600);
+ const reach=radius()+10;
+ for(let j=0;j<400;j++){
+ const y=j*20-3990;if(Math.abs(y)<1960)continue;
+ for(let i=0;i<104;i++){
+ const x=3930+i*20;
+ // Mountain silhouettes and canopy, excluding the tower's separate envelope.
+ let z=0;
+ for(let b=rowOf(y-reach);b<=rowOf(y+reach);b++)for(let a=colOf(x-reach);a<=colOf(x+reach);a++){
+ const key=b*COLS+a,grid=relief.get(key),trees=east.canopy.get(key);if(!grid)continue;
+ const u=x-WEST-a*CELL,v=y-NORTH-b*CELL;
+ const l=Math.max(0,Math.floor((u-reach)/10)),r=Math.min(25,Math.ceil((u+reach)/10));
+ for(let n=Math.max(0,Math.floor((v-reach)/10)),end=Math.min(25,Math.ceil((v+reach)/10));n<=end;n++)
+ for(let k=n*26+l,last=n*26+r;k<=last;k++)z=Math.max(z,grid[k],trees?trees[k]:0)
+ }
+ if(z>=20)heights[j*104+i]=Math.ceil(z)
+ }}
+ const hatch=document.createElement('canvas');hatch.width=104;hatch.height=400;
+ const hc=hatch.getContext('2d');hc.fillStyle='#ffbec4';hc.beginPath();
+ for(let j=0;j<heights.length;j++)if(heights[j]+manualFloor>flightCeiling)hc.rect(j%104,Math.floor(j/104),1,1);
+ hc.fill();
+ m={cv,ctx,img,heights,hatch,patterns:new Map(),level:-1};maps.set(craft,m)
+ }
+ if(m.level!==Math.floor(h)){
+ m.level=Math.floor(h);
+ const d=m.img.data;
+ for(let i=0;i<m.heights.length;i++){
+ const z=m.heights[i],s=z?status(z):0,j=4*i;
+ d[j]=255;d[j+1]=s===1?161:47;d[j+2]=s===1?36:70;d[j+3]=s===1?112:s?159:0
+ }
+ m.ctx.putImageData(m.img,0,0)
+ }
+ return m.cv
+ }
+ function hatching(c,X,Y,k,large){
+ if(!heli)return;
+ const m=maps.get(craft),scale=large?2:8;
+ if(!m.patterns.has(scale)){
+ const cv=document.createElement('canvas');cv.width=104*scale;cv.height=400*scale;
+ const ct=cv.getContext('2d');ct.imageSmoothingEnabled=false;ct.drawImage(m.hatch,0,0,cv.width,cv.height);
+ ct.globalCompositeOperation='source-in';ct.lineWidth=large?2:3;ct.strokeStyle='#ffe0e0';ct.beginPath();
+ for(let u=0;u<cv.width+cv.height;u+=large?7:12){ct.moveTo(u,0);ct.lineTo(u-cv.height,cv.height)}
+ ct.stroke();m.patterns.set(scale,cv)
+ }
+ c.drawImage(m.patterns.get(scale),X(3920),Y(-4000),2080*k,8000*k)
+ }
+ function tower(c,s,X,Y,k,large){
+ const x=X(s.x),y=Y(s.y),st=status(s.top);
+ const size=towerRadius(s,radius())*k;
+ if(st){
+ c.save();c.beginPath();c.arc(x,y,size,0,2*pi);
+ c.fillStyle=st===1?'#ff9f2870':'#ff304894';c.fill();
+ c.strokeStyle=color[st];c.lineWidth=large?2:3;c.stroke();
+ if(st===3){
+ c.clip();c.strokeStyle='#ffdae0';c.lineWidth=large?1.5:3;c.beginPath();
+ for(let a=-2*size;a<2*size;a+=large?6:13){c.moveTo(x+a-size,y+size);c.lineTo(x+a+size,y-size)}c.stroke()
+ }
+ c.restore()
+ }
+ c.fillStyle='#092238';c.fillRect(x-5,y-5,10,10);c.fillStyle=color[st];c.fillRect(x-3,y-3,6,6)
+ }
+ function draw(c,X,Y,k,w,height){
+ if(X(3920)>w||X(6000)<0)return;
+ const large=w===900;
+ c.save();c.globalAlpha=1;c.imageSmoothingEnabled=false;
+ if(Y(-1960)>0||Y(1960)<height){c.drawImage(reliefLayer(),X(3920),Y(-4000),2080*k,8000*k);hatching(c,X,Y,k,large)}
+ for(const s of city.sites)if(X(s.x)>-100&&X(s.x)<w+100&&Y(s.y)>-100&&Y(s.y)<height+100)tower(c,s,X,Y,k,large);
+ deckLane(c,X,Y,k);
+ if(mode==='landing'&&returnPad?.half&&assist&&assist.phase!=='복행'&&navAllowed(returnPad)){
+ const p=returnPad;c.fillStyle='#60ffd68c';c.strokeStyle='#80ffdd';c.lineWidth=3;
+ c.beginPath();c.arc(X(p[0]),Y(p[1]),p.half*k,0,2*pi);c.fill();c.stroke()
+ }
+ c.restore()
+ }
+ function legend(c){
+ c.save();c.textAlign='left';c.save();if(px<0&&py<0)c.translate(0,310);c.fillStyle='#061c2eda';c.fillRect(22,79,322,196);
+ c.fillStyle='#e2f7ff';c.font='bold 22px "Noto Sans CJK KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';c.fillText(profile.name+'   /   해발 '+Math.floor(h)+' m',39,114);
+ c.font='bold 20px "Noto Sans CJK KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
+ for(const [i,text] of ['현재 고도 진입 제한','통과 여유 30 m 미만','기종 최고 고도 초과'].entries()){
+ const y=151+i*37;c.fillStyle=color[[2,1,3][i]];c.fillRect(40,y-16,26,18);
+ if(i===2){c.strokeStyle='#fff';c.lineWidth=2;c.beginPath();c.moveTo(42,y);c.lineTo(56,y-15);c.moveTo(52,y);c.lineTo(65,y-14);c.stroke()}
+ c.fillStyle='#e4f2fb';c.fillText(text,82,y)
+ }
+ c.fillStyle='#9abecd';c.font='17px "Noto Sans CJK KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';c.fillText('주요 고층 건물 · 산악 지형 기준',39,257);
+ c.restore();for(const [name,x,y] of [['북한산',661,97],['남산',657,695],['롯데타워',638,440]]){
+ c.font='bold 21px "Noto Sans CJK KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';c.fillStyle='#e7f8ff';c.fillText(name,x,y)
+ }
+ c.restore()
+ }
+ function nearby(){
+ if(hudOff||pan||mode!=='air'||px<3750)return null;
+ let pick=null,range=Infinity;
+ for(const s of city.sites){
+ const d=Math.hypot(s.x-px,s.y-py);
+ if(d<range&&d<=Math.max(320,speed*3.6)){pick=s;range=d}
+ }
+ if(pick)return {...pick,range};
+ if(Math.abs(py)<1850||px<3950)return null;
+ const u=speed>2?vx/speed:Math.sin(yaw*D),v=speed>2?vy/speed:Math.cos(yaw*D);
+ let peak=0;
+ for(let d=0;d<=clamp(speed*3,180,440);d+=20){
+ const x=px+u*d,y=py+v*d;if(x<4000||x>EAST||y<NORTH||y>SOUTH)continue;
+ const z=groundZ(x,y);
+ if(z>peak){peak=z;pick={x,y,top:z,range:d,name:y<0?'북한산':'남산',ridge:true}}
+ }
+ return peak>35?pick:null
+ }
+ function guide(){
+ const s=nearby();if(!s)return;
+ const limit=s.ridge?Math.ceil(terrainTop(s.x,s.y,radius())):s.top;
+ const st=status(limit),ink=color[st];
+ const x=airX+(s.x-px)*seaScale,y=worldRow(s.y,s.top),level=worldRow(s.y,h);
+ const scale=Math.max(VW/1600,VH/900)*(phoneActive?1.15:1);
+ g.save();g.scale(scale,scale);
+ const W=VW/scale,H=VH/scale,u=x/scale,v=y/scale,l=level/scale;
+ const cy=H*.125,box=cy+72;
+ // Project the aircraft's elevation onto the tower axis. It is not a horizontal screen line.
+ if(u>15&&u<W-15){
+ g.save();g.beginPath();g.rect(0,box+5,W,H-box-42);g.clip();
+ const edge=s.ridge?13:Math.min(140,(s.id===34?9:s.w*.5)*seaScale/scale);
+ g.lineWidth=3;g.strokeStyle='#061b31';g.fillStyle=ink;
+ if(v>0&&v<H){g.beginPath();g.arc(u,v,7,0,2*pi);g.fill();g.stroke()}
+ if(!s.ridge&&h>=s.z&&h<=s.top&&l>box&&l<H-38){
+ g.beginPath();g.moveTo(u-edge,l);g.lineTo(u+edge,l);g.lineWidth=6;g.stroke();
+ g.strokeStyle='#a2f7ff';g.setLineDash([11,6]);g.lineWidth=3;g.stroke()
+ }
+ g.restore()
+ }
+ const dz=h-s.top,delta=Math.round(Math.abs(dz));
+ const rel=delta<1?'같은 높이':delta+' m '+(dz<0?'아래':'위');
+ const name=s.ridge?s.name+(s.range?' 전방 지면':' 직하 지면'):s.name+(s.id===33?' 옥상':' 정상');
+ const note=st===3?'상공 통과 불가':'통과 '+Math.ceil(limit+manualFloor)+' m';
+ const title=name+'   ·   '+rel,sub='거리 '+Math.round(s.range)+' m    /    '+note;
+ g.font='bold 24px "Noto Sans CJK KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';const w=Math.max(316,g.measureText(title).width+42);
+ const left=(W-w)/2;
+ g.fillStyle='#061c2fe6';g.fillRect(left,cy,w,72);g.fillStyle=ink;g.fillRect(left,cy,5,72);g.fillStyle='#f3f9ff';
+ g.textAlign='center';g.fillText(title,W/2,cy+29);
+ g.fillStyle='#deedf6';g.font='bold 20px "Noto Sans CJK KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';g.fillText(sub,W/2,cy+57);
+ g.restore()
+ }
+ function ridge(x,y){
+ if(x<3920||x>=6000||Math.abs(y)<1960||Math.abs(y)>=4000)return 0;
+ if(!maps.has(craft))reliefLayer();
+ return maps.get(craft).heights[Math.floor((y+4000)/20)*104+Math.floor((x-3920)/20)]
+ }
+ return {status,draw,legend,nearby,guide,reliefLayer,ridge}
+})();
+
 let navOpen=false,navGoal=null;
 function navAllowed(pad){return pad.allowed.includes(craft)&&!occupied(pad)}
 function navBearing(pad){
@@ -4120,16 +4562,14 @@ function chart(c,X,Y,scale,w,hgt,grid){
  for(let x=WEST;x<=EAST;x+=grid){c.moveTo(X(x),Y(NORTH));c.lineTo(X(x),Y(SOUTH))}
  for(let y=NORTH;y<=SOUTH;y+=grid){c.moveTo(X(WEST),Y(y));c.lineTo(X(EAST),Y(y))}
  c.stroke();
- for(const site of city.sites){
- c.fillStyle=site.top+manualFloor>ceiling()?'#ff896d':'#ffe29b';c.fillRect(X(site.x)-5,Y(site.y)-5,10,10)
- }
+ hazardMap.draw(c,X,Y,scale,w,hgt);
 }
 function chartLine(c,X,Y,pad){
  c.strokeStyle='#7affdf';c.lineWidth=3;c.setLineDash([9,7]);c.beginPath();c.moveTo(X(px),Y(py));c.lineTo(X(pad[0]),Y(pad[1]));c.stroke();c.setLineDash([])
 }
 function drawAtlas(){
  const c=$('atlas').getContext('2d'),X=x=>(x+4000)*.09,Y=y=>(y+4000)*.09;
- c.save();chart(c,X,Y,.09,900,720,1000);
+ c.save();chart(c,X,Y,.09,900,720,1000);hazardMap.legend(c);
  const goal=returnPad||navGoal;
  if(goal)chartLine(c,X,Y,goal);
  c.font='bold 21px sans-serif';c.textAlign='center';
@@ -4154,7 +4594,7 @@ function mapDraw(){
  const cell=n=>String(n+1).padStart(2,'0');
  $('sector').textContent='10 × 8 km · '+cell(colOf(px))+' / '+cell(rowOf(py))+' · 북쪽 ↑';
  c.globalAlpha=settings71.navAlpha/100;chart(c,X,Y,scale,544,292,scale>.4?100:250);c.globalAlpha=1;
- const goal=returnPad||navGoal;
+ const goal=returnPad||navGoal||inboundDeck();
  if(!goal){
  c.strokeStyle='#72b5c8';c.setLineDash([5,6]);c.beginPath();for(const [x,y] of rings)c.lineTo(X(x),Y(y));c.stroke();c.setLineDash([]);
  rings.forEach(([x,y],i)=>{c.fillStyle=i===route?'#76ffd4':i<route?'#6096a2':'#dde5ed';c.beginPath();c.arc(X(x),Y(y),i===route?9:4,0,pi*2);c.fill()})
@@ -4185,7 +4625,7 @@ function mapDraw(){
 // Automatic C-03B escort. Positions and velocities are in world metres and m/s.
 let wings=[],historyC=[],wide=0,escortReady=false;
 const diffAngle=(x,y)=>((x-y)%360+540)%360-180;
-function disband(){wings=[];historyC=[];wide=0;escortReady=false}
+function disband(){groupPlan.amount=groupPlan.hold=0;wings=[];historyC=[];wide=0;escortReady=false}
 function screenWing(b){
  const x=airX+(b.x-px)*airScale,y=airY+((b.y-py)*sinView+(h-b.h)*cosView)*airScale;
  const margin=32*Math.max(airScale,2.55*cam);
@@ -4214,12 +4654,13 @@ function guide(b,dt){
  const omega=clamp(diffAngle(q.yaw,b.orbit)*4,-rate,rate);
  b.orbit+=omega*dt;
  const s=Math.sin(b.orbit*D),c=Math.cos(b.orbit*D),drift=b.id===91?1.5:2;
- const span=55*b.side+drift*Math.sin(clock*.77+b.side),back=75+drift*Math.cos(clock*.62+b.side);
- const dx=-back*s-span*c,dy=-back*c+span*s;
+ const blend=groupPlan.amount;
+ const span=(55-20*blend)*b.side+drift*Math.sin(clock*.77+b.side),back=75+20*blend+drift*Math.cos(clock*.62+b.side);
+ const dx=-back*s-span*c+groupPlan.x*blend*18,dy=-back*c+span*s+groupPlan.y*blend*18;
  const ex=clamp(q.x+q.u*t+dx,WEST,EAST)-b.x,ey=clamp(q.y+q.v*t+dy,NORTH,SOUTH)-b.y;
  b.gap=Math.hypot(ex,ey);
  if(b.gap<6&&mode==='air')b.joined=true;
- b.state=!b.joined?'합류':b.gap>24?'재집결':'편대';
+ b.state=!b.joined?'합류':blend>.15?'편대 우회':b.gap>24?'재집결':'편대';
  const close=b.joined||q.speed>9?profiles[0].speed/3.6:clamp((b.gap-110)*.55,22,80);
  const gain=Math.min(1.18,close/Math.max(.01,b.gap));
  u=q.u+omega*D*dy+gain*ex;v=q.v-omega*D*dx+gain*ey;
@@ -4228,7 +4669,12 @@ function guide(b,dt){
  }
  // A wingman can be aimed at an obstacle outside the leader's corridor.
  if(b.x>180){
- const dtAhead=clamp(1.6+Math.hypot(u,v)*.028,1.6,5.5);
+ // Chase velocities can exceed the aircraft limit during rendezvous.
+ // Forecast only the distance the wingman can physically fly.
+ const maxWing=profiles[0].speed/3.6,ratio=Math.max(1,Math.hypot(u,v)/maxWing);
+ u/=ratio;v/=ratio;
+ const coordinated=!b.exit&&(detour||ridgePath||groupPlan.amount>.08);
+ const dtAhead=coordinated?1.65:clamp(1.6+Math.hypot(u,v)*.028,1.6,4.6);
  const ahead=clearance(b.x,b.y,u,v,false,dtAhead,0);
  b.escapeHeight=ahead;
  if(ahead>b.h+10){
@@ -4289,7 +4735,7 @@ function steerWing(b,dt){
  const target=nose+diffAngle(Math.atan2(b.u,b.v)/D,nose)*clamp((b.speed-22)/15,0,1);
  const delta=clamp(diffAngle(target,b.yaw)*5,-85,85);
  b.yaw+=dt*delta;
- const floorB=Math.max(b.escapeHeight||0,clearance(b.x,b.y,b.u,b.v,false,2.5,0));
+ const floorB=Math.max(b.escapeHeight||0,clearance(b.x,b.y,b.u,b.v,false,!b.exit&&groupPlan.amount>.08?1.25:2.5,0));
  b.vz=move(b.vz,clamp((Math.max(floorB,b.targetH||24)-b.h)*3,-profiles[0].vertical[3],profiles[0].vertical[1]),dt*52);
  b.h=clamp(b.h+dt*b.vz,Math.min(profiles[0].ceiling,Math.max(12,floorB>0?clearance(b.x,b.y,0,0,false,0,0):0)),profiles[0].ceiling);
  b.roll=move(b.roll,clamp(delta*(.13+.014*b.speed),-47,47),dt*79);
@@ -4307,6 +4753,7 @@ function steerWing(b,dt){
 function escortUpdate(dt){
  if(!heavy)return;
  const fly=mode==='launch'||mode==='air';
+ updateFormation(dt,fly);
  wide=move(wide,fly?1:0,dt*.55);
  if(fly){
  historyC.push({x:px,y:py,h,yaw,u:vx,v:vy,speed,time:clock});if(historyC.length>31)historyC.shift();
@@ -4495,7 +4942,8 @@ function showWings(){
  if(out)continue;
  const size=Math.max(k,Math.min(.103*cam,k*1.3))*1280;
  if(!b.tile||b===due){wingSprite(b);b.redraw=clock+1/(size>142?24:13)}
- g.globalAlpha=.56/(1+aglAt(b.x,b.y,b.h)/65);g.drawImage(b.shade,airX+(b.x-px)*seaScale-720*shadowK,groundRow(b.x,b.y)-640*shadowK,1440*shadowK,1280*shadowK);
+ const gy=groundRow(b.x,b.y)-640*shadowK;
+ if(gy<VH&&gy+1280*shadowK>0){g.globalAlpha=.56/(1+aglAt(b.x,b.y,b.h)/65);g.drawImage(b.shade,airX+(b.x-px)*seaScale-720*shadowK,gy,1440*shadowK,1280*shadowK)}
  for(let side of [-1,1]){
  let last;
  for(const q of b.trail){
@@ -4543,7 +4991,7 @@ function display(){
  fleetUI();
  if(hangar.some((o,i)=>i!==craft&&!o.image))primeFleet();
  const still=!wings.length&&!wide&&!pan&&mode==='ground'&&!on&&r===0&&!flora.dust.length&&!flora.bits.length&&!flora.visible.some(q=>q.frame)&&!bounce&&roll===0&&pitch===0&&def.every(v=>v===0);
- if(!still||!parkedFrame){if(meter.enabled)resetCounts();sea();drawPort();contactGuide();paintParked();showWings();model();drawForeground()}
+ if(!still||!parkedFrame){if(meter.enabled)resetCounts();sea();drawPort();contactGuide();paintParked();showWings();model();drawForeground();hazardMap.guide()}
  parkedFrame=still;
  const formation=wings.map(b=>b.id+' '+b.state+' '+Math.round(b.speed*3.6)).join('　·　')+(wings.length?' km/h':'');
  if($('escort').textContent!==formation)hudText('escort',formation);
@@ -4570,7 +5018,7 @@ function display(){
  if($('lock')._lock!==hoverLock){$('lock')._lock=hoverLock;$('lock').setAttribute('aria-pressed',String(hoverLock))}
  hudText('lock',(hoverLock?(heli?'정밀 해제':'고정 해제'):profile.lock.name)+' H');
  hudText('s',reverse?'후진 S':'감속 / 후진 S');if(reverse)hudText('status',hoverLock?'고정 · 후진':'후진');
- hudText('authority',transitioning()?profile.lock.name+' · 최대 '+profile.lock.speed+' km/h':hoverLock?(heli?'정밀 · 옆 이동 ':'60–90° · 옆 이동 ')+pct+'%':air?(turnLoss>.005?'선회 감속 '+Math.round(turnLoss*100)+'%':command>50?'목표 '+Math.round(command*3.6)+' km/h':'옆 이동 '+pct+'%'):'옆 이동 —');
+ hudText('authority',transitioning()?profile.lock.name+' · 최대 '+profile.lock.speed+' km/h':hoverLock?(heli?'정밀 · 옆 이동 ':profile.lock.minAngle+'–90° · 옆 이동 ')+pct+'%':air?(turnLoss>.005?'선회 감속 '+Math.round(turnLoss*100)+'%':command>50?'목표 '+Math.round(command*3.6)+' km/h':'옆 이동 '+pct+'%'):'옆 이동 —');
  hudText('heading','HDG '+String(Math.round((180-yaw+360)%360)%360).padStart(3,'0')+'°');
  hudText('stats',(hoverLock||Math.abs(speed-lockSpeed)<1||Math.abs(speed-lockEntry)<1?(Math.ceil(speed*36-1e-8)/10).toFixed(1):Math.round(speed*3.6))+' km/h  ·  '+(Math.ceil(h*10-1e-8)/10).toFixed(1)+' m');
  $('ignition').disabled=!ground||paused||!!pan;
@@ -4578,7 +5026,7 @@ function display(){
  $('ignition').classList.toggle('on',on&&ground);
  $('lift').disabled=locked||(ground&&(!on||checkTime>0))||mode==='launch';
  $('lift').title=locked&&occupied(pad)?'다른 기체가 주기 중입니다':locked?'착륙하려면 '+missing.join(' · ')+' 이하로 조정하세요.':'';
- hudText('lift',locked?(range<=padRange&&pad.half&&!pad.allowed.includes(craft)?missing[0]:range<=padRange&&occupied(pad)?pad[2]+' 주기 중':range>padRange?'착륙장 '+pad[2]+' · '+Math.ceil(range)+' m':abovePad(pad)<0?'착륙면 아래':abovePad(pad)>landingAltitude?'착륙면 +80 m 이하':profile.lock.speed+' km/h 이하'):ground?'수직 이륙 · T':back?(assist?.phase==='복행'?'복행 중':'착륙 취소 · T'):mode==='launch'?'이륙 중':'착륙 '+pad[2]+' · T');
+ hudText('lift',locked?(range<=padRange&&pad.half&&!pad.allowed.includes(craft)?missing[0]:range<=padRange&&occupied(pad)?pad[2]+' 주기 중':range>padRange?'착륙장 '+pad[2]+' · '+Math.ceil(range)+' m':abovePad(pad)<0?'착륙면 아래':abovePad(pad)>landingAltitude?'착륙면 +80 m 이하':profile.landingKmh+' km/h 이하'):ground?'수직 이륙 · T':back?(assist?.phase==='복행'?'복행 중':'착륙 취소 · T'):mode==='launch'?'이륙 중':'착륙 '+pad[2]+' · T');
  
  hudText('asl','ASL '+Math.round(h)+'m');hudText('agl','AGL '+Math.floor(agl())+'m');
  hudText('angle',Math.round(a)+'°');hudText('vertical',Math.abs(vz)<.05?'0.0':(vz>0?'↑ ':'↓ ')+Math.abs(vz).toFixed(1));
@@ -4586,10 +5034,10 @@ function display(){
  $('vertical').dataset.dir=vz<-.05?'down':vz>.05?'up':'level';
  hudText('throttle',back?'AUTO':reverse?'-'+limits().reverse:hoverLock?String(Math.round(command*36)/10):Math.round(command*3.6));hudText('rpm',Math.round(r));
  hudText('gear',bounce?'착지 완충':heli?'고정식':doors>0&&doors<1?'덮개 작동':gear===0?'바퀴 수납':gear===1?'바퀴 전개':'바퀴 작동 중');
- let dest=returnPad||navGoal||rings[route]||allPads[profile.home];
- hudText('follow',back?'착륙장 '+returnPad[2]:navGoal?'목표 '+navGoal[2]+' · '+navBearing(navGoal):route===rings.length?('코스 완료 · '+allPads[profile.home][2]+' 복귀'):'경유지 '+(route+1)+' / '+rings.length);
+ let dest=returnPad||navGoal||inboundDeck()||rings[route]||allPads[profile.home];
+ hudText('follow',back?'착륙장 '+returnPad[2]:navGoal?'목표 '+navGoal[2]+' · '+navBearing(navGoal):inboundDeck()?'진입 '+dest[2]+' · '+navBearing(dest):route===rings.length?('코스 완료 · '+allPads[profile.home][2]+' 복귀'):'경유지 '+(route+1)+' / '+rings.length);
  hudText('distance',dest?Math.round(dist(dest))+' m':'✓');
- hudText('notice',(air&&edgeNotice())||(air&&occupied(pad)&&range<=padRange?pad[2]+' 주기 중 · 다른 착륙장 이용':'')||((air||back)&&terrainWarning>0?protectionText():'')|| (pan?'착륙장 이동 중':lockWarn>0?'H · '+profile.lock.entry+' km/h 및 지표·착륙면 +100 m 이하':locked&&hintTime>0?'착륙 · '+missing.join(' / ')+' 이하':held('r')&&h>=ceiling()-.1?'최고 고도 · '+ceiling()+' m':hoverLock&&fastHeight()&&held('r')!==held('f')?(held('r')?'급상승':'급하강'):blocked?'정지 · S 유지 시 후진':strafe?(pct?(held('q')?'좌':'우')+' 이동 · '+pct+'%':heli?'저속에서 옆 이동 가능':'로터 15° 초과 시 옆 이동 가능'):fine&&speed>.45?'이동 중  ·  '+(speed*3.6).toFixed(1)+' km/h':ground?(!on?'I  ·  시동 켜기':checkTime?'시동 점검 중  ·  I로 종료':'T  ·  수직 이륙　 I  ·  시동 끄기'):back?'자동 복귀 중  ·  T로 취소':mode==='launch'?'24 m까지 자동 상승':route===rings.length?(locked?'코스 완료 · 착륙장으로 이동':'코스 완료 · T로 착륙'):air&&!hoverLock&&held('space')?'목표 '+Math.round(command*3.6)+' km/h · Space + W / S':brake&&!fine?'호버링 전환 중':'◆ '+(route+1)+' / '+rings.length+'　'+Math.round(dist(dest))+' m'));
+ hudText('notice',(air&&detourText)||(air&&edgeNotice())||(air&&occupied(pad)&&range<=padRange?pad[2]+' 주기 중 · 다른 착륙장 이용':'')||((air||back)&&terrainWarning>0?protectionText():'')|| (pan?'착륙장 이동 중':lockWarn>0?'H · '+profile.lock.entry+' km/h 이하에서 전환':locked&&hintTime>0?'착륙 · '+missing.join(' / ')+' 이하':held('r')&&h>=ceiling()-.1?'최고 고도 · '+ceiling()+' m':hoverLock&&fastHeight()&&held('r')!==held('f')?(held('r')?'급상승':'급하강'):blocked?'정지 · S 유지 시 후진':strafe?(pct?(held('q')?'좌':'우')+' 이동 · '+pct+'%':heli?'저속에서 옆 이동 가능':'로터 15° 초과 시 옆 이동 가능'):fine&&speed>.45?'이동 중  ·  '+(speed*3.6).toFixed(1)+' km/h':ground?(!on?'I  ·  시동 켜기':checkTime?'시동 점검 중  ·  I로 종료':'T  ·  수직 이륙　 I  ·  시동 끄기'):back?'자동 복귀 중  ·  T로 취소':mode==='launch'?'24 m까지 자동 상승':route===rings.length?(locked?'코스 완료 · 착륙장으로 이동':'코스 완료 · T로 착륙'):air&&!hoverLock&&held('space')?'목표 '+Math.round(command*3.6)+' km/h · Space + W / S':brake&&!fine?'호버링 전환 중':'◆ '+(route+1)+' / '+rings.length+'　'+Math.round(dist(dest))+' m'));
  for(const id of binds){
  const down=held(id);$(id).classList.toggle('on',down);$(id).disabled=!air;
  if(!phoneActive){const el=$('key-'+id);el.classList.toggle('pressed',down);
@@ -4599,15 +5047,16 @@ function display(){
  const tip=$('notice');
  if(mode==='ground'&&!pan)tip.textContent=!on?'시동을 눌러 시작':checkTime?'시동 점검 '+Math.ceil(checkTime):'이륙 준비 완료';
  else if(mode==='landing')tip.textContent='자동 착륙 중 · 취소 가능';
- else if(air&&!terrainWarning&&!edgeNotice()&&!lockWarn&&!hintTime&&!(occupied(pad)&&range<=padRange)){
+ else if(air&&!detourText&&!terrainWarning&&!edgeNotice()&&!lockWarn&&!hintTime&&!(occupied(pad)&&range<=padRange)){
  tip.textContent=leverPower?(leverPower>0?'급가속':'급제동'):fastTurn()||fastHeight()||held('space')?'급기동':strafe?(pct?'옆 이동 '+pct+'%':'저속에서 옆 이동 가능'):reverse?'후진':hoverLock?profile.lock.name+' · 최대 '+profile.lock.speed+' km/h':('목표 '+Math.round(command*3.6)+' km/h')
  }
  updateBar()
  }
- if((air||back||ground)&&range<=80&&(pad.half||back||air&&!terrainWarning)&&!lockWarn){
+ if(!detourText&&(air||back||ground)&&range<=80&&(pad.half||back||air&&!terrainWarning)&&!lockWarn){
  const dh=Math.round(abovePad(pad));
- hudText('notice',pad[2]+'번 · 착륙면 '+(dh>0?'+':'')+dh+' m · '+(back?(assist?.phase||'접근'):ground?'주기 중':missing[0]||'착륙 가능'))
+ hudText('notice',pad[2]+'번 · 착륙면 '+(dh>0?'+':'')+dh+' m · '+(back?(assist?.phase||'접근'):ground?'주기 중':missing[0]||(pad.half?'자동 착륙 가능 · T':'착륙 가능')))
  }
+ if(air&&inboundDeck()&&range>padRange&&!terrainWarning&&!lockWarn&&!hintTime)hudText('notice',pad[2]+'번 자동 진입 보조 · 착륙 반경까지 '+Math.ceil(range-padRange)+' m')
 }
 const binds=['q','w','e','a','s','d','r','f','shift','space'];
 function setPause(v){paused=v;ref=v;clearInputs();$('shade').hidden=!v;$('pause').textContent=v?'계속':'일시정지';mixVolume();updateBar()}
@@ -4630,7 +5079,8 @@ function markChoice(next){
  cards.forEach((k,i)=>$(k).setAttribute('aria-pressed',String(pendingCraft===i)));
  const choice=profiles[pendingCraft];
  $('chosenBase').textContent=choice.name+'  ·  '+allPads[choice.home][2]+' 착륙장 출발';
- $('landLimit').textContent=String(choice.lock.speed)
+ $('landLimit').textContent=String(choice.landingKmh);
+ $('hoverSpec').textContent=choice.lock.name+' · '+choice.lock.entry+'km/h 이하에서 전환 · 최대 '+choice.lock.speed+'km/h · 최고 고도 '+choice.ceiling+'m'
 }
 function openBrief(){
  if(!briefArtReady){
@@ -4650,7 +5100,7 @@ function initBrief(){
  $('confirmBrief').onclick=()=>{
  if(!dialog.open)return;
  clearInputs();enableAudio();chooseCraft(pendingCraft,true);
- dialog.close();last=performance.now();acc=0
+ hazardMap.reliefLayer();dialog.close();last=performance.now();acc=0
  };
  $('reset').onclick=()=>{
  if($('settings').open)$('closeMenu').click();

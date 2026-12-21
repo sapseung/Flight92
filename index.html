@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Flight 92 · 중앙섬 해군기지 · 7.4.9</title>
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Flight 92 · 중앙섬 해군기지 · 7.5.0</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{color-scheme:dark;--ice:#94f9df;--dim:#abbdcf;--hud:1;--alpha:.72;--keys:.58;--stickFade:.84;--padZoom:1;--navZoom:1;--padX:max(12px,env(safe-area-inset-left),env(safe-area-inset-right));--padY:max(10px,env(safe-area-inset-top));--foot:max(10px,env(safe-area-inset-bottom))}
@@ -327,7 +327,7 @@ html:not(.phone) .touchGuide,.phone .keyboardGuide{display:none}
 #navNote{font-size:11px;margin-top:4px}}
 @media(max-width:610px){.navBody{grid-template-columns:1fr}.navHead small{font-size:10px}#navDialog button{font-size:12px;padding:5px}}
 </style>
-<main id="game"><div id="topEdge"></div><div id="rails"><header><div><strong>FLIGHT <span style="color:#74e8c8">92</span></strong>　<small id="subtitle">07　/　중앙섬 해군기지 · 7.4.9</small></div><div class="topright"><button id="audio">음소거</button><input id="volume" aria-label="음량" type="range" value="32" min="0" max="100"><small id="level">32%</small><button id="pause">일시정지</button><button id="options" title="메뉴 (M)">메뉴</button><button id="full" title="전체 화면 (G)">전체 화면</button></div></header>
+<main id="game"><div id="topEdge"></div><div id="rails"><header><div><strong>FLIGHT <span style="color:#74e8c8">92</span></strong>　<small id="subtitle">07　/　중앙섬 해군기지 · 7.5.0</small></div><div class="topright"><button id="audio">음소거</button><input id="volume" aria-label="음량" type="range" value="32" min="0" max="100"><small id="level">32%</small><button id="pause">일시정지</button><button id="options" title="메뉴 (M)">메뉴</button><button id="full" title="전체 화면 (G)">전체 화면</button></div></header>
 <nav id="fleet" aria-label="기체 선택"><button id="pick92" aria-pressed="true">92　다목적기</button><button id="pickC" aria-pressed="false">C-03B　대형 수송기</button><button id="pickL" aria-pressed="false">728　링스</button><span id="fleetHint"></span></nav>
 </div>
 <div id="shell"><div class="view" id="view"><canvas id="screen" width="1600" height="900"></canvas>
@@ -357,7 +357,7 @@ html:not(.phone) .touchGuide,.phone .keyboardGuide{display:none}
 </dialog>
 
 <dialog id="brief" aria-labelledby="briefTitle">
- <div class="briefHead"><div><small>FLIGHT 92　 /　 중앙섬 해군기지</small><h1 id="briefTitle">기체 선택과 비행 조작</h1></div><span class="briefTag">7.4.9</span></div>
+ <div class="briefHead"><div><small>FLIGHT 92　 /　 중앙섬 해군기지</small><h1 id="briefTitle">기체 선택과 비행 조작</h1></div><span class="briefTag">7.5.0</span></div>
  <div id="briefScroll" class="briefBody">
   <div id="airChoices" role="group" aria-label="출발 기체 선택">
    <button id="start92" class="airChoice" aria-pressed="true">
@@ -425,7 +425,7 @@ html:not(.phone) .touchGuide,.phone .keyboardGuide{display:none}
 <label class=""><span>계기 크기</span><input type="range" id="set-hud" min="85" max="115" step="5"><output id="val-hud"></output></label><label class=""><span>지도 배경 불투명도</span><input type="range" id="set-navAlpha" min="20" max="100" step="5"><output id="val-navAlpha"></output></label><label class=""><span>계기 배경 불투명도</span><input type="range" id="set-alpha" min="20" max="100" step="5"><output id="val-alpha"></output></label><label class="pcPref"><span>입력 표시 배경 불투명도</span><input type="range" id="set-keys" min="15" max="95" step="5"><output id="val-keys"></output></label><label class="touchPref"><span>조작부 크기</span><input type="range" id="set-padZoom" min="80" max="115" step="5"><output id="val-padZoom"></output></label><label class="touchPref"><span>조작부 불투명도</span><input type="range" id="set-stickFade" min="20" max="100" step="5"><output id="val-stickFade"></output></label>
 <div class="row"><button id="factory">기본 설정</button><button id="clean">HUD 숨기기</button></div>
 <small>지도를 눌러 확대 · 속도와 고도를 눌러 상세 계기 접기<br>지형과 건물에 접근하면 자동 상승해요. 고도 한계에서는 방향을 바꿔 주세요.<br>HUD를 숨기면 모바일 조작부도 사라져요. 비행 화면을 누르면 다시 표시됩니다.</small>
-</details><div id="phoneFoot" class="row">7.4.9 <small id="audioPath">오디오 · 대기</small></div></dialog>
+</details><div id="phoneFoot" class="row">7.5.0 <small id="audioPath">오디오 · 대기</small></div></dialog>
 </main><script>
 // Display settings are independent of the aircraft physics and map coordinates.
 const defaults={hud:100,navAlpha:65,alpha:72,keys:58,padZoom:100,stickFade:84,keyState:true,quality:'900'};
@@ -683,7 +683,7 @@ function paintParked(){
  for(let i=0;i<hangar.length;i++){
  if(i===craft)continue;
  const other=hangar[i],cfg=profiles[i];
- const u=airX+(other.x-px)*seaScale,v=bottom+(other.y-py)*seaScale*sinView+(viewDatum()-elevation(other.x,other.y))*seaScale*cosView;
+ const u=airX+(other.x-px)*seaScale,v=groundRow(other.x,other.y);
  const k=seaScale*cfg.mPerUnit,size=other.side*k;
  if(!other.image||u< -size/2||u>VW+size/2||v< -size/2||v>VH+size/2)continue;
  const scale=k*(i===1?1.3:1);
@@ -1521,7 +1521,7 @@ function floorShadow(center,scale){
  if(inspect||under)return;
  scale=shadowScale();
  sc.putImageData(sh,0,0);g.save();g.globalAlpha=.63/(1+agl()/65);
- if(heavy)scale*=1.3;g.drawImage(shade,airX-720*scale,bottom-640*scale,1440*scale,1280*scale);g.restore()
+ if(heavy)scale*=1.3;g.drawImage(shade,airX-720*scale,groundRow(px,py)-640*scale,1440*scale,1280*scale);g.restore()
 }
 function rotorArc(O,U,V,rx,ry,s,p,power,N,det,zbuf,buf){
  const sector=2*pi/3,startX=Math.max(0,Math.floor(O[0]-rx)),endX=Math.min(N,O[0]+rx);
@@ -2646,6 +2646,12 @@ const bgColors=['#0b6381','#106e89','#157e94','#16879b','#188ea0'];
 
 let airX=BW,airY=BH,bottom=0,seaScale=17,airScale=17,craftScale=.68;
 // Orthographic layers: preserve aircraft readability while perspective compresses the surface.
+// The virtual wheel contact point is the altitude reference, even in cruise.
+// bottom is the sea-level row at the player's northing. Zoom never changes
+// the ratio of a metre north to a metre up.
+function worldRow(y,z){return bottom+((y-py)*sinView-z*cosView)*seaScale}
+function groundRow(x,y){return worldRow(y,elevation(x,y))}
+function gearOffset(){return cosView/.902*craftScale*profile.origin}
 function riseFraction(height){
  const u=clamp(height/flightCeiling,0,1);
  return .65*Math.log1p(height/5)/Math.log1p(flightCeiling/5)+.35*u
@@ -2656,7 +2662,7 @@ function groundRatio(height){
 }
 const rig={}, track=[];
 function homeCamera(){
- Object.assign(rig,{x:0,y:0,dx:0,dy:0,z:17,dz:0,up:0,dup:0,vx:0,vy:0,ax:0,ay:0,age:0});
+ Object.assign(rig,{x:0,y:0,dx:0,dy:0,z:17,dz:0,up:0,dup:0,vx:0,vy:0,ax:0,ay:0,age:0,depth:null});
  track.length=0;
 }
 function followFlight(dt){
@@ -2677,6 +2683,9 @@ function followFlight(dt){
  chase('up',147*riseFraction(viewHeight())+clamp(vz*1.45,-18,18)*clamp(h/7,0,1),6);
  // Terrain camera follows altitude independently of aircraft size.
  chase('z',terrainCamera(h),4.8);
+ // Ease changes in camera scale over cliffs without lagging world elevations.
+ const depth=groundRatio(viewHeight());
+ c.depth=c.depth==null?depth:c.depth+(depth-c.depth)*(1-Math.exp(-dt*4.8));
  
  c.age+=dt;
  if(c.age>=1/30){
@@ -2715,15 +2724,16 @@ function layout(){
  seaScale=17*(pan.zoom+(profile.zoom-pan.zoom)*f)/(1+1.15*Math.sin(pi*f));
  craftScale=seaScale*profile.mPerUnit;
  airX+=Math.round((px-pan.from.x)*(1-f)*seaScale*cam);
- airY+=Math.round((py-pan.from.y)*(1-f)*seaScale*cam*sinView+cam*(profile.origin*profile.mPerUnit-pan.oldHeight)*seaScale*cosView/.902*(1-f));
+ airY+=Math.round(((py-pan.from.y)*sinView+(elevation(pan.from.x,pan.from.y)-h)*cosView)*(1-f)*seaScale*cam+cam*(profile.origin*profile.mPerUnit-pan.oldHeight)*seaScale*cosView/.902*(1-f));
  }
  if(!pan){
  const baseZ=terrainCamera(Math.min(24,h));
  const base=(heavy?baseZ*profile.zoom*(1-wide)+(4.4+.17*(baseZ-9))*wide:baseZ*profile.zoom)*profile.mPerUnit;
  craftScale=base*Bfactor(h);
  }
- airScale=seaScale*cam;seaScale=airScale*groundRatio(viewHeight());craftScale*=cam;
- bottom=airY+cosView/.902*(craftScale*profile.origin+cam*(heavy?405:440)*riseFraction(viewHeight()));
+ seaScale*=cam*(pan||mode==='ground'?1:(rig.depth??groundRatio(viewHeight())));
+ airScale=seaScale;craftScale*=cam;
+ bottom=airY+gearOffset()+h*seaScale*cosView;
 }
 const droplets=Array.from({length:420},(_,i)=>[i*2.399963,((i*197)%421)/421,((i*113)%337)/337,Math.sin(i*1.92)]);
 // The offset rotor starts before phase zero. A signed remainder would give a negative ellipse radius.
@@ -2859,8 +2869,8 @@ const airport=(()=>{
  cache.set(t.id,pic);return pic
  }
  function draw(c,k,ky,X,Y){
- if(py>800||py< -2200||px< -700||px>5100)return;
- const offset=viewDatum()*k*cosView;
+ if(Y(-1000)>BH+30*k||Y(-250)<-30*k||X(410)>BW||X(4250)<0)return;
+ const offset=0;
  let ahead=null,near=220*k;
  for(const t of tiles){
  const l=Math.round(X(t.x)),r=Math.round(X(t.x+250)),u=Math.round(Y(t.y)+offset),b=Math.round(Y(t.y)+offset+144*k);
@@ -3133,7 +3143,7 @@ const east=(()=>{
  }
  function draw(c,k,ky,X,Y){
  near.length=0;bins.clear();if(X(4000)>BW+300*k)return;
- const offset=viewDatum()*k*cosView;
+ const offset=0;
  let next=null,dist=Infinity;
  for(const t of tiles){
  const x0=X(t.x),x1=X(t.x+250),y0=Y(t.top)+offset,y1=Y(t.end)+offset;
@@ -3380,7 +3390,7 @@ function warning(){
  return pic
  }
  function streets(c,k,ky,X,Y,offset){
- if(Math.abs(py)>3100||px<3200)return;
+ if(X(4000)>BW||X(6000)<0)return;
  const shift=offset-6*k*cosView;
  for(const id of roads.keys()){
  const x=WEST+(id%40)*250,y=NORTH+Math.floor(id/40)*250;
@@ -3391,8 +3401,8 @@ function warning(){
  c.drawImage(pic,l,a,r-l,b-a)
  }}
  function draw(){
- if(px<3200||py< -3150)return;
- const k=seaScale,ky=k*sinView,kz=k*cosView,base=bottom+viewDatum()*kz;
+ if(px+(VW-airX)/seaScale<3800||py< -3150)return;
+ const k=seaScale,ky=k*sinView,kz=k*cosView,base=bottom;
  g.save();g.imageSmoothingEnabled=false;
  cableDraw(k,ky,kz,base);const visible=[];
  for(const b of blocks){
@@ -3421,7 +3431,9 @@ function warning(){
  }
  for(const [b,l,t,w,d] of visible){
  const args=[sprite(b.m),l,t,w,d];
- const masks=(x,y,z,r)=> !(b.id===33&&z>=260||b.id===36&&z>=105)&&(b.id<30||b.id>=32)&&b.y>y&&z<b.z+b.m.height+3&&Math.abs(x-b.x)<b.m.w/2+r&&b.y-y<r+(b.m.height+b.z-z)*1.42+b.m.d/2;
+ const masks=(x,y,z,r)=> !(b.id===33&&z>=260||b.id===36&&z>=105)&&(b.id<30||b.id>=32)&&b.y>y&&z<(b.top??(b.z+b.m.height))&&Math.abs(x-b.x)<b.m.w/2+r&&
+ (b.y-y-b.m.d/2)*sinView<((b.top??(b.z+b.m.height))-z)*cosView+r&&
+ (b.y-y+b.m.d/2)*sinView>(b.z-z)*cosView-r;
  if(masks(px,py,h,heavy?46:24)||wings.some(o=>masks(o.x,o.y,o.h,24)))foreground.push(args);
  else g.drawImage(...args);
  if(meter.enabled){meter.buildings++;meter.cells.add(zone(b.x,b.y))}
@@ -3684,7 +3696,7 @@ const flora=(()=>{
  if(p>=1){dust.splice(i,1);continue}
  const travel=b.t*(1-.36*p),x=b.x+b.u*travel,y=b.y+b.v*travel;
  if(x>=4000?groundZ(x,y)<1:!inland(x,y,0,0))continue;
- const X=Math.round(airX+(x-px)*k),Y=Math.round(bottom+(y-py)*ky+(viewDatum()-groundZ(x,y))*k*cosView-b.lift*k*cosView*Math.sin(p*pi));
+ const X=Math.round(airX+(x-px)*k),Y=Math.round(worldRow(y,groundZ(x,y))-b.lift*k*cosView*Math.sin(p*pi));
  const w=Math.ceil(k*b.size*(.35+p)),l=Math.ceil(w*.36);
  g.globalAlpha=b.alpha*Math.sin(p*pi)*(1-.6*p);
  g.fillStyle=b.soil?'#d69c53':'#e7cc94';g.fillRect(X-w,Y,w*2,l);g.fillRect(X-(w>>1),Y-l,w,l);
@@ -3697,7 +3709,7 @@ const flora=(()=>{
  const visible=[];let prevX,prevY,prevK,prevW,prevH,prevRevision;
  function draw(){
  let dt=clamp(clock-lastTime,0,.15);lastTime=clock;
- const k=seaScale,ky=k*sinView,siteZ=viewDatum();
+ const k=seaScale,ky=k*sinView,siteZ=0;
  const fade=clamp((washHeight()-48)/24,0,1);
  
  if(fade===1){visible.length=dust.length=credit=bits.length=0;prevK=0;return}
@@ -3767,7 +3779,7 @@ const flora=(()=>{
  for(let i=bits.length-1;i>=0;i--){
  const b=bits[i];b.t+=dt;if(b.t>=1.15){bits.splice(i,1);continue}
  let t=b.t,z=b.z*(1-t/1.15)+1.9*Math.sin(t*pi/1.15);
- let x=airX+(b.x+b.dx*t-px)*k,y=bottom+(b.y+b.dy*t-py)*ky-(z+groundZ(b.x,b.y)-groundZ(px,py))*k*cosView;
+ let x=airX+(b.x+b.dx*t-px)*k,y=bottom+(b.y+b.dy*t-py)*ky-(z+groundZ(b.x,b.y))*k*cosView;
  g.fillStyle=Math.sin(16*t+b.seed)>0?'#ffe486':'#4a782e';g.fillRect(Math.round(x),Math.round(y),Math.ceil(k*.39),Math.ceil(k*.23))
  }
  g.globalAlpha=1
@@ -3899,7 +3911,7 @@ function atmosphere(c,k,ky,X,Y){
  for(let n=0;n<banks.length;n++){
  const [x,y,size]=banks[n];
  let wx=x+clock*1.4,wy=y;
- let x0=wx+490*Math.round((px-wx)/490),y0=wy+490*Math.round((py-wy)/490);
+ let x0=wx+490*Math.round((px-wx)/490),y0=wy+490*Math.round((py+(BH-bottom)/(2*ky)-wy)/490);
  const nx=Math.max(2,Math.ceil((BW+165)/(490*k))),ny=Math.max(3,Math.ceil((BH+105)/(490*ky)));
  for(let i=-nx;i<=nx;i++)for(let j=-ny;j<=ny;j++){
  let u=X(x0+i*490),v=Y(y0+j*490)-ky*58;
@@ -3974,6 +3986,25 @@ function drawIsland(c,src,x,y,w,d){
 }
 function markerScale(){
  return 1-.61*Math.log1p(Math.max(0,agl()-manualFloor)/50)/Math.log1p((flightCeiling-manualFloor)/50)
+}
+function contactGuide(){
+ // The plumb line ends at the real terrain or landing deck. Do not
+ // draw a false contact marker at the viewport edge during high flight.
+ const contactY=groundRow(px,py);
+ if(!hudOff&&agl()>1&&contactY<VH+14){
+ g.save();g.globalAlpha=Math.min(1,(agl()-1)/5);
+ const tint=vz>.45?'#91ffdf':vz<-.45?'#ffba69':'#b5edff';
+ const pen=(color,w)=>{g.strokeStyle=color;g.lineWidth=w;g.stroke()};
+ g.beginPath();const m=markerScale(),stroke=Math.sqrt(m);
+ g.ellipse(airX,contactY,28*m,12*m,0,0,pi*2);pen('#052f45',7*stroke);pen(tint,3*stroke);
+ g.setLineDash([7,8]);g.beginPath();g.moveTo(airX,airY);g.lineTo(airX,contactY-12*m-stroke);pen('#103644',6*stroke);pen(tint,3*stroke);g.setLineDash([]);
+ if(Math.abs(vz)>.45){
+ let y=contactY-32;
+ g.fillStyle='#082334e6';g.fillRect(airX+38,y-21,170,42);
+ g.fillStyle=tint;g.font='bold 26px monospace';g.fillText((vz>0?'▲ ':'▼ ')+Math.abs(vz).toFixed(1)+' m/s',airX+46,y+9)
+ }
+ g.restore()
+ }
 }
 function sea(){
  layout();refreshChunks();let c=bctx,k=seaScale/2,ky=k*sinView,X=x=>airX/2+(x-px)*k,Y=y=>bottom/2+(y-py)*ky;
@@ -4057,20 +4088,6 @@ function sea(){
  }}
  }
  g.imageSmoothingEnabled=false;g.drawImage(backdrop,0,0,VW,VH);flora.draw();
- if(!hudOff&&agl()>1){
- g.save();g.globalAlpha=Math.min(1,(agl()-1)/5);
- const tint=vz>.45?'#91ffdf':vz<-.45?'#ffba69':'#b5edff';
- const pen=(color,w)=>{g.strokeStyle=color;g.lineWidth=w;g.stroke()};
- g.beginPath();const m=markerScale(),stroke=Math.sqrt(m);
- g.ellipse(airX,bottom,28*m,12*m,0,0,pi*2);pen('#052f45',7*stroke);pen(tint,3*stroke);
- g.setLineDash([7,8]);g.beginPath();g.moveTo(airX,airY);g.lineTo(airX,bottom-12*m-stroke);pen('#103644',6*stroke);pen(tint,3*stroke);g.setLineDash([]);
- if(Math.abs(vz)>.45){
- let y=bottom-32;
- g.fillStyle='#082334e6';g.fillRect(airX+38,y-21,170,42);
- g.fillStyle=tint;g.font='bold 26px monospace';g.fillText((vz>0?'▲ ':'▼ ')+Math.abs(vz).toFixed(1)+' m/s',airX+46,y+9)
- }
- g.restore()
- }
  let nav=returnPad||navGoal||rings[route]||allPads[profile.home];
  if(!hudOff&&nav&&dist(nav)>15){
  let dx=nav[0]-px,dy=(nav[1]-py)*sinView,angle=Math.atan2(dy,dx);
@@ -4478,7 +4495,7 @@ function showWings(){
  if(out)continue;
  const size=Math.max(k,Math.min(.103*cam,k*1.3))*1280;
  if(!b.tile||b===due){wingSprite(b);b.redraw=clock+1/(size>142?24:13)}
- g.globalAlpha=.56/(1+aglAt(b.x,b.y,b.h)/65);g.drawImage(b.shade,airX+(b.x-px)*seaScale-720*shadowK,bottom+(b.y-py)*sinView*seaScale-640*shadowK,1440*shadowK,1280*shadowK);
+ g.globalAlpha=.56/(1+aglAt(b.x,b.y,b.h)/65);g.drawImage(b.shade,airX+(b.x-px)*seaScale-720*shadowK,groundRow(b.x,b.y)-640*shadowK,1440*shadowK,1280*shadowK);
  for(let side of [-1,1]){
  let last;
  for(const q of b.trail){
@@ -4526,7 +4543,7 @@ function display(){
  fleetUI();
  if(hangar.some((o,i)=>i!==craft&&!o.image))primeFleet();
  const still=!wings.length&&!wide&&!pan&&mode==='ground'&&!on&&r===0&&!flora.dust.length&&!flora.bits.length&&!flora.visible.some(q=>q.frame)&&!bounce&&roll===0&&pitch===0&&def.every(v=>v===0);
- if(!still||!parkedFrame){if(meter.enabled)resetCounts();sea();drawPort();paintParked();showWings();model();drawForeground()}
+ if(!still||!parkedFrame){if(meter.enabled)resetCounts();sea();drawPort();contactGuide();paintParked();showWings();model();drawForeground()}
  parkedFrame=still;
  const formation=wings.map(b=>b.id+' '+b.state+' '+Math.round(b.speed*3.6)).join('　·　')+(wings.length?' km/h':'');
  if($('escort').textContent!==formation)hudText('escort',formation);
